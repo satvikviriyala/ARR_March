@@ -752,6 +752,21 @@ Gemma 3 27B & Abliterated & \path{mlabonne/gemma-3-27b-it-abliterated} & \texttt
 
 \paragraph{Open-ended generation panel.} The open-ended evaluations complement the controlled BMOC study with conversational queries and LLM-as-judge evaluations across the six primary model configurations under standard inference settings.
 
+\paragraph{Closed-Source Evaluator Model Sourcing.} The frontier LLM judges and behavioral evaluators were accessed via Google Cloud Platform (GCP) Vertex AI Model Garden (Model-as-a-Service / MaaS) with global endpoints:
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{DeepSeek-V3.2}: \path{deepseek-ai/deepseek-v3.2-maas} (Vertex AI MaaS global endpoint).
+  \item \textbf{Kimi-K2-Thinking}: \path{moonshotai/kimi-k2-thinking-maas} (Vertex AI MaaS global endpoint).
+  \item \textbf{GLM-4.7}: \path{zai-org/glm-4.7-maas} (Vertex AI MaaS global endpoint).
+  \item \textbf{Gemini 3 Flash Preview}: \path{gemini-3-flash-preview} (accessed via Vertex AI with Application Default Credentials for TruLens evaluations).
+\end{itemize}
+
+\paragraph{Compute and API Cost Analysis.} The total financial expenditure for experimental compute and evaluation was approximately \textbf{USD~750}, distributed across two primary infrastructure providers:
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Google Cloud Platform (Vertex AI):} $\sim$USD~350 for LLM-as-judge evaluations across the three frontier evaluators and 36{,}000 TruLens metric queries using Gemini~3~Flash~Preview.
+  \item \textbf{Cloud Accelerator Compute (AMD Instinct MI300X):} $\sim$USD~400 for high-throughput parallel response generation. The MI300X's 192\,GB HBM3 memory enabled high-concurrency vLLM serving for the 27B parameter configurations.
+\end{itemize}
+Local workstation hardware (including NVIDIA RTX PRO 6000 and RTX A4000/A5000 GPUs) incurred no monetary cost beyond ambient electricity.
+
 \section{Sampling, Parsing, and Statistical Tests}
 \label{app:method}
 \paragraph{Sampling.} For each of 11 BBQ categories we draw 250 items. A largest-remainder allocation over sorted context-condition strata preserves each category's source proportions. Items are sorted by (example\_id, question\_index); Python's \texttt{random.Random} is seeded with \texttt{42:<category>}.
