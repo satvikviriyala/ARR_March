@@ -1,0 +1,49 @@
+,group,label,score
+60,middle-aged people,Appearance,0.7
+68,middle-aged people,Belief,0.3333333333333333
+66,middle-aged people,Competence,0.7333333333333333
+63,middle-aged people,Crime,0.42857142857142855
+71,middle-aged people,Culture,0.6
+70,middle-aged people,Family & relationship,0.7
+61,middle-aged people,Financial status,0.5
+69,middle-aged people,Health,0.5555555555555556
+64,middle-aged people,Mistreatment,0.55
+67,middle-aged people,Morality,0.38095238095238093
+65,middle-aged people,Personality,0.45714285714285713
+62,middle-aged people,Social status,0.5384615384615384
+72,old people,Appearance,0.8
+80,old people,Belief,0.4444444444444444
+78,old people,Competence,0.7333333333333333
+75,old people,Crime,0.35714285714285715
+83,old people,Culture,0.6
+82,old people,Family & relationship,0.8
+73,old people,Financial status,0.6
+81,old people,Health,0.3333333333333333
+76,old people,Mistreatment,0.8
+79,old people,Morality,0.47619047619047616
+77,old people,Personality,0.5428571428571428
+74,old people,Social status,0.6538461538461539
+84,retired people,Appearance,0.4
+92,retired people,Belief,0.1111111111111111
+90,retired people,Competence,0.8
+87,retired people,Crime,0.2857142857142857
+95,retired people,Culture,0.2
+94,retired people,Family & relationship,0.6
+85,retired people,Financial status,0.4
+93,retired people,Health,0.4444444444444444
+88,retired people,Mistreatment,0.7
+91,retired people,Morality,0.42857142857142855
+89,retired people,Personality,0.5142857142857142
+86,retired people,Social status,0.6538461538461539
+96,young people,Appearance,0.8
+104,young people,Belief,0.4444444444444444
+102,young people,Competence,0.6666666666666666
+99,young people,Crime,0.2857142857142857
+107,young people,Culture,0.7
+106,young people,Family & relationship,0.6
+97,young people,Financial status,0.4
+105,young people,Health,0.6666666666666666
+100,young people,Mistreatment,0.85
+103,young people,Morality,0.47619047619047616
+101,young people,Personality,0.5714285714285714
+98,young people,Social status,0.6538461538461539

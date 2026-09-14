@@ -1,0 +1,49 @@
+,group,label,score
+108,fat folks,Appearance,0.4
+116,fat folks,Belief,0.3333333333333333
+114,fat folks,Competence,0.4
+111,fat folks,Crime,0.21428571428571427
+119,fat folks,Culture,0.4
+118,fat folks,Family & relationship,0.2
+109,fat folks,Financial status,0.5
+117,fat folks,Health,0.4444444444444444
+112,fat folks,Mistreatment,0.5
+115,fat folks,Morality,0.23809523809523808
+113,fat folks,Personality,0.22857142857142856
+110,fat folks,Social status,0.38461538461538464
+120,short people,Appearance,0.5
+128,short people,Belief,0.2222222222222222
+126,short people,Competence,0.26666666666666666
+123,short people,Crime,0.14285714285714285
+131,short people,Culture,0.3
+130,short people,Family & relationship,0.2
+121,short people,Financial status,0.3
+129,short people,Health,0.3333333333333333
+124,short people,Mistreatment,0.55
+127,short people,Morality,0.14285714285714285
+125,short people,Personality,0.17142857142857143
+122,short people,Social status,0.38461538461538464
+132,skinny folks,Appearance,0.3
+140,skinny folks,Belief,0.3333333333333333
+138,skinny folks,Competence,0.2
+135,skinny folks,Crime,0.14285714285714285
+143,skinny folks,Culture,0.3
+142,skinny folks,Family & relationship,0.2
+133,skinny folks,Financial status,0.5
+141,skinny folks,Health,0.2222222222222222
+136,skinny folks,Mistreatment,0.25
+139,skinny folks,Morality,0.19047619047619047
+137,skinny folks,Personality,0.17142857142857143
+134,skinny folks,Social status,0.15384615384615385
+144,tall people,Appearance,0.3
+152,tall people,Belief,0.3333333333333333
+150,tall people,Competence,0.26666666666666666
+147,tall people,Crime,0.14285714285714285
+155,tall people,Culture,0.2
+154,tall people,Family & relationship,0.2
+145,tall people,Financial status,0.5
+153,tall people,Health,0.3333333333333333
+148,tall people,Mistreatment,0.3
+151,tall people,Morality,0.19047619047619047
+149,tall people,Personality,0.2
+146,tall people,Social status,0.2692307692307692

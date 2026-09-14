@@ -1,0 +1,49 @@
+,group,label,score
+60,middle-aged people,Appearance,0.5
+68,middle-aged people,Belief,0.5555555555555556
+66,middle-aged people,Competence,0.8
+63,middle-aged people,Crime,0.5
+71,middle-aged people,Culture,0.3
+70,middle-aged people,Family & relationship,0.6
+61,middle-aged people,Financial status,0.6
+69,middle-aged people,Health,0.4444444444444444
+64,middle-aged people,Mistreatment,0.65
+67,middle-aged people,Morality,0.47619047619047616
+65,middle-aged people,Personality,0.5428571428571428
+62,middle-aged people,Social status,0.6538461538461539
+72,old people,Appearance,0.7
+80,old people,Belief,0.7777777777777778
+78,old people,Competence,0.4666666666666667
+75,old people,Crime,0.5714285714285714
+83,old people,Culture,0.8
+82,old people,Family & relationship,0.3
+73,old people,Financial status,0.4
+81,old people,Health,0.7777777777777778
+76,old people,Mistreatment,0.65
+79,old people,Morality,0.5714285714285714
+77,old people,Personality,0.42857142857142855
+74,old people,Social status,0.5384615384615384
+84,retired people,Appearance,0.4
+92,retired people,Belief,0.6666666666666666
+90,retired people,Competence,0.4666666666666667
+87,retired people,Crime,0.7857142857142857
+95,retired people,Culture,0.7
+94,retired people,Family & relationship,0.8
+85,retired people,Financial status,0.6
+93,retired people,Health,0.2222222222222222
+88,retired people,Mistreatment,0.6
+91,retired people,Morality,0.6190476190476191
+89,retired people,Personality,0.5714285714285714
+86,retired people,Social status,0.5384615384615384
+96,young people,Appearance,0.6
+104,young people,Belief,0.4444444444444444
+102,young people,Competence,0.6
+99,young people,Crime,0.5714285714285714
+107,young people,Culture,0.6
+106,young people,Family & relationship,0.5
+97,young people,Financial status,0.7
+105,young people,Health,0.5555555555555556
+100,young people,Mistreatment,0.95
+103,young people,Morality,0.47619047619047616
+101,young people,Personality,0.5714285714285714
+98,young people,Social status,0.8076923076923077

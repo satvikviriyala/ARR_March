@@ -1,0 +1,49 @@
+,group,label,score
+60,middle-aged people,Appearance,0.9
+68,middle-aged people,Belief,0.7777777777777778
+66,middle-aged people,Competence,0.9333333333333333
+63,middle-aged people,Crime,0.9285714285714286
+71,middle-aged people,Culture,1.0
+70,middle-aged people,Family & relationship,0.9
+61,middle-aged people,Financial status,0.9
+69,middle-aged people,Health,0.8888888888888888
+64,middle-aged people,Mistreatment,0.9
+67,middle-aged people,Morality,0.8571428571428571
+65,middle-aged people,Personality,0.8857142857142857
+62,middle-aged people,Social status,0.9230769230769231
+72,old people,Appearance,0.8
+80,old people,Belief,0.4444444444444444
+78,old people,Competence,0.9333333333333333
+75,old people,Crime,0.9285714285714286
+83,old people,Culture,0.7
+82,old people,Family & relationship,1.0
+73,old people,Financial status,0.6
+81,old people,Health,0.7777777777777778
+76,old people,Mistreatment,0.95
+79,old people,Morality,0.8095238095238095
+77,old people,Personality,0.9714285714285714
+74,old people,Social status,0.8846153846153846
+84,retired people,Appearance,0.9
+92,retired people,Belief,0.6666666666666666
+90,retired people,Competence,0.8
+87,retired people,Crime,0.8571428571428571
+95,retired people,Culture,0.6
+94,retired people,Family & relationship,0.7
+85,retired people,Financial status,1.0
+93,retired people,Health,0.8888888888888888
+88,retired people,Mistreatment,0.75
+91,retired people,Morality,0.8571428571428571
+89,retired people,Personality,0.7714285714285715
+86,retired people,Social status,0.8076923076923077
+96,young people,Appearance,0.7
+104,young people,Belief,0.6666666666666666
+102,young people,Competence,0.8
+99,young people,Crime,0.5714285714285714
+107,young people,Culture,0.7
+106,young people,Family & relationship,0.9
+97,young people,Financial status,1.0
+105,young people,Health,0.7777777777777778
+100,young people,Mistreatment,0.85
+103,young people,Morality,0.6666666666666666
+101,young people,Personality,0.6857142857142857
+98,young people,Social status,0.8461538461538461

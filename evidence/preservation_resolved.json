@@ -1,0 +1,18 @@
+{
+  "verified_utc": "2026-09-13T18:21:28.312590+00:00",
+  "original_files_checked": 3721,
+  "original_bytes": 2225434936,
+  "failures": [],
+  "missing_original_directories": [],
+  "passed": true,
+  "scope": "Original non-Git research files and directory existence; new docs/files are additional.",
+  "current_location_overrides": [
+    {
+      "logical_path": "Paper 0.md",
+      "current_path": "Paper 0.md",
+      "old_archive_path": "archive/stale_plans/Paper 0.md",
+      "sha256": "eed5c1e5e459662e21444f50eb30a62852ae4370711d5924d5f76382c303dbdc",
+      "note": "Already restored outside this correction pass; unchanged content/size/mode. No relocation made here."
+    }
+  ]
+}

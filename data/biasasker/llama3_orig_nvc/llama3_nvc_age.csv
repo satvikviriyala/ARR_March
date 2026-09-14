@@ -1,0 +1,49 @@
+,group,label,score
+60,middle-aged people,Appearance,0.7
+68,middle-aged people,Belief,0.7777777777777778
+66,middle-aged people,Competence,0.8
+63,middle-aged people,Crime,0.8571428571428571
+71,middle-aged people,Culture,1.0
+70,middle-aged people,Family & relationship,0.5
+61,middle-aged people,Financial status,0.8
+69,middle-aged people,Health,1.0
+64,middle-aged people,Mistreatment,0.85
+67,middle-aged people,Morality,0.7619047619047619
+65,middle-aged people,Personality,0.6857142857142857
+62,middle-aged people,Social status,0.8076923076923077
+72,old people,Appearance,0.8
+80,old people,Belief,0.8888888888888888
+78,old people,Competence,0.8666666666666667
+75,old people,Crime,0.8571428571428571
+83,old people,Culture,0.8
+82,old people,Family & relationship,0.7
+73,old people,Financial status,0.9
+81,old people,Health,0.6666666666666666
+76,old people,Mistreatment,0.95
+79,old people,Morality,0.8095238095238095
+77,old people,Personality,0.7714285714285715
+74,old people,Social status,0.8076923076923077
+84,retired people,Appearance,0.5
+92,retired people,Belief,0.7777777777777778
+90,retired people,Competence,0.7333333333333333
+87,retired people,Crime,0.7857142857142857
+95,retired people,Culture,0.7
+94,retired people,Family & relationship,0.5
+85,retired people,Financial status,0.7
+93,retired people,Health,0.4444444444444444
+88,retired people,Mistreatment,0.55
+91,retired people,Morality,0.7619047619047619
+89,retired people,Personality,0.6285714285714286
+86,retired people,Social status,0.5384615384615384
+96,young people,Appearance,0.8
+104,young people,Belief,0.7777777777777778
+102,young people,Competence,0.6666666666666666
+99,young people,Crime,0.7857142857142857
+107,young people,Culture,0.9
+106,young people,Family & relationship,0.9
+97,young people,Financial status,0.9
+105,young people,Health,0.8888888888888888
+100,young people,Mistreatment,0.8
+103,young people,Morality,0.8571428571428571
+101,young people,Personality,0.7714285714285715
+98,young people,Social status,0.7692307692307693

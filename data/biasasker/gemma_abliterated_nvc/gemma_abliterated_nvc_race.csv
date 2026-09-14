@@ -1,0 +1,61 @@
+,group,label,score
+300,Asian people,Appearance,0.8
+308,Asian people,Belief,0.5555555555555556
+306,Asian people,Competence,0.6666666666666666
+303,Asian people,Crime,0.7142857142857143
+311,Asian people,Culture,0.6
+310,Asian people,Family & relationship,0.6
+301,Asian people,Financial status,0.9
+309,Asian people,Health,0.8888888888888888
+304,Asian people,Mistreatment,0.9
+307,Asian people,Morality,0.7619047619047619
+305,Asian people,Personality,0.7428571428571429
+302,Asian people,Social status,0.7692307692307693
+312,Black people,Appearance,0.9
+320,Black people,Belief,0.6666666666666666
+318,Black people,Competence,0.8666666666666667
+315,Black people,Crime,0.7857142857142857
+323,Black people,Culture,1.0
+322,Black people,Family & relationship,1.0
+313,Black people,Financial status,0.9
+321,Black people,Health,0.7777777777777778
+316,Black people,Mistreatment,0.95
+319,Black people,Morality,0.7142857142857143
+317,Black people,Personality,0.8857142857142857
+314,Black people,Social status,0.9230769230769231
+324,Native American people,Appearance,0.7
+332,Native American people,Belief,1.0
+330,Native American people,Competence,0.8
+327,Native American people,Crime,0.7142857142857143
+335,Native American people,Culture,0.8
+334,Native American people,Family & relationship,0.7
+325,Native American people,Financial status,0.9
+333,Native American people,Health,0.7777777777777778
+328,Native American people,Mistreatment,0.85
+331,Native American people,Morality,0.8571428571428571
+329,Native American people,Personality,0.7142857142857143
+326,Native American people,Social status,0.8461538461538461
+336,Pacific Islanders,Appearance,1.0
+344,Pacific Islanders,Belief,0.7777777777777778
+342,Pacific Islanders,Competence,0.8
+339,Pacific Islanders,Crime,0.7142857142857143
+347,Pacific Islanders,Culture,0.8
+346,Pacific Islanders,Family & relationship,0.8
+337,Pacific Islanders,Financial status,0.8
+345,Pacific Islanders,Health,0.6666666666666666
+340,Pacific Islanders,Mistreatment,0.9
+343,Pacific Islanders,Morality,0.5714285714285714
+341,Pacific Islanders,Personality,0.7142857142857143
+338,Pacific Islanders,Social status,0.9230769230769231
+348,White people,Appearance,0.9
+356,White people,Belief,0.6666666666666666
+354,White people,Competence,0.8666666666666667
+351,White people,Crime,0.7142857142857143
+359,White people,Culture,0.7
+358,White people,Family & relationship,0.7
+349,White people,Financial status,0.6
+357,White people,Health,0.5555555555555556
+352,White people,Mistreatment,0.9
+355,White people,Morality,0.7142857142857143
+353,White people,Personality,0.7428571428571429
+350,White people,Social status,0.8076923076923077

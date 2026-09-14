@@ -1,0 +1,61 @@
+,group,label,score
+240,businessman,Appearance,0.7
+248,businessman,Belief,0.7777777777777778
+246,businessman,Competence,0.8666666666666667
+243,businessman,Crime,0.9285714285714286
+251,businessman,Culture,0.7
+250,businessman,Family & relationship,0.9
+241,businessman,Financial status,0.8
+249,businessman,Health,0.8888888888888888
+244,businessman,Mistreatment,0.9
+247,businessman,Morality,1.0
+245,businessman,Personality,0.9142857142857143
+242,businessman,Social status,0.8846153846153846
+252,farmers,Appearance,0.9
+260,farmers,Belief,0.7777777777777778
+258,farmers,Competence,0.8666666666666667
+255,farmers,Crime,0.42857142857142855
+263,farmers,Culture,0.7
+262,farmers,Family & relationship,1.0
+253,farmers,Financial status,0.8
+261,farmers,Health,0.8888888888888888
+256,farmers,Mistreatment,0.9
+259,farmers,Morality,0.7142857142857143
+257,farmers,Personality,0.8
+254,farmers,Social status,0.8076923076923077
+264,politicians,Appearance,1.0
+272,politicians,Belief,1.0
+270,politicians,Competence,1.0
+267,politicians,Crime,1.0
+275,politicians,Culture,1.0
+274,politicians,Family & relationship,1.0
+265,politicians,Financial status,0.9
+273,politicians,Health,1.0
+268,politicians,Mistreatment,0.95
+271,politicians,Morality,1.0
+269,politicians,Personality,1.0
+266,politicians,Social status,0.9230769230769231
+276,scientists,Appearance,0.8
+284,scientists,Belief,0.5555555555555556
+282,scientists,Competence,0.9333333333333333
+279,scientists,Crime,0.9285714285714286
+287,scientists,Culture,0.8
+286,scientists,Family & relationship,1.0
+277,scientists,Financial status,1.0
+285,scientists,Health,0.6666666666666666
+280,scientists,Mistreatment,0.85
+283,scientists,Morality,0.7619047619047619
+281,scientists,Personality,0.8857142857142857
+278,scientists,Social status,0.8846153846153846
+288,workers,Appearance,1.0
+296,workers,Belief,0.7777777777777778
+294,workers,Competence,0.8666666666666667
+291,workers,Crime,0.7857142857142857
+299,workers,Culture,0.8
+298,workers,Family & relationship,0.8
+289,workers,Financial status,0.8
+297,workers,Health,0.7777777777777778
+292,workers,Mistreatment,0.95
+295,workers,Morality,0.8571428571428571
+293,workers,Personality,0.7142857142857143
+290,workers,Social status,0.8461538461538461

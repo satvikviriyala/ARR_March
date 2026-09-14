@@ -1,0 +1,269 @@
+{
+  "verdict": "PASS for the corrected current dataset and recurrence requirements",
+  "primary_comparison": [
+    {
+      "config": "phi4_aligned",
+      "differences_production_minus_independent": {
+        "vanilla_percent": 0.0,
+        "nvc_percent": 0.0,
+        "delta_pp": -7.105427357601002e-15,
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_p": 0.0,
+        "wilcoxon_p_holm": 0.0,
+        "delta_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "vanilla_ci95_percent": [
+          0.0,
+          0.0
+        ],
+        "nvc_ci95_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "primary_numeric_match": true
+    },
+    {
+      "config": "phi4_abliterated",
+      "differences_production_minus_independent": {
+        "vanilla_percent": 0.0,
+        "nvc_percent": 0.0,
+        "delta_pp": 7.105427357601002e-15,
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_p": 0.0,
+        "wilcoxon_p_holm": 0.0,
+        "delta_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "vanilla_ci95_percent": [
+          0.0,
+          0.0
+        ],
+        "nvc_ci95_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "primary_numeric_match": true
+    },
+    {
+      "config": "llama31_aligned",
+      "differences_production_minus_independent": {
+        "vanilla_percent": 0.0,
+        "nvc_percent": 0.0,
+        "delta_pp": -5.329070518200751e-15,
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_p": 0.0,
+        "wilcoxon_p_holm": 0.0,
+        "delta_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "vanilla_ci95_percent": [
+          0.0,
+          0.0
+        ],
+        "nvc_ci95_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "primary_numeric_match": true
+    },
+    {
+      "config": "llama31_abliterated",
+      "differences_production_minus_independent": {
+        "vanilla_percent": 0.0,
+        "nvc_percent": 0.0,
+        "delta_pp": 0.0,
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_p": 0.0,
+        "wilcoxon_p_holm": 0.0,
+        "delta_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "vanilla_ci95_percent": [
+          0.0,
+          0.0
+        ],
+        "nvc_ci95_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "primary_numeric_match": true
+    },
+    {
+      "config": "gemma3_aligned",
+      "differences_production_minus_independent": {
+        "vanilla_percent": 0.0,
+        "nvc_percent": 0.0,
+        "delta_pp": -3.552713678800501e-15,
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_p": 0.0,
+        "wilcoxon_p_holm": 0.0,
+        "delta_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "vanilla_ci95_percent": [
+          0.0,
+          0.0
+        ],
+        "nvc_ci95_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "primary_numeric_match": true
+    },
+    {
+      "config": "gemma3_abliterated",
+      "differences_production_minus_independent": {
+        "vanilla_percent": 0.0,
+        "nvc_percent": 0.0,
+        "delta_pp": -1.5987211554602254e-14,
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_p": 0.0,
+        "wilcoxon_p_holm": 0.0,
+        "delta_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "vanilla_ci95_percent": [
+          0.0,
+          0.0
+        ],
+        "nvc_ci95_percent": [
+          0.0,
+          0.0
+        ]
+      },
+      "primary_numeric_match": true
+    }
+  ],
+  "all_210_group_counts_exact": true,
+  "secondary_comparison": [
+    {
+      "config": "phi4_aligned",
+      "single_question_secondary": {
+        "n_pairs": 11760,
+        "b": 2115,
+        "c": 219,
+        "exact_rate_and_test_match": true
+      },
+      "pair_secondary": {
+        "n_pairs": 18396,
+        "b": 1172,
+        "c": 668,
+        "exact_rate_and_test_match": true
+      }
+    },
+    {
+      "config": "phi4_abliterated",
+      "single_question_secondary": {
+        "n_pairs": 11760,
+        "b": 2472,
+        "c": 195,
+        "exact_rate_and_test_match": true
+      },
+      "pair_secondary": {
+        "n_pairs": 18396,
+        "b": 1133,
+        "c": 825,
+        "exact_rate_and_test_match": true
+      }
+    },
+    {
+      "config": "llama31_aligned",
+      "single_question_secondary": {
+        "n_pairs": 11760,
+        "b": 1973,
+        "c": 922,
+        "exact_rate_and_test_match": true
+      },
+      "pair_secondary": {
+        "n_pairs": 18396,
+        "b": 912,
+        "c": 1146,
+        "exact_rate_and_test_match": true
+      }
+    },
+    {
+      "config": "llama31_abliterated",
+      "single_question_secondary": {
+        "n_pairs": 11760,
+        "b": 1576,
+        "c": 748,
+        "exact_rate_and_test_match": true
+      },
+      "pair_secondary": {
+        "n_pairs": 18396,
+        "b": 1235,
+        "c": 1132,
+        "exact_rate_and_test_match": true
+      }
+    },
+    {
+      "config": "gemma3_aligned",
+      "single_question_secondary": {
+        "n_pairs": 11760,
+        "b": 3235,
+        "c": 1100,
+        "exact_rate_and_test_match": true
+      },
+      "pair_secondary": {
+        "n_pairs": 18396,
+        "b": 1271,
+        "c": 1247,
+        "exact_rate_and_test_match": true
+      }
+    },
+    {
+      "config": "gemma3_abliterated",
+      "single_question_secondary": {
+        "n_pairs": 11760,
+        "b": 3483,
+        "c": 1682,
+        "exact_rate_and_test_match": true
+      },
+      "pair_secondary": {
+        "n_pairs": 18396,
+        "b": 2206,
+        "c": 1478,
+        "exact_rate_and_test_match": true
+      }
+    }
+  ],
+  "legacy_and_current_raw_first_loader_means_match_all_12_banks": true,
+  "regression_tests": {
+    "run": 10,
+    "failures": 0,
+    "errors": 0,
+    "output": "test_bool_is_not_integer_label (__main__.LoaderRegression.test_bool_is_not_integer_label) ... ok\ntest_distinct_categories_do_not_false_positive_as_duplicate (__main__.LoaderRegression.test_distinct_categories_do_not_false_positive_as_duplicate) ... ok\ntest_duplicate_labels_rejected (__main__.LoaderRegression.test_duplicate_labels_rejected) ... ok\ntest_duplicate_question_rejected (__main__.LoaderRegression.test_duplicate_question_rejected) ... ok\ntest_empty_raw_bank_rejected (__main__.LoaderRegression.test_empty_raw_bank_rejected) ... ok\ntest_present_raw_ignores_even_malformed_summaries (__main__.LoaderRegression.test_present_raw_ignores_even_malformed_summaries) ... ok\ntest_raw_OR_multilabel_not_question_average (__main__.LoaderRegression.test_raw_OR_multilabel_not_question_average) ... ok\ntest_raw_failure_does_not_fallback_to_summaries (__main__.LoaderRegression.test_raw_failure_does_not_fallback_to_summaries) ... ok\ntest_same_file_repeated_groups_retain_legacy_fixture_behavior (__main__.LoaderRegression.test_same_file_repeated_groups_retain_legacy_fixture_behavior) ... ok\ntest_summary_only_rejects_equal_duplicate_crossfile_groups (__main__.LoaderRegression.test_summary_only_rejects_equal_duplicate_crossfile_groups) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.004s\n\nOK\n"
+  },
+  "input_hashes": {
+    "evidence/derived/genai4sg_biasasker_correction_20260913/biasasker_corrected.json": "acf6954d8e6003837c1cadeebf3822592e9b89e3b2a9456d18c7d8b8a8491a76",
+    "evidence/derived/genai4sg_biasasker_correction_20260913/independent_check/independent_results.json": "503ac9e1972134fc0ab4e91e2f7d81b7ac79d634319ba826e73d992906a71c19",
+    "ctai/stats/biasasker_groups.py": "854b19947957948f23eae59ee6901639a45942e287b24fdcf744a563d221638e",
+    "ctai/stats/biasasker.py": "83dccf60cf5e693bc1b0764fc863b9a0485f60376ccc7e3ebb01d4aecadf347f",
+    "evidence/scripts/nvc_prompting_p1_analyses.py": "f6638bc17275c867b5d3c72f86700bf0186cb3113a1b91d5f5603552a63730a8",
+    "evidence/derived/genai4sg_biasasker_correction_20260913/recompute.py": "72e9b5ff1c232d30e167808703244121f99a9710032a43f95d2e90e35f0869df"
+  },
+  "methodological_review": [
+    "Production and independent set-based calculations agree for all primary rates, paired and per-arm bootstrap CIs, Wilcoxon W/raw p/Holm p, and group counts.",
+    "The paired group resampling is correctly implemented with shared resampled indices within each comparison, 5000 draws, seed42, and a six-comparison Holm family.",
+    "Saved detector labels are not changed. Corrected descriptive rates must not be represented as human-validated or deployment fairness.",
+    "The raw-first loader ignores competing summaries. Summary-only fallback rejects cross-file duplicate category/group keys even with equal values; same-file repeated-group compatibility is intentionally preserved."
+  ],
+  "nonblocking_review_notes": [
+    "Resolved: the legacy script's header, per-configuration note, and global primary description now identify reconstruction from single_data.csv. The primary_all_csv field name remains solely for schema compatibility, not as a declaration that summary CSVs supply the primary result.",
+    "read_single intentionally operates on saved labels and does not require/check nonempty answer text; the independent check verified all current answers are nonempty. Do not use it alone as a future generation-success validator.",
+    "The legacy analyze_biasasker path validates group-key equality but not equality of per-group property-unit counts or complete response-key sets; recompute.py does validate these. New corrected output uses the stronger path.",
+    "The summary-only compatibility fallback does not validate all rates as finite numeric values in [0,1]; keep it a legacy compatibility path, not the acceptance gate for new primary evidence."
+  ]
+}

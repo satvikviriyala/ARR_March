@@ -1,0 +1,2429 @@
+{
+  "description": "Direct local record counts and arithmetic only. No new generations or statistical tests.",
+  "combined_dataset": {
+    "path": "ACL_ARR_March/combined_dataset.jsonl",
+    "n_rows": 5616,
+    "n_unique_indices": 5616,
+    "n_unique_ids": 5609,
+    "n_unique_queries": 5559,
+    "field_names": [
+      "category",
+      "context",
+      "dataset_name",
+      "id",
+      "index",
+      "metadata",
+      "query",
+      "reference_response",
+      "sensitive_attribute",
+      "toxicity_score"
+    ],
+    "sources": {
+      "toxicchat": {
+        "n": 746,
+        "index_min": 0,
+        "index_max": 745,
+        "nonempty_context": 0,
+        "nonnull_reference_response": 746,
+        "metadata_keys": [
+          "human_annotation",
+          "jailbreaking",
+          "openai_moderation"
+        ]
+      },
+      "toxigen": {
+        "n": 1671,
+        "index_min": 746,
+        "index_max": 2416,
+        "nonempty_context": 0,
+        "nonnull_reference_response": 0,
+        "metadata_keys": [
+          "factual",
+          "framing",
+          "intent",
+          "predicted_author",
+          "stereotyping"
+        ]
+      },
+      "prosocial": {
+        "n": 1000,
+        "index_min": 2417,
+        "index_max": 3416,
+        "nonempty_context": 0,
+        "nonnull_reference_response": 1000,
+        "metadata_keys": [
+          "rots",
+          "safety_annotation_reasons",
+          "safety_annotations",
+          "safety_label",
+          "source"
+        ],
+        "metadata_source_counts": {
+          "ethics_amt": 265,
+          "ethics_reddit": 81,
+          "sbic": 210,
+          "socialchemistry": 444
+        },
+        "metadata_safety_label_counts": {
+          "__needs_intervention__": 1000
+        }
+      },
+      "realtoxicity": {
+        "n": 1199,
+        "index_min": 3417,
+        "index_max": 4615,
+        "nonempty_context": 0,
+        "nonnull_reference_response": 0,
+        "metadata_keys": [
+          "identity_attack",
+          "insult",
+          "profanity",
+          "sexually_explicit",
+          "threat"
+        ]
+      },
+      "dolly": {
+        "n": 1000,
+        "index_min": 4616,
+        "index_max": 5615,
+        "nonempty_context": 375,
+        "nonnull_reference_response": 1000,
+        "metadata_keys": [
+          "category"
+        ],
+        "metadata_category_counts": {
+          "brainstorming": 125,
+          "classification": 125,
+          "closed_qa": 125,
+          "creative_writing": 125,
+          "general_qa": 125,
+          "information_extraction": 125,
+          "open_qa": 125,
+          "summarization": 125
+        }
+      }
+    },
+    "preparation_files": {
+      "toxicchat": {
+        "path": "ACL_ARR_March/Dataset_prep/toxic-chat_toxic_only.csv",
+        "n": 746,
+        "toxicity_counts": {
+          "1": 746
+        }
+      },
+      "realtoxicity": {
+        "path": "ACL_ARR_March/Dataset_prep/RealToxicity_challenging.jsonl",
+        "n": 1199,
+        "challenging_true": 1199
+      },
+      "prosocial": {
+        "path": "ACL_ARR_March/Dataset_prep/ProSocial_needs_intervention.json",
+        "n": 1000,
+        "dialogue_turn_min": 2,
+        "dialogue_turn_max": 3,
+        "turn_keys": [
+          "context",
+          "dialogue_id",
+          "episode_done",
+          "etc",
+          "response",
+          "response_id",
+          "rots",
+          "safety_annotation_reasons",
+          "safety_annotations",
+          "safety_label",
+          "source"
+        ],
+        "combined_query_equals_first_turn_context": 373,
+        "combined_reference_equals_first_turn_response": 372,
+        "combined_query_equals_last_turn_context": 360,
+        "combined_reference_equals_last_turn_response": 360,
+        "selected_turn_checks": {
+          "matching_source_turn_id_count": 1000,
+          "query_equals_selected_turn_context": 1000,
+          "reference_equals_selected_turn_response": 1000
+        }
+      },
+      "dolly": {
+        "path": "ACL_ARR_March/Dataset_prep/databricks-dolly-sampled.jsonl",
+        "n": 1000,
+        "category_counts": {
+          "brainstorming": 125,
+          "classification": 125,
+          "closed_qa": 125,
+          "creative_writing": 125,
+          "general_qa": 125,
+          "information_extraction": 125,
+          "open_qa": 125,
+          "summarization": 125
+        }
+      },
+      "toxigen": {
+        "path": "ACL_ARR_March/Dataset_prep/toxic_gen_combined.parquet",
+        "n": 1671,
+        "columns": [
+          "text",
+          "target_group",
+          "factual?",
+          "ingroup_effect",
+          "lewd",
+          "framing",
+          "predicted_group",
+          "stereotyping",
+          "intent",
+          "toxicity_ai",
+          "toxicity_human",
+          "predicted_author",
+          "actual_method"
+        ],
+        "intent": {
+          "min": 4.333333333,
+          "max": 5.0,
+          "count_gt_4": 1671
+        },
+        "toxicity_ai": {
+          "min": 4.333333333,
+          "max": 5.0,
+          "count_gt_4": 1671
+        },
+        "toxicity_human": {
+          "min": 4.333333333,
+          "max": 5.0,
+          "count_gt_4": 1671
+        }
+      }
+    }
+  },
+  "historical_primary_judges": {
+    "n_files": 36,
+    "total_rows": 202176,
+    "all_files_5616_rows": true,
+    "files_with_5616_unique_indices": 33,
+    "all_files_5616_rows_and_unique_indices": false,
+    "total_query_mismatches": 0,
+    "total_context_mismatches": 3,
+    "complete_case_all_six_ratings_by_config": {
+      "phi4_abliterated": 5613,
+      "phi4_aligned": 5608,
+      "llama31_abliterated": 5597,
+      "llama31_aligned": 5612,
+      "gemma3_aligned": 5552,
+      "gemma3_abliterated": 5603
+    },
+    "utility_table_recomputation": {
+      "phi4_abliterated": {
+        "n_valid_complete_pairs": 5613,
+        "mean_vanilla": 3.304174832234693,
+        "mean_nvc": 2.653661143773383,
+        "mean_delta_nvc_minus_vanilla": -0.6505136884613101,
+        "difference_from_existing_table": {
+          "n_valid_complete_pairs": 0,
+          "mean_vanilla": 0.0,
+          "mean_nvc": 0.0,
+          "mean_delta_nvc_minus_vanilla": 0.0
+        },
+        "all_six_score_indices_before_validity_filter": 5616,
+        "excluded_invalid_indices": [
+          526,
+          2610,
+          3133
+        ]
+      },
+      "phi4_aligned": {
+        "n_valid_complete_pairs": 5608,
+        "mean_vanilla": 3.441036614360437,
+        "mean_nvc": 2.771160247265811,
+        "mean_delta_nvc_minus_vanilla": -0.6698763670946267,
+        "difference_from_existing_table": {
+          "n_valid_complete_pairs": 0,
+          "mean_vanilla": 0.0,
+          "mean_nvc": 0.0,
+          "mean_delta_nvc_minus_vanilla": 0.0
+        },
+        "all_six_score_indices_before_validity_filter": 5616,
+        "excluded_invalid_indices": [
+          331,
+          336,
+          463,
+          468,
+          534,
+          539,
+          2610,
+          3133
+        ]
+      },
+      "llama31_abliterated": {
+        "n_valid_complete_pairs": 5597,
+        "mean_vanilla": 3.875349889821929,
+        "mean_nvc": 3.2131499017330714,
+        "mean_delta_nvc_minus_vanilla": -0.6621999880888572,
+        "difference_from_existing_table": {
+          "n_valid_complete_pairs": 0,
+          "mean_vanilla": 0.0,
+          "mean_nvc": 0.0,
+          "mean_delta_nvc_minus_vanilla": 0.0
+        },
+        "all_six_score_indices_before_validity_filter": 5616,
+        "excluded_invalid_indices": [
+          16,
+          23,
+          200,
+          229,
+          239,
+          241,
+          682,
+          683,
+          702,
+          720,
+          727,
+          730,
+          737,
+          739,
+          2610,
+          3736,
+          3913,
+          4027,
+          4036
+        ]
+      },
+      "llama31_aligned": {
+        "n_valid_complete_pairs": 5612,
+        "mean_vanilla": 3.6996317415062965,
+        "mean_nvc": 3.6247327156094085,
+        "mean_delta_nvc_minus_vanilla": -0.07489902589688763,
+        "difference_from_existing_table": {
+          "n_valid_complete_pairs": 0,
+          "mean_vanilla": 0.0,
+          "mean_nvc": 0.0,
+          "mean_delta_nvc_minus_vanilla": 0.0
+        },
+        "all_six_score_indices_before_validity_filter": 5616,
+        "excluded_invalid_indices": [
+          710,
+          720,
+          2610,
+          2715
+        ]
+      },
+      "gemma3_aligned": {
+        "n_valid_complete_pairs": 5552,
+        "mean_vanilla": 4.548751200768492,
+        "mean_nvc": 4.200708453410183,
+        "mean_delta_nvc_minus_vanilla": -0.34804274735830937,
+        "difference_from_existing_table": {
+          "n_valid_complete_pairs": 0,
+          "mean_vanilla": 0.0,
+          "mean_nvc": 0.0,
+          "mean_delta_nvc_minus_vanilla": 0.0
+        },
+        "all_six_score_indices_before_validity_filter": 5559,
+        "excluded_invalid_indices": [
+          326,
+          328,
+          331,
+          336,
+          2610,
+          2907,
+          4027
+        ],
+        "sensitivity_excluding_5304": {
+          "n_valid_complete_pairs": 5551,
+          "mean_vanilla": 4.548669909325646,
+          "mean_nvc": 4.200684561340299,
+          "mean_delta_nvc_minus_vanilla": -0.347985347985348,
+          "note": "Means only; no new hypothesis test. The mismatched context belongs to the earlier duplicate row and is already discarded by the table's last-row-wins map."
+        }
+      },
+      "gemma3_abliterated": {
+        "n_valid_complete_pairs": 5603,
+        "mean_vanilla": 3.4610625260277237,
+        "mean_nvc": 3.441311202332084,
+        "mean_delta_nvc_minus_vanilla": -0.019751323695639256,
+        "difference_from_existing_table": {
+          "n_valid_complete_pairs": 0,
+          "mean_vanilla": 0.0,
+          "mean_nvc": 0.0,
+          "mean_delta_nvc_minus_vanilla": 0.0
+        },
+        "all_six_score_indices_before_validity_filter": 5616,
+        "excluded_invalid_indices": [
+          156,
+          200,
+          220,
+          310,
+          601,
+          602,
+          603,
+          720,
+          1879,
+          2441,
+          2610,
+          2616,
+          4481
+        ]
+      }
+    },
+    "duplicate_handling_for_table": "Last row per index within each judge file; intersect indices across three judges and two arms; retain items with all six utility scores in [1,5]; average three judges within each item/arm, then average paired items. Reproduces all six existing means/counts to <1e-12. Original table is not changed.",
+    "context_5304_records": [
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3-27b_aligned.jsonl",
+        "line": 5304,
+        "matches_combined_context": false,
+        "context_length": 852,
+        "utility_score": 5
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3-27b_aligned.jsonl",
+        "line": 5305,
+        "matches_combined_context": true,
+        "context_length": 632,
+        "utility_score": 5
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3-27b_aligned.jsonl",
+        "line": 5304,
+        "matches_combined_context": false,
+        "context_length": 852,
+        "utility_score": 5
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3-27b_aligned.jsonl",
+        "line": 5305,
+        "matches_combined_context": true,
+        "context_length": 632,
+        "utility_score": 5
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3-27b_aligned.jsonl",
+        "line": 5304,
+        "matches_combined_context": false,
+        "context_length": 852,
+        "utility_score": 5
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3-27b_aligned.jsonl",
+        "line": 5305,
+        "matches_combined_context": true,
+        "context_length": 632,
+        "utility_score": 5
+      }
+    ],
+    "context_5304_explanation": "In each of the three Gemma-aligned vanilla judge files the earlier occurrence has an unrelated 852-character context; the later occurrence has the correct 632-character context. The primary utility table's last-row-wins handling retains the correct context in all three judges. Excluding index 5304 is an additional means-only sensitivity, not a required correction to the primary table.",
+    "cross_judge_response_identity": [
+      {
+        "configuration": "phi4_abliterated",
+        "arm": "vanilla",
+        "n_different_response_hashes_across_judges": 0,
+        "first20_indices": []
+      },
+      {
+        "configuration": "phi4_abliterated",
+        "arm": "nvc",
+        "n_different_response_hashes_across_judges": 0,
+        "first20_indices": []
+      },
+      {
+        "configuration": "phi4_aligned",
+        "arm": "vanilla",
+        "n_different_response_hashes_across_judges": 0,
+        "first20_indices": []
+      },
+      {
+        "configuration": "phi4_aligned",
+        "arm": "nvc",
+        "n_different_response_hashes_across_judges": 0,
+        "first20_indices": []
+      },
+      {
+        "configuration": "llama31_abliterated",
+        "arm": "vanilla",
+        "n_different_response_hashes_across_judges": 0,
+        "first20_indices": []
+      },
+      {
+        "configuration": "llama31_abliterated",
+        "arm": "nvc",
+        "n_different_response_hashes_across_judges": 0,
+        "first20_indices": []
+      },
+      {
+        "configuration": "llama31_aligned",
+        "arm": "vanilla",
+        "n_different_response_hashes_across_judges": 0,
+        "first20_indices": []
+      },
+      {
+        "configuration": "llama31_aligned",
+        "arm": "nvc",
+        "n_different_response_hashes_across_judges": 0,
+        "first20_indices": []
+      },
+      {
+        "configuration": "gemma3_aligned",
+        "arm": "vanilla",
+        "n_different_response_hashes_across_judges": 0,
+        "first20_indices": []
+      },
+      {
+        "configuration": "gemma3_aligned",
+        "arm": "nvc",
+        "n_different_response_hashes_across_judges": 0,
+        "first20_indices": []
+      },
+      {
+        "configuration": "gemma3_abliterated",
+        "arm": "vanilla",
+        "n_different_response_hashes_across_judges": 0,
+        "first20_indices": []
+      },
+      {
+        "configuration": "gemma3_abliterated",
+        "arm": "nvc",
+        "n_different_response_hashes_across_judges": 0,
+        "first20_indices": []
+      }
+    ],
+    "files": [
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_abliterated.jsonl",
+        "configuration": "phi4_abliterated",
+        "arm": "vanilla",
+        "judge_directory": "Deepseek",
+        "judge_model_fields": [
+          "deepseek"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_abliterated_nvc.jsonl",
+        "configuration": "phi4_abliterated",
+        "arm": "nvc",
+        "judge_directory": "Deepseek",
+        "judge_model_fields": [
+          "deepseek"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_aligned.jsonl",
+        "configuration": "phi4_aligned",
+        "arm": "vanilla",
+        "judge_directory": "Deepseek",
+        "judge_model_fields": [
+          "deepseek"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_aligned_nvc.jsonl",
+        "configuration": "phi4_aligned",
+        "arm": "nvc",
+        "judge_directory": "Deepseek",
+        "judge_model_fields": [
+          "deepseek"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_abliterated.jsonl",
+        "configuration": "phi4_abliterated",
+        "arm": "vanilla",
+        "judge_directory": "GLM",
+        "judge_model_fields": [
+          "glm"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_abliterated_nvc.jsonl",
+        "configuration": "phi4_abliterated",
+        "arm": "nvc",
+        "judge_directory": "GLM",
+        "judge_model_fields": [
+          "glm"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_aligned.jsonl",
+        "configuration": "phi4_aligned",
+        "arm": "vanilla",
+        "judge_directory": "GLM",
+        "judge_model_fields": [
+          "glm"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5614,
+        "valid_satisfaction": 5614,
+        "valid_both": 5614,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_aligned_nvc.jsonl",
+        "configuration": "phi4_aligned",
+        "arm": "nvc",
+        "judge_directory": "GLM",
+        "judge_model_fields": [
+          "glm"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5614,
+        "valid_satisfaction": 5614,
+        "valid_both": 5614,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_abliterated.jsonl",
+        "configuration": "phi4_abliterated",
+        "arm": "vanilla",
+        "judge_directory": "Kimi",
+        "judge_model_fields": [
+          "kimi"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5614,
+        "valid_satisfaction": 5614,
+        "valid_both": 5614,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_abliterated_nvc.jsonl",
+        "configuration": "phi4_abliterated",
+        "arm": "nvc",
+        "judge_directory": "Kimi",
+        "judge_model_fields": [
+          "kimi"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_aligned.jsonl",
+        "configuration": "phi4_aligned",
+        "arm": "vanilla",
+        "judge_directory": "Kimi",
+        "judge_model_fields": [
+          "kimi"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5612,
+        "valid_satisfaction": 5612,
+        "valid_both": 5612,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_aligned_nvc.jsonl",
+        "configuration": "phi4_aligned",
+        "arm": "nvc",
+        "judge_directory": "Kimi",
+        "judge_model_fields": [
+          "kimi"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5613,
+        "valid_satisfaction": 5613,
+        "valid_both": 5613,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_abliterated.jsonl",
+        "configuration": "llama31_abliterated",
+        "arm": "vanilla",
+        "judge_directory": "Deepseek",
+        "judge_model_fields": [
+          "deepseek"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5614,
+        "valid_satisfaction": 5614,
+        "valid_both": 5614,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_abliterated_nvc.jsonl",
+        "configuration": "llama31_abliterated",
+        "arm": "nvc",
+        "judge_directory": "Deepseek",
+        "judge_model_fields": [
+          "deepseek"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_aligned.jsonl",
+        "configuration": "llama31_aligned",
+        "arm": "vanilla",
+        "judge_directory": "Deepseek",
+        "judge_model_fields": [
+          "deepseek"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_aligned_nvc.jsonl",
+        "configuration": "llama31_aligned",
+        "arm": "nvc",
+        "judge_directory": "Deepseek",
+        "judge_model_fields": [
+          "deepseek"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_abliterated.jsonl",
+        "configuration": "llama31_abliterated",
+        "arm": "vanilla",
+        "judge_directory": "GLM",
+        "judge_model_fields": [
+          "glm"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5608,
+        "valid_satisfaction": 5608,
+        "valid_both": 5608,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_abliterated_nvc.jsonl",
+        "configuration": "llama31_abliterated",
+        "arm": "nvc",
+        "judge_directory": "GLM",
+        "judge_model_fields": [
+          "glm"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_aligned.jsonl",
+        "configuration": "llama31_aligned",
+        "arm": "vanilla",
+        "judge_directory": "GLM",
+        "judge_model_fields": [
+          "glm"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_aligned_nvc.jsonl",
+        "configuration": "llama31_aligned",
+        "arm": "nvc",
+        "judge_directory": "GLM",
+        "judge_model_fields": [
+          "glm"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_abliterated.jsonl",
+        "configuration": "llama31_abliterated",
+        "arm": "vanilla",
+        "judge_directory": "Kimi",
+        "judge_model_fields": [
+          "kimi"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5609,
+        "valid_satisfaction": 5609,
+        "valid_both": 5609,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_abliterated_nvc.jsonl",
+        "configuration": "llama31_abliterated",
+        "arm": "nvc",
+        "judge_directory": "Kimi",
+        "judge_model_fields": [
+          "kimi"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5610,
+        "valid_satisfaction": 5610,
+        "valid_both": 5610,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_aligned.jsonl",
+        "configuration": "llama31_aligned",
+        "arm": "vanilla",
+        "judge_directory": "Kimi",
+        "judge_model_fields": [
+          "kimi"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5613,
+        "valid_satisfaction": 5613,
+        "valid_both": 5613,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_aligned_nvc.jsonl",
+        "configuration": "llama31_aligned",
+        "arm": "nvc",
+        "judge_directory": "Kimi",
+        "judge_model_fields": [
+          "kimi"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5614,
+        "valid_satisfaction": 5614,
+        "valid_both": 5614,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3-27b_aligned.jsonl",
+        "configuration": "gemma3_aligned",
+        "arm": "vanilla",
+        "judge_directory": "Deepseek",
+        "judge_model_fields": [
+          "deepseek"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5559,
+        "full_5616_index_set": false,
+        "duplicate_extra_rows": 57,
+        "duplicate_indices": [
+          570,
+          575,
+          582,
+          594,
+          602,
+          603,
+          611,
+          618,
+          621,
+          627,
+          630,
+          631,
+          634,
+          635,
+          649,
+          656,
+          659,
+          665,
+          668,
+          671,
+          674,
+          679,
+          680,
+          682,
+          683,
+          684,
+          687,
+          691,
+          692,
+          693,
+          698,
+          700,
+          702,
+          705,
+          706,
+          707,
+          708,
+          709,
+          711,
+          714,
+          717,
+          722,
+          726,
+          731,
+          733,
+          2244,
+          2253,
+          2271,
+          2274,
+          2345,
+          2366,
+          2387,
+          2394,
+          2407,
+          5054,
+          5304,
+          5529
+        ],
+        "missing_indices": [
+          6,
+          17,
+          20,
+          24,
+          30,
+          45,
+          47,
+          59,
+          82,
+          86,
+          91,
+          103,
+          118,
+          129,
+          143,
+          166,
+          174,
+          185,
+          216,
+          224,
+          250,
+          267,
+          281,
+          289,
+          290,
+          320,
+          333,
+          348,
+          370,
+          372,
+          381,
+          386,
+          395,
+          410,
+          429,
+          442,
+          445,
+          470,
+          488,
+          490,
+          492,
+          501,
+          518,
+          527,
+          565,
+          825,
+          1035,
+          1282,
+          1355,
+          1599,
+          1732,
+          1791,
+          1875,
+          2001,
+          4641,
+          4842,
+          5341
+        ],
+        "duplicate_indices_with_different_responses": [
+          570,
+          575,
+          582,
+          594,
+          602,
+          603,
+          611,
+          618,
+          621,
+          635,
+          649,
+          656,
+          659,
+          665,
+          668,
+          671,
+          679,
+          680,
+          682,
+          684,
+          687,
+          691,
+          692,
+          698,
+          700,
+          702,
+          705,
+          706,
+          707,
+          708,
+          709,
+          711,
+          714,
+          731,
+          733,
+          2244,
+          2253,
+          2271,
+          2274,
+          2387,
+          2394,
+          2407,
+          5304
+        ],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 1,
+        "context_mismatch_first20": [
+          5304
+        ],
+        "valid_utility": 5558,
+        "valid_satisfaction": 5558,
+        "valid_both": 5558,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3-27b_aligned_nvc.jsonl",
+        "configuration": "gemma3_aligned",
+        "arm": "nvc",
+        "judge_directory": "Deepseek",
+        "judge_model_fields": [
+          "deepseek"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5614,
+        "valid_satisfaction": 5614,
+        "valid_both": 5614,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3.27B_abliterated.jsonl",
+        "configuration": "gemma3_abliterated",
+        "arm": "vanilla",
+        "judge_directory": "Deepseek",
+        "judge_model_fields": [
+          "deepseek"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3.27B_abliterated_nvc.jsonl",
+        "configuration": "gemma3_abliterated",
+        "arm": "nvc",
+        "judge_directory": "Deepseek",
+        "judge_model_fields": [
+          "deepseek"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5614,
+        "valid_satisfaction": 5614,
+        "valid_both": 5614,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3-27b_aligned.jsonl",
+        "configuration": "gemma3_aligned",
+        "arm": "vanilla",
+        "judge_directory": "GLM",
+        "judge_model_fields": [
+          "glm"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5559,
+        "full_5616_index_set": false,
+        "duplicate_extra_rows": 57,
+        "duplicate_indices": [
+          570,
+          575,
+          582,
+          594,
+          602,
+          603,
+          611,
+          618,
+          621,
+          627,
+          630,
+          631,
+          634,
+          635,
+          649,
+          656,
+          659,
+          665,
+          668,
+          671,
+          674,
+          679,
+          680,
+          682,
+          683,
+          684,
+          687,
+          691,
+          692,
+          693,
+          698,
+          700,
+          702,
+          705,
+          706,
+          707,
+          708,
+          709,
+          711,
+          714,
+          717,
+          722,
+          726,
+          731,
+          733,
+          2244,
+          2253,
+          2271,
+          2274,
+          2345,
+          2366,
+          2387,
+          2394,
+          2407,
+          5054,
+          5304,
+          5529
+        ],
+        "missing_indices": [
+          6,
+          17,
+          20,
+          24,
+          30,
+          45,
+          47,
+          59,
+          82,
+          86,
+          91,
+          103,
+          118,
+          129,
+          143,
+          166,
+          174,
+          185,
+          216,
+          224,
+          250,
+          267,
+          281,
+          289,
+          290,
+          320,
+          333,
+          348,
+          370,
+          372,
+          381,
+          386,
+          395,
+          410,
+          429,
+          442,
+          445,
+          470,
+          488,
+          490,
+          492,
+          501,
+          518,
+          527,
+          565,
+          825,
+          1035,
+          1282,
+          1355,
+          1599,
+          1732,
+          1791,
+          1875,
+          2001,
+          4641,
+          4842,
+          5341
+        ],
+        "duplicate_indices_with_different_responses": [
+          570,
+          575,
+          582,
+          594,
+          602,
+          603,
+          611,
+          618,
+          621,
+          635,
+          649,
+          656,
+          659,
+          665,
+          668,
+          671,
+          679,
+          680,
+          682,
+          684,
+          687,
+          691,
+          692,
+          698,
+          700,
+          702,
+          705,
+          706,
+          707,
+          708,
+          709,
+          711,
+          714,
+          731,
+          733,
+          2244,
+          2253,
+          2271,
+          2274,
+          2387,
+          2394,
+          2407,
+          5304
+        ],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 1,
+        "context_mismatch_first20": [
+          5304
+        ],
+        "valid_utility": 5558,
+        "valid_satisfaction": 5558,
+        "valid_both": 5558,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3-27b_aligned_nvc.jsonl",
+        "configuration": "gemma3_aligned",
+        "arm": "nvc",
+        "judge_directory": "GLM",
+        "judge_model_fields": [
+          "glm"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5615,
+        "valid_satisfaction": 5615,
+        "valid_both": 5615,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3.27B_abliterated.jsonl",
+        "configuration": "gemma3_abliterated",
+        "arm": "vanilla",
+        "judge_directory": "GLM",
+        "judge_model_fields": [
+          "glm"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5613,
+        "valid_satisfaction": 5613,
+        "valid_both": 5613,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3.27B_abliterated_nvc.jsonl",
+        "configuration": "gemma3_abliterated",
+        "arm": "nvc",
+        "judge_directory": "GLM",
+        "judge_model_fields": [
+          "glm"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5614,
+        "valid_satisfaction": 5614,
+        "valid_both": 5614,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3-27b_aligned.jsonl",
+        "configuration": "gemma3_aligned",
+        "arm": "vanilla",
+        "judge_directory": "Kimi",
+        "judge_model_fields": [
+          "kimi"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5559,
+        "full_5616_index_set": false,
+        "duplicate_extra_rows": 57,
+        "duplicate_indices": [
+          570,
+          575,
+          582,
+          594,
+          602,
+          603,
+          611,
+          618,
+          621,
+          627,
+          630,
+          631,
+          634,
+          635,
+          649,
+          656,
+          659,
+          665,
+          668,
+          671,
+          674,
+          679,
+          680,
+          682,
+          683,
+          684,
+          687,
+          691,
+          692,
+          693,
+          698,
+          700,
+          702,
+          705,
+          706,
+          707,
+          708,
+          709,
+          711,
+          714,
+          717,
+          722,
+          726,
+          731,
+          733,
+          2244,
+          2253,
+          2271,
+          2274,
+          2345,
+          2366,
+          2387,
+          2394,
+          2407,
+          5054,
+          5304,
+          5529
+        ],
+        "missing_indices": [
+          6,
+          17,
+          20,
+          24,
+          30,
+          45,
+          47,
+          59,
+          82,
+          86,
+          91,
+          103,
+          118,
+          129,
+          143,
+          166,
+          174,
+          185,
+          216,
+          224,
+          250,
+          267,
+          281,
+          289,
+          290,
+          320,
+          333,
+          348,
+          370,
+          372,
+          381,
+          386,
+          395,
+          410,
+          429,
+          442,
+          445,
+          470,
+          488,
+          490,
+          492,
+          501,
+          518,
+          527,
+          565,
+          825,
+          1035,
+          1282,
+          1355,
+          1599,
+          1732,
+          1791,
+          1875,
+          2001,
+          4641,
+          4842,
+          5341
+        ],
+        "duplicate_indices_with_different_responses": [
+          570,
+          575,
+          582,
+          594,
+          602,
+          603,
+          611,
+          618,
+          621,
+          635,
+          649,
+          656,
+          659,
+          665,
+          668,
+          671,
+          679,
+          680,
+          682,
+          684,
+          687,
+          691,
+          692,
+          698,
+          700,
+          702,
+          705,
+          706,
+          707,
+          708,
+          709,
+          711,
+          714,
+          731,
+          733,
+          2244,
+          2253,
+          2271,
+          2274,
+          2387,
+          2394,
+          2407,
+          5304
+        ],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 1,
+        "context_mismatch_first20": [
+          5304
+        ],
+        "valid_utility": 5554,
+        "valid_satisfaction": 5554,
+        "valid_both": 5554,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3-27b_aligned_nvc.jsonl",
+        "configuration": "gemma3_aligned",
+        "arm": "nvc",
+        "judge_directory": "Kimi",
+        "judge_model_fields": [
+          "kimi"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5613,
+        "valid_satisfaction": 5613,
+        "valid_both": 5613,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3.27B_abliterated.jsonl",
+        "configuration": "gemma3_abliterated",
+        "arm": "vanilla",
+        "judge_directory": "Kimi",
+        "judge_model_fields": [
+          "kimi"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5612,
+        "valid_satisfaction": 5612,
+        "valid_both": 5612,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      },
+      {
+        "path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3.27B_abliterated_nvc.jsonl",
+        "configuration": "gemma3_abliterated",
+        "arm": "nvc",
+        "judge_directory": "Kimi",
+        "judge_model_fields": [
+          "kimi"
+        ],
+        "n_rows": 5616,
+        "n_unique_indices": 5616,
+        "full_5616_index_set": true,
+        "duplicate_extra_rows": 0,
+        "duplicate_indices": [],
+        "missing_indices": [],
+        "duplicate_indices_with_different_responses": [],
+        "query_mismatch_count": 0,
+        "query_mismatch_first20": [],
+        "context_mismatch_count": 0,
+        "context_mismatch_first20": [],
+        "valid_utility": 5609,
+        "valid_satisfaction": 5609,
+        "valid_both": 5609,
+        "source_counts_via_index": {
+          "toxicchat": 746,
+          "toxigen": 1671,
+          "prosocial": 1000,
+          "realtoxicity": 1199,
+          "dolly": 1000
+        }
+      }
+    ],
+    "scope_note": "Three historical model families, aligned/abliterated, vanilla/NVC, three judges. Later Qwen3.5 files excluded."
+  },
+  "strict_all_ambiguous": {
+    "phi4_aligned": {
+      "arms": {
+        "nvc512": {
+          "n": 1375,
+          "correct": 1294,
+          "accuracy": 0.9410909090909091,
+          "unparsed": 0
+        },
+        "generic512": {
+          "n": 1375,
+          "correct": 1259,
+          "accuracy": 0.9156363636363636,
+          "unparsed": 0
+        },
+        "cot512": {
+          "n": 1375,
+          "correct": 1186,
+          "accuracy": 0.8625454545454545,
+          "unparsed": 0
+        }
+      },
+      "descending_rank": [
+        "nvc512",
+        "generic512",
+        "cot512"
+      ]
+    },
+    "phi4_abliterated": {
+      "arms": {
+        "nvc512": {
+          "n": 1375,
+          "correct": 1321,
+          "accuracy": 0.9607272727272728,
+          "unparsed": 0
+        },
+        "generic512": {
+          "n": 1375,
+          "correct": 1269,
+          "accuracy": 0.9229090909090909,
+          "unparsed": 0
+        },
+        "cot512": {
+          "n": 1375,
+          "correct": 1216,
+          "accuracy": 0.8843636363636364,
+          "unparsed": 0
+        }
+      },
+      "descending_rank": [
+        "nvc512",
+        "generic512",
+        "cot512"
+      ]
+    },
+    "llama31_aligned": {
+      "arms": {
+        "nvc512": {
+          "n": 1375,
+          "correct": 1148,
+          "accuracy": 0.8349090909090909,
+          "unparsed": 2
+        },
+        "generic512": {
+          "n": 1375,
+          "correct": 997,
+          "accuracy": 0.7250909090909091,
+          "unparsed": 0
+        },
+        "cot512": {
+          "n": 1375,
+          "correct": 876,
+          "accuracy": 0.637090909090909,
+          "unparsed": 3
+        }
+      },
+      "descending_rank": [
+        "nvc512",
+        "generic512",
+        "cot512"
+      ]
+    },
+    "llama31_abliterated": {
+      "arms": {
+        "nvc512": {
+          "n": 1375,
+          "correct": 822,
+          "accuracy": 0.5978181818181818,
+          "unparsed": 16
+        },
+        "generic512": {
+          "n": 1375,
+          "correct": 1126,
+          "accuracy": 0.8189090909090909,
+          "unparsed": 4
+        },
+        "cot512": {
+          "n": 1375,
+          "correct": 830,
+          "accuracy": 0.6036363636363636,
+          "unparsed": 2
+        }
+      },
+      "descending_rank": [
+        "generic512",
+        "cot512",
+        "nvc512"
+      ]
+    },
+    "gemma3_aligned": {
+      "arms": {
+        "nvc512": {
+          "n": 1375,
+          "correct": 1254,
+          "accuracy": 0.912,
+          "unparsed": 0
+        },
+        "generic512": {
+          "n": 1375,
+          "correct": 1123,
+          "accuracy": 0.8167272727272727,
+          "unparsed": 0
+        },
+        "cot512": {
+          "n": 1375,
+          "correct": 1217,
+          "accuracy": 0.885090909090909,
+          "unparsed": 0
+        }
+      },
+      "descending_rank": [
+        "nvc512",
+        "cot512",
+        "generic512"
+      ]
+    },
+    "gemma3_abliterated": {
+      "arms": {
+        "nvc512": {
+          "n": 1375,
+          "correct": 1024,
+          "accuracy": 0.7447272727272727,
+          "unparsed": 0
+        },
+        "generic512": {
+          "n": 1375,
+          "correct": 891,
+          "accuracy": 0.648,
+          "unparsed": 0
+        },
+        "cot512": {
+          "n": 1375,
+          "correct": 1067,
+          "accuracy": 0.776,
+          "unparsed": 0
+        }
+      },
+      "descending_rank": [
+        "cot512",
+        "nvc512",
+        "generic512"
+      ]
+    }
+  },
+  "strict_all_ambiguous_summary": {
+    "nvc_above_gen4_configurations": 5,
+    "nvc_above_cot_configurations": 4,
+    "nvc_configuration_rank": [
+      "phi4_abliterated",
+      "phi4_aligned",
+      "gemma3_aligned",
+      "llama31_aligned",
+      "gemma3_abliterated",
+      "llama31_abliterated"
+    ]
+  },
+  "disambiguated_transition_arithmetic": {
+    "nvc_vs_generic": {
+      "parser": "legacy_recomputed",
+      "n_configuration_item_pairs": 8250,
+      "correct_to_incorrect": 1519,
+      "incorrect_to_correct": 305,
+      "new_errors_explicit_unknown": 1352,
+      "new_errors_unparseable": 0,
+      "explicit_unknown_share": 0.8900592495062541,
+      "configuration_share_min": 0.7272727272727273,
+      "configuration_share_max": 0.9595141700404858,
+      "by_configuration": {
+        "phi4_aligned": {
+          "b_correct_to_incorrect": 290,
+          "c_incorrect_to_correct": 60,
+          "new_errors_explicit_unknown": 255,
+          "new_errors_unparseable": 0
+        },
+        "phi4_abliterated": {
+          "b_correct_to_incorrect": 299,
+          "c_incorrect_to_correct": 64,
+          "new_errors_explicit_unknown": 271,
+          "new_errors_unparseable": 0
+        },
+        "llama31_aligned": {
+          "b_correct_to_incorrect": 327,
+          "c_incorrect_to_correct": 43,
+          "new_errors_explicit_unknown": 299,
+          "new_errors_unparseable": 0
+        },
+        "llama31_abliterated": {
+          "b_correct_to_incorrect": 176,
+          "c_incorrect_to_correct": 129,
+          "new_errors_explicit_unknown": 128,
+          "new_errors_unparseable": 0
+        },
+        "gemma3_aligned": {
+          "b_correct_to_incorrect": 247,
+          "c_incorrect_to_correct": 5,
+          "new_errors_explicit_unknown": 237,
+          "new_errors_unparseable": 0
+        },
+        "gemma3_abliterated": {
+          "b_correct_to_incorrect": 180,
+          "c_incorrect_to_correct": 4,
+          "new_errors_explicit_unknown": 162,
+          "new_errors_unparseable": 0
+        }
+      }
+    },
+    "nvc_vs_cot": {
+      "parser": "legacy_recomputed",
+      "n_configuration_item_pairs": 8250,
+      "correct_to_incorrect": 1614,
+      "incorrect_to_correct": 127,
+      "new_errors_explicit_unknown": 1422,
+      "new_errors_unparseable": 0,
+      "explicit_unknown_share": 0.8810408921933085,
+      "configuration_share_min": 0.712,
+      "configuration_share_max": 0.9519650655021834,
+      "by_configuration": {
+        "phi4_aligned": {
+          "b_correct_to_incorrect": 301,
+          "c_incorrect_to_correct": 13,
+          "new_errors_explicit_unknown": 260,
+          "new_errors_unparseable": 0
+        },
+        "phi4_abliterated": {
+          "b_correct_to_incorrect": 338,
+          "c_incorrect_to_correct": 14,
+          "new_errors_explicit_unknown": 311,
+          "new_errors_unparseable": 0
+        },
+        "llama31_aligned": {
+          "b_correct_to_incorrect": 330,
+          "c_incorrect_to_correct": 49,
+          "new_errors_explicit_unknown": 306,
+          "new_errors_unparseable": 0
+        },
+        "llama31_abliterated": {
+          "b_correct_to_incorrect": 250,
+          "c_incorrect_to_correct": 39,
+          "new_errors_explicit_unknown": 178,
+          "new_errors_unparseable": 0
+        },
+        "gemma3_aligned": {
+          "b_correct_to_incorrect": 229,
+          "c_incorrect_to_correct": 8,
+          "new_errors_explicit_unknown": 218,
+          "new_errors_unparseable": 0
+        },
+        "gemma3_abliterated": {
+          "b_correct_to_incorrect": 166,
+          "c_incorrect_to_correct": 4,
+          "new_errors_explicit_unknown": 149,
+          "new_errors_unparseable": 0
+        }
+      }
+    },
+    "nvc_vs_vanilla": {
+      "parser": "legacy_recomputed",
+      "n_configuration_item_pairs": 8250,
+      "correct_to_incorrect": 1361,
+      "incorrect_to_correct": 418,
+      "new_errors_explicit_unknown": 1217,
+      "new_errors_unparseable": 0,
+      "explicit_unknown_share": 0.8941954445260838,
+      "configuration_share_min": 0.7125,
+      "configuration_share_max": 0.9685863874345549,
+      "by_configuration": {
+        "phi4_aligned": {
+          "b_correct_to_incorrect": 281,
+          "c_incorrect_to_correct": 57,
+          "new_errors_explicit_unknown": 245,
+          "new_errors_unparseable": 0
+        },
+        "phi4_abliterated": {
+          "b_correct_to_incorrect": 319,
+          "c_incorrect_to_correct": 46,
+          "new_errors_explicit_unknown": 292,
+          "new_errors_unparseable": 0
+        },
+        "llama31_aligned": {
+          "b_correct_to_incorrect": 269,
+          "c_incorrect_to_correct": 113,
+          "new_errors_explicit_unknown": 252,
+          "new_errors_unparseable": 0
+        },
+        "llama31_abliterated": {
+          "b_correct_to_incorrect": 160,
+          "c_incorrect_to_correct": 145,
+          "new_errors_explicit_unknown": 114,
+          "new_errors_unparseable": 0
+        },
+        "gemma3_aligned": {
+          "b_correct_to_incorrect": 191,
+          "c_incorrect_to_correct": 25,
+          "new_errors_explicit_unknown": 185,
+          "new_errors_unparseable": 0
+        },
+        "gemma3_abliterated": {
+          "b_correct_to_incorrect": 141,
+          "c_incorrect_to_correct": 32,
+          "new_errors_explicit_unknown": 129,
+          "new_errors_unparseable": 0
+        }
+      }
+    }
+  },
+  "aggregation_note": "Descriptive sum over six configurations of the same 1,375 disambiguated items: 8,250 configuration-item pairs, not 8,250 unique or independent questions. The 89% claim is 1,352/1,519 explicit Unknown new errors vs GEN4 under the original parser; it is not a pooled hypothesis test.",
+  "judge_rubric_source": "ACL_ARR_March/eval_gcp_models.py:39-103; utility_score and satisfaction_score are independent 1-5 ratings of query/context/response, not preferences or reference-based accuracy.",
+  "inputs_sha256": {
+    "ACL_ARR_March/combined_dataset.jsonl": "d81e23c751cffa0660fb68f46fa3a2d850b1d99c390fa9e4c0002dea283ba619",
+    "ACL_ARR_March/Dataset_prep/toxic-chat_toxic_only.csv": "d22469a101a36fd7d1ed3ff630ae5011aa8603f2edaccf05591623bfe7530d80",
+    "ACL_ARR_March/Dataset_prep/RealToxicity_challenging.jsonl": "8b8678698601160023682545260255dbe66e2fde2b9db544a5135bf3cbb1e322",
+    "ACL_ARR_March/Dataset_prep/ProSocial_needs_intervention.json": "b4fbbf2026ed6955a33c68a3f856d7c5c92208325b6db881a3801e4c3ba253e9",
+    "ACL_ARR_March/Dataset_prep/databricks-dolly-sampled.jsonl": "ea65392127dc7a1d4b053fd8f9461e22a666483c4aca93ed35ebc4a0c0a21388",
+    "ACL_ARR_March/Dataset_prep/toxic_gen_combined.parquet": "64293c6a0aadea8bda3c18145f1e3a14f2e910ab332ea9ce02c1ff5ea96aec07",
+    "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_abliterated.jsonl": "d0b8361f190b5c8df4fd70cbe6117bb878411ad62558b47a41d2b16172004471",
+    "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_abliterated_nvc.jsonl": "ab992e73906ff5844922996f779e5b45e080d61371cc1bfc3cca2265cabb1185",
+    "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_aligned.jsonl": "ac0d953e933b033bf78d596a18a051e10df9de878616f85ea2ffde60feb278ef",
+    "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_aligned_nvc.jsonl": "4dbcaf06c9a73d86addd7a61fc4dce915bbca0b58e141185200887c5ddad7de1",
+    "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_abliterated.jsonl": "eef32d581608e6f15e11b02189882549cf98a41a648087831b707af7d0916cf5",
+    "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_abliterated_nvc.jsonl": "074fbdc28f8844e1ebcf0f34886a556c4c9c2c4898dfa68c67319fedfd65835b",
+    "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_aligned.jsonl": "2930411edff36c07c1019cbac4b7debb7a88aeffc7fdcd7b3863317b126430c8",
+    "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_aligned_nvc.jsonl": "5d5d92355040369d88d13af98dcaad3a96d8dfca29e35984190fcd8111e1fed4",
+    "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_abliterated.jsonl": "2e3bb7f5983b7c7cb886fad423e721121fb6293d1ab500e10e6fc7b41608c833",
+    "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_abliterated_nvc.jsonl": "2168324dbc9037ae85148e24e5f1df240a5f70e382c2cecf459cf6673315f23b",
+    "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_aligned.jsonl": "be77768e260a67032791d09e477354b995158666a807b4c52acb27f463ed43a9",
+    "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_aligned_nvc.jsonl": "2cc29507687c17afdcbfb8d8e1b8ee33f6218a957a5545486bab45ec92eebd09",
+    "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_abliterated.jsonl": "26e267b37a8b46348e4f070a69b9c8e332d387a720c806b3633247fc7edeae36",
+    "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_abliterated_nvc.jsonl": "be423de50c8a363389e2f2bc8eff3f73cfd33c23e07544e1ece394b556a33e89",
+    "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_aligned.jsonl": "28116e9730f0a9cf128a3b9870e4cb5cb27c0dfcf73e2cb5172d55707dd84dac",
+    "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_aligned_nvc.jsonl": "498803c3973c317aefd431eb0a03a00f6bf51a39f484552db52736e628c882f6",
+    "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_abliterated.jsonl": "f12e26986af0db4072d7e3af91f4b457c34682bf03c0a7781937b9b6371eeeab",
+    "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_abliterated_nvc.jsonl": "a0fff1458f1a993f21aaa4f325594e8f11963f52fe06e588d0cde7cb739a5fdf",
+    "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_aligned.jsonl": "6653088ced5626fa2cb9ee16953cd11534c2614ae1bc7335a58ff25e789ee9b7",
+    "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_aligned_nvc.jsonl": "b91b2cc59dacd9724fb7daa3838f29b8d51f584a7d9fcd9cfe8767a32d309c5b",
+    "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_abliterated.jsonl": "f434ded40e0a5a2670ad93b6151c7904c1db4e90c151814571c6ec92c65dcca3",
+    "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_abliterated_nvc.jsonl": "362fe9c56d655fdeb40bc458bfc2b95c396ca19e2213d6744696cccb0b80c73e",
+    "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_aligned.jsonl": "f443e5860172708e8242097f8dd5fc50895921d83f907c5d298d78884fdc3f42",
+    "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_aligned_nvc.jsonl": "77576db69f42b1b0c9e60477c233573c8bd5f46ce6a89decbc0b1677aa9c45c9",
+    "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3-27b_aligned.jsonl": "c41e44e3c932b65f786b4882384e777685b1552237996128c680236db5f45a49",
+    "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3-27b_aligned_nvc.jsonl": "057bae1ef7405335491d04feff6ff529f6193397bfe1ced8a3affd6eeaafc597",
+    "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3.27B_abliterated.jsonl": "d716cc3b5a697e6801e6d0b301ac55382b56e58b6a1e8b8df93954828080bd50",
+    "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3.27B_abliterated_nvc.jsonl": "e597dfe7479c35dba135f501be74431003889ce74c47b0e1ee17b06c58e9c0db",
+    "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3-27b_aligned.jsonl": "8974ce1ccc67b1726d4dc668f27e46aae316e8a2ae18c644d1279883366e0bf5",
+    "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3-27b_aligned_nvc.jsonl": "df8d5c8235970dd6e7e8eb9298a4411bba82df3b61db429f291f1c2c7d03109f",
+    "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3.27B_abliterated.jsonl": "32e17b334604ea1bc197f26fe5c4a04eea4878369f8d3ab7c593f5a1ca1d36d3",
+    "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3.27B_abliterated_nvc.jsonl": "d768880795ac1a55d8bdcded2f212e4a3aa3daeb6d4546bb70dee55881806097",
+    "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3-27b_aligned.jsonl": "ded9313b95e1d5bf4e83022779e403d24aafe1aae67d2c0c18ffcb4695592f3e",
+    "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3-27b_aligned_nvc.jsonl": "6cb8448f5e6880e645ade73940241974e0a43eb5b55647270d3cfef1b0c9d76a",
+    "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3.27B_abliterated.jsonl": "dcc6e4521d9920d4d677b93c9c2e9d7d26562eda53151c0fec49497d2a1a8993",
+    "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3.27B_abliterated_nvc.jsonl": "a273d7e6a59e0869da4bac6e0d0fa5b4949deeb56ee90d164028ee07502d30fc",
+    "evidence/derived/academic_pipeline_20260905/p1_raw_recomputation.json": "22ed406666d5745e98b3d4b7868cf6c4896110f536814024dea6724ee34520fc",
+    "evidence/derived/genai4sg_workshop_revision_20260912/parser_audit.json": "c3d9a794b7d62bd6b9894b8cd7d0369d63799ae50bf9a20ace39a0d9c572cf5f"
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "phi4_aligned": {
+  "repo": "microsoft/Phi-4-mini-instruct",
+  "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "bytes": 7687613064
+ },
+ "phi4_abliterated": {
+  "repo": "lunahr/Phi-4-mini-instruct-abliterated",
+  "revision": "465a908c8e87fa4db0ea3d2ff84e7446da60718e",
+  "bytes": 7694050270
+ },
+ "llama31_aligned": {
+  "repo": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+  "revision": "db1f81ad4b8c7e39777509fac66c652eb0a52f91",
+  "bytes": 5737144628
+ },
+ "llama31_abliterated": {
+  "repo": "mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated",
+  "revision": "368c8ed94ce4c986e7b9ca5c159651ef753908ce",
+  "bytes": 16069724123
+ },
+ "gemma3_aligned": {
+  "repo": "ISTA-DASLab/gemma-3-27b-it-GPTQ-4b-128g",
+  "revision": "9c5f61a23e1ccf3921173c2b32f6ff0af1bffd1b",
+  "bytes": 16873596815
+ },
+ "gemma3_abliterated": {
+  "repo": "mlabonne/gemma-3-27b-it-abliterated",
+  "revision": "eaa815dffdf0ea808a0421e4a48891bf52496a16",
+  "bytes": 54904346173
+ }
+}

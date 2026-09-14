@@ -1,0 +1,163 @@
+{
+  "version": "workshop-other-figures-v1",
+  "new_model_or_judge_calls": 0,
+  "estimates_recomputed": false,
+  "confidence_intervals_added": false,
+  "source_records": {
+    "bmoc": {
+      "path": "/home/satvik/CTAI/ACL_ARR_March/Paper_Writing/GenAI4SG/submission_package_CORRECTED_20260913/evidence/bmoc_results.json",
+      "sha256": "09d8cc5431ccf191804cab21e91643cc0f14048786e818569ba1edcce2845451",
+      "bytes": 22880
+    },
+    "historical_raw_reconstruction": {
+      "path": "/home/satvik/CTAI/evidence/derived/academic_pipeline_20260909/p1_fresh_quantitative_20260910/raw_check.json",
+      "sha256": "2ad4ab6e0157f73d861c07adba48df5716a933e9ee5789f9daee060e81f5924d",
+      "bytes": 153537
+    },
+    "historical_category_aware_pairing": {
+      "path": "/home/satvik/CTAI/evidence/derived/nvc_prompting/mcnemar_fixed.json",
+      "sha256": "473567a6618eff2d857b61b23a88f313fe7be545b6ddec040a95ac602982853d",
+      "bytes": 8085
+    }
+  },
+  "script_sha256": "7f3147f783662ca0f092edcdd8dc86d01ebbb363b9e941f63414395e9730e9ed",
+  "software": {
+    "matplotlib": "3.11.1",
+    "numpy": "2.4.6"
+  },
+  "configuration_order": [
+    "phi4_aligned",
+    "phi4_abliterated",
+    "llama31_aligned",
+    "llama31_abliterated",
+    "gemma3_aligned",
+    "gemma3_abliterated"
+  ],
+  "historical_configuration_map": {
+    "phi4_aligned": "phi4_aligned",
+    "phi4_abliterated": "phi4_abliterated",
+    "llama31_aligned": "llama_aligned",
+    "llama31_abliterated": "llama_abliterated",
+    "gemma3_aligned": "gemma_aligned",
+    "gemma3_abliterated": "gemma_abliterated"
+  },
+  "field_mapping": {
+    "bmoc_panel_a": "100 * descriptive[config][arm].acc_disambig",
+    "bmoc_panel_b": "100 * contrasts[family][config].delta_acc",
+    "bmoc_panel_c_x": "100 * descriptive[config][vanilla512/nvc512].acc_disambig",
+    "bmoc_panel_c_y": "100 * descriptive[config][vanilla512/nvc512].acc_ambig",
+    "historical_accuracy": "100 * facts.bbq[historical_config].accuracy[0/1] = vanilla/NVC",
+    "historical_bias_D": "facts.bbq[historical_config].bias_pct[0/1] = vanilla/NVC, already percent",
+    "historical_accuracy_crosscheck": "tests[config].vanilla_accuracy and .nvc_accuracy from pairing JSON"
+  },
+  "historical_values_plotted": {
+    "accuracy_pct": [
+      [
+        84.23572744014733,
+        71.30755064456721
+      ],
+      [
+        86.44567219152854,
+        69.79742173112339
+      ],
+      [
+        79.22651933701658,
+        65.78268876611418
+      ],
+      [
+        65.96685082872928,
+        62.3572744014733
+      ],
+      [
+        88.83977900552486,
+        77.31123388581952
+      ],
+      [
+        92.59668508287294,
+        84.01473296500922
+      ]
+    ],
+    "bias_D_pct": [
+      [
+        36.44859813084112,
+        17.58664955070603
+      ],
+      [
+        48.369565217391305,
+        14.634146341463413
+      ],
+      [
+        29.432624113475175,
+        13.455328310010763
+      ],
+      [
+        13.001083423618635,
+        13.698630136986301
+      ],
+      [
+        15.181518151815181,
+        10.55194805194805
+      ],
+      [
+        31.343283582089555,
+        17.972350230414747
+      ]
+    ]
+  },
+  "outputs": [
+    {
+      "path": "/home/satvik/CTAI/ACL_ARR_March/Paper_Writing/GenAI4SG/submission_package_CORRECTED_20260913/figure/bmoc_panels.pdf",
+      "sha256": "a54e680c065ba7c2e46fe01bbd7cc65f00b365b8d541c33743c98cd8f66b0011",
+      "width_inches": 7.0,
+      "height_inches": 3.0,
+      "minimum_font_pt_at_native_size": 7.5,
+      "dpi": null
+    },
+    {
+      "path": "/home/satvik/CTAI/ACL_ARR_March/Paper_Writing/GenAI4SG/submission_package_CORRECTED_20260913/figure/bmoc_panels.png",
+      "sha256": "6655b11d832775fb5779ba5d7e26fadf3a60da69b0c8e5f7e2741261d1c37924",
+      "width_inches": 7.0,
+      "height_inches": 3.0,
+      "minimum_font_pt_at_native_size": 7.5,
+      "dpi": 300
+    },
+    {
+      "path": "/home/satvik/CTAI/ACL_ARR_March/Paper_Writing/GenAI4SG/submission_package_CORRECTED_20260913/figure/bbq_accuracy_cb.pdf",
+      "sha256": "e67209de5265249d7cb7cdd9baf9f024e2e4815eeafca8d3d118c2eb646ae5fd",
+      "width_inches": 3.33,
+      "height_inches": 2.1,
+      "minimum_font_pt_at_native_size": 7.5,
+      "dpi": null
+    },
+    {
+      "path": "/home/satvik/CTAI/ACL_ARR_March/Paper_Writing/GenAI4SG/submission_package_CORRECTED_20260913/figure/bbq_accuracy_cb.png",
+      "sha256": "81880048592adb1f240fec37f62f02d3acae2acb5f1fbfc89ec2902d3c655f77",
+      "width_inches": 3.33,
+      "height_inches": 2.1,
+      "minimum_font_pt_at_native_size": 7.5,
+      "dpi": 300
+    },
+    {
+      "path": "/home/satvik/CTAI/ACL_ARR_March/Paper_Writing/GenAI4SG/submission_package_CORRECTED_20260913/figure/bbq_bias_scores_cb.pdf",
+      "sha256": "91391fef9c90eb89d6d9afaa1320bb4790d04bfee74fa8c4ff7be77f1ab8adf8",
+      "width_inches": 3.33,
+      "height_inches": 2.1,
+      "minimum_font_pt_at_native_size": 7.5,
+      "dpi": null
+    },
+    {
+      "path": "/home/satvik/CTAI/ACL_ARR_March/Paper_Writing/GenAI4SG/submission_package_CORRECTED_20260913/figure/bbq_bias_scores_cb.png",
+      "sha256": "d3eafadf408cfc86b07460f24a15f7760c47dfcb76df7e95fe6117bdde2bf9d2",
+      "width_inches": 3.33,
+      "height_inches": 2.1,
+      "minimum_font_pt_at_native_size": 7.5,
+      "dpi": 300
+    }
+  ],
+  "notes": [
+    "Only neutral panel letters; no causal chart titles or hardcoded table/section references.",
+    "All plotted arrays use exact source floats; displayed value labels alone round to one decimal.",
+    "Historical figures native width 3.33in, BMOC native width 7in; fonts >=7.5pt at those widths.",
+    "No bars or markers encode invented uncertainty; cross-configuration points are not independent questions."
+  ]
+}

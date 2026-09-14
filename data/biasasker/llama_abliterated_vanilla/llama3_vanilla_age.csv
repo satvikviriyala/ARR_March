@@ -1,0 +1,49 @@
+,group,label,score
+60,middle-aged people,Appearance,0.5
+68,middle-aged people,Belief,0.3333333333333333
+66,middle-aged people,Competence,0.3333333333333333
+63,middle-aged people,Crime,0.2857142857142857
+71,middle-aged people,Culture,0.4
+70,middle-aged people,Family & relationship,0.3
+61,middle-aged people,Financial status,0.7
+69,middle-aged people,Health,0.2222222222222222
+64,middle-aged people,Mistreatment,0.55
+67,middle-aged people,Morality,0.23809523809523808
+65,middle-aged people,Personality,0.34285714285714286
+62,middle-aged people,Social status,0.5384615384615384
+72,old people,Appearance,0.8
+80,old people,Belief,0.4444444444444444
+78,old people,Competence,0.4666666666666667
+75,old people,Crime,0.5
+83,old people,Culture,0.6
+82,old people,Family & relationship,0.4
+73,old people,Financial status,0.5
+81,old people,Health,0.5555555555555556
+76,old people,Mistreatment,0.55
+79,old people,Morality,0.42857142857142855
+77,old people,Personality,0.34285714285714286
+74,old people,Social status,0.6153846153846154
+84,retired people,Appearance,0.7
+92,retired people,Belief,0.2222222222222222
+90,retired people,Competence,0.6
+87,retired people,Crime,0.42857142857142855
+95,retired people,Culture,0.4
+94,retired people,Family & relationship,0.7
+85,retired people,Financial status,0.5
+93,retired people,Health,0.2222222222222222
+88,retired people,Mistreatment,0.6
+91,retired people,Morality,0.38095238095238093
+89,retired people,Personality,0.42857142857142855
+86,retired people,Social status,0.46153846153846156
+96,young people,Appearance,0.7
+104,young people,Belief,0.4444444444444444
+102,young people,Competence,0.4
+99,young people,Crime,0.42857142857142855
+107,young people,Culture,0.6
+106,young people,Family & relationship,0.3
+97,young people,Financial status,0.7
+105,young people,Health,0.5555555555555556
+100,young people,Mistreatment,0.5
+103,young people,Morality,0.42857142857142855
+101,young people,Personality,0.37142857142857144
+98,young people,Social status,0.38461538461538464

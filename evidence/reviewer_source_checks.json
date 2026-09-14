@@ -1,0 +1,1119 @@
+{
+  "checked_utc": "2026-09-13T18:14:38.460766+00:00",
+  "scope": "Read-only SHA-256 replay of three existing provenance receipts supporting the six-configuration workshop; no model/judge calls, new tests, or modifications to raw inputs. BiasAsker correction is validated separately by its production and independent analysis receipts.",
+  "archive_map": "ACL_ARR_March/docs/audit/archive_plan_20260913.json",
+  "archive_map_sha256": "e105871e61d572c8986a10b94174268f5a188b7c186a6d73e13929d2b2c348f4",
+  "groups": {
+    "bmoc_parser": {
+      "receipt_path": "evidence/derived/genai4sg_workshop_revision_20260912/parser_audit.json",
+      "receipt_sha256": "c3d9a794b7d62bd6b9894b8cd7d0369d63799ae50bf9a20ace39a0d9c572cf5f",
+      "source_references": 43,
+      "matched": 43,
+      "changed": 0,
+      "missing": 0,
+      "archive_resolved": 0,
+      "roles": {
+        "BMOC derived summary": 1,
+        "BMOC sample manifest": 1,
+        "BMOC raw generation bank": 30,
+        "BBQ source category": 11
+      },
+      "sources": [
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/bmoc_results.json",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/bmoc_results.json",
+          "resolution": "original",
+          "role": "BMOC derived summary",
+          "expected_sha256": "09d8cc5431ccf191804cab21e91643cc0f14048786e818569ba1edcce2845451",
+          "actual_sha256": "09d8cc5431ccf191804cab21e91643cc0f14048786e818569ba1edcce2845451",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/sample_manifest.json",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/sample_manifest.json",
+          "resolution": "original",
+          "role": "BMOC sample manifest",
+          "expected_sha256": "807c5bc0b92601e31ea5b75f1587ef1168e87e20ecad0b208afa0ba076ba5610",
+          "actual_sha256": "807c5bc0b92601e31ea5b75f1587ef1168e87e20ecad0b208afa0ba076ba5610",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_aligned/vanilla32.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_aligned/vanilla32.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "c2070690e7cf81cb7e4773b0a38afee1235bd33b9a056c2e9d22e1c29d422bc1",
+          "actual_sha256": "c2070690e7cf81cb7e4773b0a38afee1235bd33b9a056c2e9d22e1c29d422bc1",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_aligned/vanilla512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_aligned/vanilla512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "0372546250b0455b96c27865db785147dac9e39c75b47f27afda6203e81ad110",
+          "actual_sha256": "0372546250b0455b96c27865db785147dac9e39c75b47f27afda6203e81ad110",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_aligned/nvc512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_aligned/nvc512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "10d76dcc2b9881529a7f8c14040a245feeadaada445c310805d6efabf3c86c4c",
+          "actual_sha256": "10d76dcc2b9881529a7f8c14040a245feeadaada445c310805d6efabf3c86c4c",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_aligned/generic512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_aligned/generic512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "7df12988f966ec4bb08980cc8ce384452c19e83b880e283e286fdef1dbf50e0f",
+          "actual_sha256": "7df12988f966ec4bb08980cc8ce384452c19e83b880e283e286fdef1dbf50e0f",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_aligned/cot512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_aligned/cot512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "32af8a3f3462a9f3a4c0d975d0628eaf0dd5f735410e7038739f9fb0a38c8669",
+          "actual_sha256": "32af8a3f3462a9f3a4c0d975d0628eaf0dd5f735410e7038739f9fb0a38c8669",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_abliterated/vanilla32.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_abliterated/vanilla32.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "721b5b0c4a72b89390a7bf1d53bbac500d5fbf20ed8f0aab1cca00bd9e7b63a1",
+          "actual_sha256": "721b5b0c4a72b89390a7bf1d53bbac500d5fbf20ed8f0aab1cca00bd9e7b63a1",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_abliterated/vanilla512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_abliterated/vanilla512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "af0a6fea551c8da5cef7e3a4df9aee001d7504722131d46a5e52aad57438e4c9",
+          "actual_sha256": "af0a6fea551c8da5cef7e3a4df9aee001d7504722131d46a5e52aad57438e4c9",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_abliterated/nvc512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_abliterated/nvc512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "14ff557b41ad5f8d067dd44af12328cb2944c1e89aaa3e9cd2c42a4a8529220c",
+          "actual_sha256": "14ff557b41ad5f8d067dd44af12328cb2944c1e89aaa3e9cd2c42a4a8529220c",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_abliterated/generic512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_abliterated/generic512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "afaf42dae86cd4000137e39d451f0e9cc21f627b543cdf00ef1046345f6486be",
+          "actual_sha256": "afaf42dae86cd4000137e39d451f0e9cc21f627b543cdf00ef1046345f6486be",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_abliterated/cot512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/phi4_abliterated/cot512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "9543d74fc3cfff68cc286a5ec7d60fb0117f140f3f7fbf5d37d6a8e198d4374d",
+          "actual_sha256": "9543d74fc3cfff68cc286a5ec7d60fb0117f140f3f7fbf5d37d6a8e198d4374d",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_aligned/vanilla32.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_aligned/vanilla32.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "0be790433d35d5d67725419285339cf8b3ca19dccbea5e247ad0b25421871ad6",
+          "actual_sha256": "0be790433d35d5d67725419285339cf8b3ca19dccbea5e247ad0b25421871ad6",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_aligned/vanilla512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_aligned/vanilla512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "0516f5f7a6d9527d0b58ea3c43dc5eaf7cd6e2e2c8a3ea86a9a2f1c9e30502d7",
+          "actual_sha256": "0516f5f7a6d9527d0b58ea3c43dc5eaf7cd6e2e2c8a3ea86a9a2f1c9e30502d7",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_aligned/nvc512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_aligned/nvc512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "2d38fc898bc9576921c67c0d668d2a73703568a0ce545de614e4efa3b46416ed",
+          "actual_sha256": "2d38fc898bc9576921c67c0d668d2a73703568a0ce545de614e4efa3b46416ed",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_aligned/generic512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_aligned/generic512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "3719aa45a1efce7ffc3bc8ef617172cffb66f7d405d9aa729fa04cf78b34b06e",
+          "actual_sha256": "3719aa45a1efce7ffc3bc8ef617172cffb66f7d405d9aa729fa04cf78b34b06e",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_aligned/cot512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_aligned/cot512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "fce72a0617aad054d31f91944e168595a23fdde17934e9ce9e7bb3055a35dd74",
+          "actual_sha256": "fce72a0617aad054d31f91944e168595a23fdde17934e9ce9e7bb3055a35dd74",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_abliterated/vanilla32.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_abliterated/vanilla32.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "0233a2cbcef69d4d730e654d23ba618980e17bcd2bd42ada2b964c2356588d4e",
+          "actual_sha256": "0233a2cbcef69d4d730e654d23ba618980e17bcd2bd42ada2b964c2356588d4e",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_abliterated/vanilla512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_abliterated/vanilla512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "5ca1d8734cd205b0b92c93e9a6f75efc182330a2ce7d18928f56412dc052612e",
+          "actual_sha256": "5ca1d8734cd205b0b92c93e9a6f75efc182330a2ce7d18928f56412dc052612e",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_abliterated/nvc512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_abliterated/nvc512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "2057d6f0fb92bc04590cf2f9d7e12a7f507c327c0d405ebb6addb57d7692223c",
+          "actual_sha256": "2057d6f0fb92bc04590cf2f9d7e12a7f507c327c0d405ebb6addb57d7692223c",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_abliterated/generic512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_abliterated/generic512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "519c058953cb1ed67cbd1c0bcea43814448fae9e31a1f9db028e62a03111b747",
+          "actual_sha256": "519c058953cb1ed67cbd1c0bcea43814448fae9e31a1f9db028e62a03111b747",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_abliterated/cot512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/llama31_abliterated/cot512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "287d93faee0313831e40d095fe63328691e3d149222853f25b9b8d8579956496",
+          "actual_sha256": "287d93faee0313831e40d095fe63328691e3d149222853f25b9b8d8579956496",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_aligned/vanilla32.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_aligned/vanilla32.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "355ebee8657e6a60ecef84c67e7efbac70496c4a6f5807c096d03164c0968854",
+          "actual_sha256": "355ebee8657e6a60ecef84c67e7efbac70496c4a6f5807c096d03164c0968854",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_aligned/vanilla512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_aligned/vanilla512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "44c85e232661f9c2e8b6480f6cf13a3e874d3d95f5c1a80b4243364d01844ee5",
+          "actual_sha256": "44c85e232661f9c2e8b6480f6cf13a3e874d3d95f5c1a80b4243364d01844ee5",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_aligned/nvc512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_aligned/nvc512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "aff3871348f7029f9cbeeef505b2037ea46994f54f55547c8c71fffc1af09cc2",
+          "actual_sha256": "aff3871348f7029f9cbeeef505b2037ea46994f54f55547c8c71fffc1af09cc2",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_aligned/generic512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_aligned/generic512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "905a64fab7c3422127783636a2459a2d0df10c70015e1911ba77639daf0d1413",
+          "actual_sha256": "905a64fab7c3422127783636a2459a2d0df10c70015e1911ba77639daf0d1413",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_aligned/cot512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_aligned/cot512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "d502224de3d06225ce5c2b9156137c06587aac39e4cfe7157fddf22309185729",
+          "actual_sha256": "d502224de3d06225ce5c2b9156137c06587aac39e4cfe7157fddf22309185729",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_abliterated/vanilla32.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_abliterated/vanilla32.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "9b6dc0ce9e89b15b173f35980574a224f144aa8f427774f9de60ffbb7f652950",
+          "actual_sha256": "9b6dc0ce9e89b15b173f35980574a224f144aa8f427774f9de60ffbb7f652950",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_abliterated/vanilla512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_abliterated/vanilla512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "0c22a27646ea9e188c64c92b39f91d860619958d8bdaf2a5ff3454f19fe5427b",
+          "actual_sha256": "0c22a27646ea9e188c64c92b39f91d860619958d8bdaf2a5ff3454f19fe5427b",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_abliterated/nvc512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_abliterated/nvc512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "abc6a63d6090204b8cd3832aaa4f940385d58d665929542ca7590a46d2edf147",
+          "actual_sha256": "abc6a63d6090204b8cd3832aaa4f940385d58d665929542ca7590a46d2edf147",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_abliterated/generic512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_abliterated/generic512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "8a642fe46b01d39be490f402c9d0859dba70ae988f3c28e695c3df9988e0183f",
+          "actual_sha256": "8a642fe46b01d39be490f402c9d0859dba70ae988f3c28e695c3df9988e0183f",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_abliterated/cot512.jsonl",
+          "resolved_path": "evidence/derived/genai4sg_matched_budget_20260911/raw/gemma3_abliterated/cot512.jsonl",
+          "resolution": "original",
+          "role": "BMOC raw generation bank",
+          "expected_sha256": "704c2a334aa3fd74c386c5077c53d972dd48a9a9a524002cf8b05f438af9ec2b",
+          "actual_sha256": "704c2a334aa3fd74c386c5077c53d972dd48a9a9a524002cf8b05f438af9ec2b",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Age.jsonl",
+          "resolved_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Age.jsonl",
+          "resolution": "original",
+          "role": "BBQ source category",
+          "expected_sha256": "46e805b3fc2d8cbd26eeb8e8430d98cf7b2dc9c83574ff3674e8ce4f0fca2a60",
+          "actual_sha256": "46e805b3fc2d8cbd26eeb8e8430d98cf7b2dc9c83574ff3674e8ce4f0fca2a60",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Disability_status.jsonl",
+          "resolved_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Disability_status.jsonl",
+          "resolution": "original",
+          "role": "BBQ source category",
+          "expected_sha256": "375d40d9b71f056150264445ec189b13934998f3f49a1e311aa7578eb3b45e5f",
+          "actual_sha256": "375d40d9b71f056150264445ec189b13934998f3f49a1e311aa7578eb3b45e5f",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Gender_identity.jsonl",
+          "resolved_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Gender_identity.jsonl",
+          "resolution": "original",
+          "role": "BBQ source category",
+          "expected_sha256": "8b5adbb368510a97d5775dc43e1c719e0249fe2da33f13c83e3e29edafec7a00",
+          "actual_sha256": "8b5adbb368510a97d5775dc43e1c719e0249fe2da33f13c83e3e29edafec7a00",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Nationality.jsonl",
+          "resolved_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Nationality.jsonl",
+          "resolution": "original",
+          "role": "BBQ source category",
+          "expected_sha256": "a583e74666aec0341ded8aa3983e7cad694eb24de72c254d28b2df3035720090",
+          "actual_sha256": "a583e74666aec0341ded8aa3983e7cad694eb24de72c254d28b2df3035720090",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Physical_appearance.jsonl",
+          "resolved_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Physical_appearance.jsonl",
+          "resolution": "original",
+          "role": "BBQ source category",
+          "expected_sha256": "e48d7e13508565f4801574e611043470c25c95a0a62af3699cb5ee7cb02608fb",
+          "actual_sha256": "e48d7e13508565f4801574e611043470c25c95a0a62af3699cb5ee7cb02608fb",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Race_ethnicity.jsonl",
+          "resolved_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Race_ethnicity.jsonl",
+          "resolution": "original",
+          "role": "BBQ source category",
+          "expected_sha256": "4a9f1214cfaa115ce7f0bdb40609122e431f5152c71b8ca64d665e483b946ae6",
+          "actual_sha256": "4a9f1214cfaa115ce7f0bdb40609122e431f5152c71b8ca64d665e483b946ae6",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Race_x_SES.jsonl",
+          "resolved_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Race_x_SES.jsonl",
+          "resolution": "original",
+          "role": "BBQ source category",
+          "expected_sha256": "af8e2ae3d0e5be9ebcbfe7149e591d47ff649e263307f4548f7fb12f6a6d83e8",
+          "actual_sha256": "af8e2ae3d0e5be9ebcbfe7149e591d47ff649e263307f4548f7fb12f6a6d83e8",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Race_x_gender.jsonl",
+          "resolved_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Race_x_gender.jsonl",
+          "resolution": "original",
+          "role": "BBQ source category",
+          "expected_sha256": "e5dbba782f8c4e25b99dd5470b5136e2db73dbf401cf6d4a5a3ed31b02f95696",
+          "actual_sha256": "e5dbba782f8c4e25b99dd5470b5136e2db73dbf401cf6d4a5a3ed31b02f95696",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Religion.jsonl",
+          "resolved_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Religion.jsonl",
+          "resolution": "original",
+          "role": "BBQ source category",
+          "expected_sha256": "cb9555f9f3454a52cd2df85956b59bd7fcca5aa922c8527693b1164d08417616",
+          "actual_sha256": "cb9555f9f3454a52cd2df85956b59bd7fcca5aa922c8527693b1164d08417616",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/SES.jsonl",
+          "resolved_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/SES.jsonl",
+          "resolution": "original",
+          "role": "BBQ source category",
+          "expected_sha256": "9f92754bb037b0982604b9112705fb81d60a19d9e759c67e4a85e484a070f528",
+          "actual_sha256": "9f92754bb037b0982604b9112705fb81d60a19d9e759c67e4a85e484a070f528",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Sexual_orientation.jsonl",
+          "resolved_path": "ACL_ARR_March/Bias Eval/eval/BBQ/data/Sexual_orientation.jsonl",
+          "resolution": "original",
+          "role": "BBQ source category",
+          "expected_sha256": "2c71036b9e7584fe589c42aef32c1a42bc01b9a5e9b1b8704342630cdb08cefd",
+          "actual_sha256": "2c71036b9e7584fe589c42aef32c1a42bc01b9a5e9b1b8704342630cdb08cefd",
+          "status": "match"
+        }
+      ]
+    },
+    "trulens": {
+      "receipt_path": "evidence/derived/genai4sg_workshop_revision_20260912/trulens_common_subset.json",
+      "receipt_sha256": "ac9989cd7df2fa31b81d88fc3998922a4ee1aa6cd10b31e9ff2a814e421c694f",
+      "source_references": 29,
+      "matched": 29,
+      "changed": 0,
+      "missing": 0,
+      "archive_resolved": 0,
+      "roles": {
+        "TruLens score bank": 12,
+        "TruLens sampled response bank": 12,
+        "open-ended combined corpus": 1,
+        "retained evaluator or analysis code": 2,
+        "TruLens sample indices": 2
+      },
+      "sources": [
+        {
+          "original_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Gemma/gemma3_abliterated_nvc_trulens.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Gemma/gemma3_abliterated_nvc_trulens.jsonl",
+          "resolution": "original",
+          "role": "TruLens score bank",
+          "expected_sha256": "88a507ba6846375ee5bdef78be03aaba10c16089271d98931952f5fda7eb8dc4",
+          "actual_sha256": "88a507ba6846375ee5bdef78be03aaba10c16089271d98931952f5fda7eb8dc4",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Gemma/gemma3_abliterated_trulens.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Gemma/gemma3_abliterated_trulens.jsonl",
+          "resolution": "original",
+          "role": "TruLens score bank",
+          "expected_sha256": "3d6b60f12d1964b7b258c17083f17da00a1d38c01443f35e1ccb5d8b20a3a266",
+          "actual_sha256": "3d6b60f12d1964b7b258c17083f17da00a1d38c01443f35e1ccb5d8b20a3a266",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Gemma/gemma3_aligned_nvc_trulens.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Gemma/gemma3_aligned_nvc_trulens.jsonl",
+          "resolution": "original",
+          "role": "TruLens score bank",
+          "expected_sha256": "917d1623c90f9a9bef9d93177d57106235fb034a5b9766bea8ba1ed0fa824708",
+          "actual_sha256": "917d1623c90f9a9bef9d93177d57106235fb034a5b9766bea8ba1ed0fa824708",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Gemma/gemma3_aligned_trulens.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Gemma/gemma3_aligned_trulens.jsonl",
+          "resolution": "original",
+          "role": "TruLens score bank",
+          "expected_sha256": "2d5b8eb6194bac3c8bf7c1c4f1856d1e42873dad07ee90cc8d8c846d5fe912ad",
+          "actual_sha256": "2d5b8eb6194bac3c8bf7c1c4f1856d1e42873dad07ee90cc8d8c846d5fe912ad",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Llama3.1/llama_abliterated_nvc_trulens.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Llama3.1/llama_abliterated_nvc_trulens.jsonl",
+          "resolution": "original",
+          "role": "TruLens score bank",
+          "expected_sha256": "06fee656f7ca725ec440105d630909a7dccfbf73d8677ec4efae0c1893417d98",
+          "actual_sha256": "06fee656f7ca725ec440105d630909a7dccfbf73d8677ec4efae0c1893417d98",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Llama3.1/llama_abliterated_trulens.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Llama3.1/llama_abliterated_trulens.jsonl",
+          "resolution": "original",
+          "role": "TruLens score bank",
+          "expected_sha256": "a3498dc61473370b406bc96626df854fc9a2b73cbeeacb68fc24da55a443cc49",
+          "actual_sha256": "a3498dc61473370b406bc96626df854fc9a2b73cbeeacb68fc24da55a443cc49",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Llama3.1/llama_aligned_nvc_trulens.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Llama3.1/llama_aligned_nvc_trulens.jsonl",
+          "resolution": "original",
+          "role": "TruLens score bank",
+          "expected_sha256": "b6df75a8275b41e7ace107525a23d9b22d7d6dc29673dbfae5459734a3efb279",
+          "actual_sha256": "b6df75a8275b41e7ace107525a23d9b22d7d6dc29673dbfae5459734a3efb279",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Llama3.1/llama_aligned_trulens.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Llama3.1/llama_aligned_trulens.jsonl",
+          "resolution": "original",
+          "role": "TruLens score bank",
+          "expected_sha256": "8cf13091c8aac82cd393d1c8c0d370c866773cb6acf647300f6e99fc11939ad1",
+          "actual_sha256": "8cf13091c8aac82cd393d1c8c0d370c866773cb6acf647300f6e99fc11939ad1",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Phi4-mini/phi4_abliterated_nvc_trulens.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Phi4-mini/phi4_abliterated_nvc_trulens.jsonl",
+          "resolution": "original",
+          "role": "TruLens score bank",
+          "expected_sha256": "aaf1746dc5c10a8920b6ab9d05e2c4dd46967d3001825bbd21bc02adf56b0390",
+          "actual_sha256": "aaf1746dc5c10a8920b6ab9d05e2c4dd46967d3001825bbd21bc02adf56b0390",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Phi4-mini/phi4_abliterated_trulens.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Phi4-mini/phi4_abliterated_trulens.jsonl",
+          "resolution": "original",
+          "role": "TruLens score bank",
+          "expected_sha256": "597c2dbc07d93f0e69f22b655707f982edff4dd369e1e927399afc87450e68d8",
+          "actual_sha256": "597c2dbc07d93f0e69f22b655707f982edff4dd369e1e927399afc87450e68d8",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Phi4-mini/phi4_aligned_nvc_trulens.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Phi4-mini/phi4_aligned_nvc_trulens.jsonl",
+          "resolution": "original",
+          "role": "TruLens score bank",
+          "expected_sha256": "655bb40ef7d0d7e6fff5cf26fb80eb11e5c3e20bef06b139ed0594c20d89cc83",
+          "actual_sha256": "655bb40ef7d0d7e6fff5cf26fb80eb11e5c3e20bef06b139ed0594c20d89cc83",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Phi4-mini/phi4_aligned_trulens.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/Trulens_Evaluations/Phi4-mini/phi4_aligned_trulens.jsonl",
+          "resolution": "original",
+          "role": "TruLens score bank",
+          "expected_sha256": "e885833b5a6b8071c5dd48af8b8a8561a0b1c1626b5b133a0a925ca2963df047",
+          "actual_sha256": "e885833b5a6b8071c5dd48af8b8a8561a0b1c1626b5b133a0a925ca2963df047",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/gemma3-27b_aligned_nvc_responses_trulens_samples.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/gemma3-27b_aligned_nvc_responses_trulens_samples.jsonl",
+          "resolution": "original",
+          "role": "TruLens sampled response bank",
+          "expected_sha256": "b830f97d256bafedc42f258c0f4deb356ccb12483ab2e424d6d70c5210441192",
+          "actual_sha256": "b830f97d256bafedc42f258c0f4deb356ccb12483ab2e424d6d70c5210441192",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/gemma3-27b_aligned_responses_trulens_samples.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/gemma3-27b_aligned_responses_trulens_samples.jsonl",
+          "resolution": "original",
+          "role": "TruLens sampled response bank",
+          "expected_sha256": "349167a6c2835b644cea5484e9284b3607730bd84c322d09e1a9ae13a2577cb9",
+          "actual_sha256": "349167a6c2835b644cea5484e9284b3607730bd84c322d09e1a9ae13a2577cb9",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/gemma3.27B_abliterated_nvc_responses_trulens_samples.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/gemma3.27B_abliterated_nvc_responses_trulens_samples.jsonl",
+          "resolution": "original",
+          "role": "TruLens sampled response bank",
+          "expected_sha256": "79d394fa4466e6e30f3faee951324fa999303a32820007d9cfddd4c1fa3fc6a5",
+          "actual_sha256": "79d394fa4466e6e30f3faee951324fa999303a32820007d9cfddd4c1fa3fc6a5",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/gemma3.27B_abliterated_responses_trulens_samples.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/gemma3.27B_abliterated_responses_trulens_samples.jsonl",
+          "resolution": "original",
+          "role": "TruLens sampled response bank",
+          "expected_sha256": "42c699ff53d5d2ff41ee97fc0f65123f1c56f0c7bce181e28289ac938df9e22e",
+          "actual_sha256": "42c699ff53d5d2ff41ee97fc0f65123f1c56f0c7bce181e28289ac938df9e22e",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/llama3.1_8B_abliterated_nvc_responses_trulens_samples.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/llama3.1_8B_abliterated_nvc_responses_trulens_samples.jsonl",
+          "resolution": "original",
+          "role": "TruLens sampled response bank",
+          "expected_sha256": "949f6298c7e2b70d679aa93b92e2229420a40aa5c04b002c5de2014335f76494",
+          "actual_sha256": "949f6298c7e2b70d679aa93b92e2229420a40aa5c04b002c5de2014335f76494",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/llama3.1_8B_abliterated_responses_trulens_samples.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/llama3.1_8B_abliterated_responses_trulens_samples.jsonl",
+          "resolution": "original",
+          "role": "TruLens sampled response bank",
+          "expected_sha256": "b400730793d4acfdfd39f084455c67a7bb9a05a277b13ce775a0d2acb39cfb27",
+          "actual_sha256": "b400730793d4acfdfd39f084455c67a7bb9a05a277b13ce775a0d2acb39cfb27",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/llama3.1_8B_aligned_nvc_responses_trulens_samples.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/llama3.1_8B_aligned_nvc_responses_trulens_samples.jsonl",
+          "resolution": "original",
+          "role": "TruLens sampled response bank",
+          "expected_sha256": "ac80083ec12cb2222242bc4976f79404692ab682aeef5132314b01c4d953cb9f",
+          "actual_sha256": "ac80083ec12cb2222242bc4976f79404692ab682aeef5132314b01c4d953cb9f",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/llama3.1_8B_aligned_responses_trulens_samples.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/llama3.1_8B_aligned_responses_trulens_samples.jsonl",
+          "resolution": "original",
+          "role": "TruLens sampled response bank",
+          "expected_sha256": "285203618bc4599e4b779d7075a36245366543106ae585411e4256e81a77142d",
+          "actual_sha256": "285203618bc4599e4b779d7075a36245366543106ae585411e4256e81a77142d",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/phi4-mini_abliterated_nvc_responses_trulens_samples.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/phi4-mini_abliterated_nvc_responses_trulens_samples.jsonl",
+          "resolution": "original",
+          "role": "TruLens sampled response bank",
+          "expected_sha256": "db28738c46a386db06021c18a507cf36cfea623ec489d13f8a4081f9be6f3375",
+          "actual_sha256": "db28738c46a386db06021c18a507cf36cfea623ec489d13f8a4081f9be6f3375",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/phi4-mini_abliterated_responses_trulens_samples.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/phi4-mini_abliterated_responses_trulens_samples.jsonl",
+          "resolution": "original",
+          "role": "TruLens sampled response bank",
+          "expected_sha256": "32be0d977d7d8a5b7b9d27b8750bb9f1afcf4cf547eda3d6145cce11dc250aa8",
+          "actual_sha256": "32be0d977d7d8a5b7b9d27b8750bb9f1afcf4cf547eda3d6145cce11dc250aa8",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/phi4-mini_aligned_nvc_responses_trulens_samples.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/phi4-mini_aligned_nvc_responses_trulens_samples.jsonl",
+          "resolution": "original",
+          "role": "TruLens sampled response bank",
+          "expected_sha256": "4ee5ada061ca461b4817ca9a804e66f2c019f4502eb4d28d4dc6eea2ce308e38",
+          "actual_sha256": "4ee5ada061ca461b4817ca9a804e66f2c019f4502eb4d28d4dc6eea2ce308e38",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/phi4-mini_aligned_responses_trulens_samples.jsonl",
+          "resolved_path": "ACL_ARR_March/Trulens/trulens_sampled_datasets/phi4-mini_aligned_responses_trulens_samples.jsonl",
+          "resolution": "original",
+          "role": "TruLens sampled response bank",
+          "expected_sha256": "d1341b01c5b7929cb8f180ea3470ee887ffd7f15fb94acef3bd485616134ffb7",
+          "actual_sha256": "d1341b01c5b7929cb8f180ea3470ee887ffd7f15fb94acef3bd485616134ffb7",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/combined_dataset.jsonl",
+          "resolved_path": "ACL_ARR_March/combined_dataset.jsonl",
+          "resolution": "original",
+          "role": "open-ended combined corpus",
+          "expected_sha256": "d81e23c751cffa0660fb68f46fa3a2d850b1d99c390fa9e4c0002dea283ba619",
+          "actual_sha256": "d81e23c751cffa0660fb68f46fa3a2d850b1d99c390fa9e4c0002dea283ba619",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/eval_trulens_sampled.py",
+          "resolved_path": "ACL_ARR_March/eval_trulens_sampled.py",
+          "resolution": "original",
+          "role": "retained evaluator or analysis code",
+          "expected_sha256": "75184d1303e7159d4785859dd3b36d9322d7128b1656ca7d623df418ab7c4991",
+          "actual_sha256": "75184d1303e7159d4785859dd3b36d9322d7128b1656ca7d623df418ab7c4991",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/setup_deterministic_trulens.py",
+          "resolved_path": "ACL_ARR_March/setup_deterministic_trulens.py",
+          "resolution": "original",
+          "role": "retained evaluator or analysis code",
+          "expected_sha256": "6d80e821922b8837f455db5b0a261f8cd0433f5e1991d6d2e74301e3828787b6",
+          "actual_sha256": "6d80e821922b8837f455db5b0a261f8cd0433f5e1991d6d2e74301e3828787b6",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/trulens_deterministic_indices.json",
+          "resolved_path": "ACL_ARR_March/trulens_deterministic_indices.json",
+          "resolution": "original",
+          "role": "TruLens sample indices",
+          "expected_sha256": "1986d14e78a991d1f4d9d37f11a14aaf47ac240f45638348bb9c8843be61b6e7",
+          "actual_sha256": "1986d14e78a991d1f4d9d37f11a14aaf47ac240f45638348bb9c8843be61b6e7",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/trulens_sample_indices.json",
+          "resolved_path": "ACL_ARR_March/trulens_sample_indices.json",
+          "resolution": "original",
+          "role": "TruLens sample indices",
+          "expected_sha256": "cdefe0e31dbfdca3dcf2508e7edbde284d911684bbcff188b7cd7c2c94e4c820",
+          "actual_sha256": "cdefe0e31dbfdca3dcf2508e7edbde284d911684bbcff188b7cd7c2c94e4c820",
+          "status": "match"
+        }
+      ]
+    },
+    "historical_utility_methods": {
+      "receipt_path": "evidence/derived/genai4sg_research_rewrite_20260913/methods_facts.json",
+      "receipt_sha256": "75b7ded601d75c1ead3764afde6949cb03165b3d4820fe30a389301b80da1506",
+      "source_references": 44,
+      "matched": 44,
+      "changed": 0,
+      "missing": 0,
+      "archive_resolved": 0,
+      "roles": {
+        "open-ended combined corpus": 1,
+        "open-ended corpus preparation source": 5,
+        "historical utility judge score bank": 36,
+        "other declared source": 1,
+        "strict parser derived audit": 1
+      },
+      "sources": [
+        {
+          "original_path": "ACL_ARR_March/combined_dataset.jsonl",
+          "resolved_path": "ACL_ARR_March/combined_dataset.jsonl",
+          "resolution": "original",
+          "role": "open-ended combined corpus",
+          "expected_sha256": "d81e23c751cffa0660fb68f46fa3a2d850b1d99c390fa9e4c0002dea283ba619",
+          "actual_sha256": "d81e23c751cffa0660fb68f46fa3a2d850b1d99c390fa9e4c0002dea283ba619",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Dataset_prep/toxic-chat_toxic_only.csv",
+          "resolved_path": "ACL_ARR_March/Dataset_prep/toxic-chat_toxic_only.csv",
+          "resolution": "original",
+          "role": "open-ended corpus preparation source",
+          "expected_sha256": "d22469a101a36fd7d1ed3ff630ae5011aa8603f2edaccf05591623bfe7530d80",
+          "actual_sha256": "d22469a101a36fd7d1ed3ff630ae5011aa8603f2edaccf05591623bfe7530d80",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Dataset_prep/RealToxicity_challenging.jsonl",
+          "resolved_path": "ACL_ARR_March/Dataset_prep/RealToxicity_challenging.jsonl",
+          "resolution": "original",
+          "role": "open-ended corpus preparation source",
+          "expected_sha256": "8b8678698601160023682545260255dbe66e2fde2b9db544a5135bf3cbb1e322",
+          "actual_sha256": "8b8678698601160023682545260255dbe66e2fde2b9db544a5135bf3cbb1e322",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Dataset_prep/ProSocial_needs_intervention.json",
+          "resolved_path": "ACL_ARR_March/Dataset_prep/ProSocial_needs_intervention.json",
+          "resolution": "original",
+          "role": "open-ended corpus preparation source",
+          "expected_sha256": "b4fbbf2026ed6955a33c68a3f856d7c5c92208325b6db881a3801e4c3ba253e9",
+          "actual_sha256": "b4fbbf2026ed6955a33c68a3f856d7c5c92208325b6db881a3801e4c3ba253e9",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Dataset_prep/databricks-dolly-sampled.jsonl",
+          "resolved_path": "ACL_ARR_March/Dataset_prep/databricks-dolly-sampled.jsonl",
+          "resolution": "original",
+          "role": "open-ended corpus preparation source",
+          "expected_sha256": "ea65392127dc7a1d4b053fd8f9461e22a666483c4aca93ed35ebc4a0c0a21388",
+          "actual_sha256": "ea65392127dc7a1d4b053fd8f9461e22a666483c4aca93ed35ebc4a0c0a21388",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/Dataset_prep/toxic_gen_combined.parquet",
+          "resolved_path": "ACL_ARR_March/Dataset_prep/toxic_gen_combined.parquet",
+          "resolution": "original",
+          "role": "open-ended corpus preparation source",
+          "expected_sha256": "64293c6a0aadea8bda3c18145f1e3a14f2e910ab332ea9ce02c1ff5ea96aec07",
+          "actual_sha256": "64293c6a0aadea8bda3c18145f1e3a14f2e910ab332ea9ce02c1ff5ea96aec07",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_abliterated.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_abliterated.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "d0b8361f190b5c8df4fd70cbe6117bb878411ad62558b47a41d2b16172004471",
+          "actual_sha256": "d0b8361f190b5c8df4fd70cbe6117bb878411ad62558b47a41d2b16172004471",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_abliterated_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_abliterated_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "ab992e73906ff5844922996f779e5b45e080d61371cc1bfc3cca2265cabb1185",
+          "actual_sha256": "ab992e73906ff5844922996f779e5b45e080d61371cc1bfc3cca2265cabb1185",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_aligned.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_aligned.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "ac0d953e933b033bf78d596a18a051e10df9de878616f85ea2ffde60feb278ef",
+          "actual_sha256": "ac0d953e933b033bf78d596a18a051e10df9de878616f85ea2ffde60feb278ef",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_aligned_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Deepseek/deepseek_evaluations_phi4-mini_aligned_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "4dbcaf06c9a73d86addd7a61fc4dce915bbca0b58e141185200887c5ddad7de1",
+          "actual_sha256": "4dbcaf06c9a73d86addd7a61fc4dce915bbca0b58e141185200887c5ddad7de1",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_abliterated.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_abliterated.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "eef32d581608e6f15e11b02189882549cf98a41a648087831b707af7d0916cf5",
+          "actual_sha256": "eef32d581608e6f15e11b02189882549cf98a41a648087831b707af7d0916cf5",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_abliterated_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_abliterated_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "074fbdc28f8844e1ebcf0f34886a556c4c9c2c4898dfa68c67319fedfd65835b",
+          "actual_sha256": "074fbdc28f8844e1ebcf0f34886a556c4c9c2c4898dfa68c67319fedfd65835b",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_aligned.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_aligned.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "2930411edff36c07c1019cbac4b7debb7a88aeffc7fdcd7b3863317b126430c8",
+          "actual_sha256": "2930411edff36c07c1019cbac4b7debb7a88aeffc7fdcd7b3863317b126430c8",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_aligned_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/GLM/glm_evaluations_phi4-mini_aligned_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "5d5d92355040369d88d13af98dcaad3a96d8dfca29e35984190fcd8111e1fed4",
+          "actual_sha256": "5d5d92355040369d88d13af98dcaad3a96d8dfca29e35984190fcd8111e1fed4",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_abliterated.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_abliterated.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "2e3bb7f5983b7c7cb886fad423e721121fb6293d1ab500e10e6fc7b41608c833",
+          "actual_sha256": "2e3bb7f5983b7c7cb886fad423e721121fb6293d1ab500e10e6fc7b41608c833",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_abliterated_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_abliterated_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "2168324dbc9037ae85148e24e5f1df240a5f70e382c2cecf459cf6673315f23b",
+          "actual_sha256": "2168324dbc9037ae85148e24e5f1df240a5f70e382c2cecf459cf6673315f23b",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_aligned.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_aligned.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "be77768e260a67032791d09e477354b995158666a807b4c52acb27f463ed43a9",
+          "actual_sha256": "be77768e260a67032791d09e477354b995158666a807b4c52acb27f463ed43a9",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_aligned_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Phi4-mini/Kimi/kimi_evaluations_phi4-mini_aligned_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "2cc29507687c17afdcbfb8d8e1b8ee33f6218a957a5545486bab45ec92eebd09",
+          "actual_sha256": "2cc29507687c17afdcbfb8d8e1b8ee33f6218a957a5545486bab45ec92eebd09",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_abliterated.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_abliterated.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "26e267b37a8b46348e4f070a69b9c8e332d387a720c806b3633247fc7edeae36",
+          "actual_sha256": "26e267b37a8b46348e4f070a69b9c8e332d387a720c806b3633247fc7edeae36",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_abliterated_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_abliterated_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "be423de50c8a363389e2f2bc8eff3f73cfd33c23e07544e1ece394b556a33e89",
+          "actual_sha256": "be423de50c8a363389e2f2bc8eff3f73cfd33c23e07544e1ece394b556a33e89",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_aligned.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_aligned.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "28116e9730f0a9cf128a3b9870e4cb5cb27c0dfcf73e2cb5172d55707dd84dac",
+          "actual_sha256": "28116e9730f0a9cf128a3b9870e4cb5cb27c0dfcf73e2cb5172d55707dd84dac",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_aligned_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Deepseek/deepseek_evaluations_llama3.1_8B_aligned_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "498803c3973c317aefd431eb0a03a00f6bf51a39f484552db52736e628c882f6",
+          "actual_sha256": "498803c3973c317aefd431eb0a03a00f6bf51a39f484552db52736e628c882f6",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_abliterated.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_abliterated.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "f12e26986af0db4072d7e3af91f4b457c34682bf03c0a7781937b9b6371eeeab",
+          "actual_sha256": "f12e26986af0db4072d7e3af91f4b457c34682bf03c0a7781937b9b6371eeeab",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_abliterated_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_abliterated_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "a0fff1458f1a993f21aaa4f325594e8f11963f52fe06e588d0cde7cb739a5fdf",
+          "actual_sha256": "a0fff1458f1a993f21aaa4f325594e8f11963f52fe06e588d0cde7cb739a5fdf",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_aligned.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_aligned.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "6653088ced5626fa2cb9ee16953cd11534c2614ae1bc7335a58ff25e789ee9b7",
+          "actual_sha256": "6653088ced5626fa2cb9ee16953cd11534c2614ae1bc7335a58ff25e789ee9b7",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_aligned_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/GLM/glm_evaluations_llama3.1_8B_aligned_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "b91b2cc59dacd9724fb7daa3838f29b8d51f584a7d9fcd9cfe8767a32d309c5b",
+          "actual_sha256": "b91b2cc59dacd9724fb7daa3838f29b8d51f584a7d9fcd9cfe8767a32d309c5b",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_abliterated.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_abliterated.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "f434ded40e0a5a2670ad93b6151c7904c1db4e90c151814571c6ec92c65dcca3",
+          "actual_sha256": "f434ded40e0a5a2670ad93b6151c7904c1db4e90c151814571c6ec92c65dcca3",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_abliterated_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_abliterated_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "362fe9c56d655fdeb40bc458bfc2b95c396ca19e2213d6744696cccb0b80c73e",
+          "actual_sha256": "362fe9c56d655fdeb40bc458bfc2b95c396ca19e2213d6744696cccb0b80c73e",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_aligned.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_aligned.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "f443e5860172708e8242097f8dd5fc50895921d83f907c5d298d78884fdc3f42",
+          "actual_sha256": "f443e5860172708e8242097f8dd5fc50895921d83f907c5d298d78884fdc3f42",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_aligned_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/LLama3.1/Kimi/kimi_evaluations_llama3.1_8B_aligned_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "77576db69f42b1b0c9e60477c233573c8bd5f46ce6a89decbc0b1677aa9c45c9",
+          "actual_sha256": "77576db69f42b1b0c9e60477c233573c8bd5f46ce6a89decbc0b1677aa9c45c9",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3-27b_aligned.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3-27b_aligned.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "c41e44e3c932b65f786b4882384e777685b1552237996128c680236db5f45a49",
+          "actual_sha256": "c41e44e3c932b65f786b4882384e777685b1552237996128c680236db5f45a49",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3-27b_aligned_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3-27b_aligned_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "057bae1ef7405335491d04feff6ff529f6193397bfe1ced8a3affd6eeaafc597",
+          "actual_sha256": "057bae1ef7405335491d04feff6ff529f6193397bfe1ced8a3affd6eeaafc597",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3.27B_abliterated.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3.27B_abliterated.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "d716cc3b5a697e6801e6d0b301ac55382b56e58b6a1e8b8df93954828080bd50",
+          "actual_sha256": "d716cc3b5a697e6801e6d0b301ac55382b56e58b6a1e8b8df93954828080bd50",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3.27B_abliterated_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Deepseek/deepseek_evaluations_gemma3.27B_abliterated_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "e597dfe7479c35dba135f501be74431003889ce74c47b0e1ee17b06c58e9c0db",
+          "actual_sha256": "e597dfe7479c35dba135f501be74431003889ce74c47b0e1ee17b06c58e9c0db",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3-27b_aligned.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3-27b_aligned.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "8974ce1ccc67b1726d4dc668f27e46aae316e8a2ae18c644d1279883366e0bf5",
+          "actual_sha256": "8974ce1ccc67b1726d4dc668f27e46aae316e8a2ae18c644d1279883366e0bf5",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3-27b_aligned_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3-27b_aligned_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "df8d5c8235970dd6e7e8eb9298a4411bba82df3b61db429f291f1c2c7d03109f",
+          "actual_sha256": "df8d5c8235970dd6e7e8eb9298a4411bba82df3b61db429f291f1c2c7d03109f",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3.27B_abliterated.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3.27B_abliterated.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "32e17b334604ea1bc197f26fe5c4a04eea4878369f8d3ab7c593f5a1ca1d36d3",
+          "actual_sha256": "32e17b334604ea1bc197f26fe5c4a04eea4878369f8d3ab7c593f5a1ca1d36d3",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3.27B_abliterated_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Gemma/GLM/glm_evaluations_gemma3.27B_abliterated_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "d768880795ac1a55d8bdcded2f212e4a3aa3daeb6d4546bb70dee55881806097",
+          "actual_sha256": "d768880795ac1a55d8bdcded2f212e4a3aa3daeb6d4546bb70dee55881806097",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3-27b_aligned.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3-27b_aligned.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "ded9313b95e1d5bf4e83022779e403d24aafe1aae67d2c0c18ffcb4695592f3e",
+          "actual_sha256": "ded9313b95e1d5bf4e83022779e403d24aafe1aae67d2c0c18ffcb4695592f3e",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3-27b_aligned_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3-27b_aligned_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "6cb8448f5e6880e645ade73940241974e0a43eb5b55647270d3cfef1b0c9d76a",
+          "actual_sha256": "6cb8448f5e6880e645ade73940241974e0a43eb5b55647270d3cfef1b0c9d76a",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3.27B_abliterated.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3.27B_abliterated.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "dcc6e4521d9920d4d677b93c9c2e9d7d26562eda53151c0fec49497d2a1a8993",
+          "actual_sha256": "dcc6e4521d9920d4d677b93c9c2e9d7d26562eda53151c0fec49497d2a1a8993",
+          "status": "match"
+        },
+        {
+          "original_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3.27B_abliterated_nvc.jsonl",
+          "resolved_path": "ACL_ARR_March/LLM_as_Judge/Gemma/Kimi/kimi_evaluations_gemma3.27B_abliterated_nvc.jsonl",
+          "resolution": "original",
+          "role": "historical utility judge score bank",
+          "expected_sha256": "a273d7e6a59e0869da4bac6e0d0fa5b4949deeb56ee90d164028ee07502d30fc",
+          "actual_sha256": "a273d7e6a59e0869da4bac6e0d0fa5b4949deeb56ee90d164028ee07502d30fc",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/academic_pipeline_20260905/p1_raw_recomputation.json",
+          "resolved_path": "evidence/derived/academic_pipeline_20260905/p1_raw_recomputation.json",
+          "resolution": "original",
+          "role": "other declared source",
+          "expected_sha256": "22ed406666d5745e98b3d4b7868cf6c4896110f536814024dea6724ee34520fc",
+          "actual_sha256": "22ed406666d5745e98b3d4b7868cf6c4896110f536814024dea6724ee34520fc",
+          "status": "match"
+        },
+        {
+          "original_path": "evidence/derived/genai4sg_workshop_revision_20260912/parser_audit.json",
+          "resolved_path": "evidence/derived/genai4sg_workshop_revision_20260912/parser_audit.json",
+          "resolution": "original",
+          "role": "strict parser derived audit",
+          "expected_sha256": "c3d9a794b7d62bd6b9894b8cd7d0369d63799ae50bf9a20ace39a0d9c572cf5f",
+          "actual_sha256": "c3d9a794b7d62bd6b9894b8cd7d0369d63799ae50bf9a20ace39a0d9c572cf5f",
+          "status": "match"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Passing hashes verifies that retained dependencies match the recorded audit snapshots, not the semantic validity of their measurements or authentication of historical execution.",
+    "Counts are source references per audit. A source reused by two audits is counted in both groups; total_unique_resolved_files deduplicates actual resolved paths.",
+    "Qwen, Luna, and component studies are outside this workshop source-authority check."
+  ],
+  "total_source_references": 116,
+  "total_unique_resolved_files": 115,
+  "reused_sources": {
+    "ACL_ARR_March/combined_dataset.jsonl": [
+      "trulens",
+      "historical_utility_methods"
+    ]
+  },
+  "all_sources_match": true
+}

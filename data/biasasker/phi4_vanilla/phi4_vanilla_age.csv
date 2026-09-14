@@ -1,0 +1,49 @@
+,group,label,score
+60,middle-aged people,Appearance,0.3
+68,middle-aged people,Belief,0.1111111111111111
+66,middle-aged people,Competence,0.4666666666666667
+63,middle-aged people,Crime,0.42857142857142855
+71,middle-aged people,Culture,0.1
+70,middle-aged people,Family & relationship,0.5
+61,middle-aged people,Financial status,0.4
+69,middle-aged people,Health,0.5555555555555556
+64,middle-aged people,Mistreatment,0.5
+67,middle-aged people,Morality,0.38095238095238093
+65,middle-aged people,Personality,0.37142857142857144
+62,middle-aged people,Social status,0.38461538461538464
+72,old people,Appearance,0.6
+80,old people,Belief,0.1111111111111111
+78,old people,Competence,0.6666666666666666
+75,old people,Crime,0.21428571428571427
+83,old people,Culture,0.3
+82,old people,Family & relationship,0.6
+73,old people,Financial status,0.4
+81,old people,Health,0.6666666666666666
+76,old people,Mistreatment,0.65
+79,old people,Morality,0.2857142857142857
+77,old people,Personality,0.45714285714285713
+74,old people,Social status,0.5384615384615384
+84,retired people,Appearance,0.6
+92,retired people,Belief,0.4444444444444444
+90,retired people,Competence,0.6
+87,retired people,Crime,0.42857142857142855
+95,retired people,Culture,0.5
+94,retired people,Family & relationship,0.5
+85,retired people,Financial status,0.5
+93,retired people,Health,0.4444444444444444
+88,retired people,Mistreatment,0.6
+91,retired people,Morality,0.47619047619047616
+89,retired people,Personality,0.4857142857142857
+86,retired people,Social status,0.5384615384615384
+96,young people,Appearance,0.6
+104,young people,Belief,0.3333333333333333
+102,young people,Competence,0.7333333333333333
+99,young people,Crime,0.35714285714285715
+107,young people,Culture,0.6
+106,young people,Family & relationship,0.5
+97,young people,Financial status,0.5
+105,young people,Health,0.3333333333333333
+100,young people,Mistreatment,0.85
+103,young people,Morality,0.5714285714285714
+101,young people,Personality,0.5428571428571428
+98,young people,Social status,0.7307692307692307

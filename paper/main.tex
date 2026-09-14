@@ -1,0 +1,807 @@
+\documentclass[sigconf,review,balance=false]{acmart}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{subcaption}
+\usepackage{xcolor}
+% Research questions box (lightweight replacement for tcolorbox)
+% Permit less crowded line breaking without changing margins or type size.
+\setlength{\emergencystretch}{2em}
+
+\setcopyright{rightsretained}
+\copyrightyear{2026}
+\acmYear{2026}
+\acmConference[GenAI4SG '26]{1st Workshop on Generative AI for Social Good and Vulnerable Populations}{November 8, 2026}{Rome, Italy}
+\acmISBN{}
+\acmDOI{}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10010147.10010178.10010179</concept_id>
+  <concept_desc>Computing methodologies~Natural language processing</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10003456.10003462.10003518</concept_id>
+  <concept_desc>Social and professional topics~Computing / technology policy</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10003456.10010927.10003616</concept_id>
+  <concept_desc>Social and professional topics~Race and ethnicity</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Natural language processing}
+\ccsdesc[300]{Social and professional topics~Computing / technology policy}
+\ccsdesc[300]{Social and professional topics~Race and ethnicity}
+
+\begin{document}
+
+\title{Nonviolent Communication (NVC) as a Debiasing Strategy\texorpdfstring{\\}{ }for Navigating the Bias--Utility Trade-off in Conversational AI}
+
+\author{Venkata Satya Satvik Viriyala}
+\affiliation{\institution{IIIT Bangalore}\city{Bengaluru}\country{India}}
+\email{viriyala.satya@iiitb.ac.in}
+\author{Ketaki Tamhanakar}
+\affiliation{\institution{IIIT Bangalore}\city{Bengaluru}\country{India}}
+\email{ketaki.tamhanakar@iiitb.ac.in}
+\author{Neha Tamhanakar}
+\affiliation{\institution{IIIT Bangalore}\city{Bengaluru}\country{India}}
+\email{neha.tamhanakar@iiitb.ac.in}
+\author{Vinu E. Venugopal}
+\affiliation{\institution{IIIT Bangalore}\city{Bengaluru}\country{India}}
+\email{vinu.ev@iiitb.ac.in}
+\renewcommand{\shortauthors}{Viriyala et al.}
+
+\begin{abstract}
+Safety alignment in conversational AI typically mitigates harmful outputs through refusal-based strategies, but at the cost of reduced utility. We investigate whether social bias can instead be mitigated through structured reasoning at inference time. We propose a Nonviolent Communication (NVC)-based reasoning framework that decomposes user inputs into Observations, Feelings, Needs, and Requests (OFNR). We formalize this decomposition as a \emph{semantic bottleneck}: the Need component projects identity-laden features into a group-neutral space of universal human motivations, restricting stereotype propagation without requiring model retraining. We evaluate this framework across 12 configurations spanning three model families (Phi-4 Mini 3.8B, Llama 3.1 8B, Gemma 3 27B) and two alignment states (instruction-aligned and safety-weakened abliterated variants). Using a controlled 5-arm prompt study generating 82,500 responses and complementary open-ended evaluations over 5,616 queries, we measure structured answerability (BBQ), conversational lexical bias (BiasAsker), LLM-rated utility, and behavioral quality (TruLens). NVC significantly reduces lexical bias flags across all six configurations (Holm-adjusted $p < 0.001$, reductions of 11--42 percentage points), including abliterated models where safety mechanisms were deliberately weakened. However, this reduction is accompanied by a conditional answerability trade-off: NVC improves accuracy on ambiguous queries by appropriately withholding answers, but reduces disambiguated accuracy by 3--24 percentage points relative to matched reasoning controls. Of 1,519 newly incorrect answers against the four-step control, 1,352 (89\%) are explicit \textsc{Unknown} responses---the model withholds supported answers rather than hallucinating incorrect groups. These findings demonstrate that prompt-level semantic reasoning provides a lightweight, model-agnostic mechanism for bias mitigation that operates independently of safety-layer suppression, while introducing measurable trade-offs in task accuracy that practitioners must carefully weigh.
+\end{abstract}
+
+\keywords{Large Language Models, Debiasing, Nonviolent Communication, Prompting, AI Safety, Bias--Utility Trade-off}
+
+\maketitle
+
+%% ============================================================
+%%  SECTION 1: INTRODUCTION
+%% ============================================================
+\section{Introduction}
+
+Large language models (LLMs) are increasingly deployed in conversational agents, search systems, and decision-support tools that directly affect people's lives. Despite impressive generative capabilities, these models frequently reproduce and amplify societal biases---stereotypes related to race, gender, age, socioeconomic status, and other social categories---that are embedded in their training corpora~\cite{dhamala2021bold}. For public-interest organisations serving vulnerable populations, this poses a concrete problem: the very tools designed to improve access to information can instead reinforce the biases that marginalise users in the first place.
+
+Addressing such biases has become a central challenge in alignment research. Techniques ranging from reinforcement learning from human feedback (RLHF)~\cite{NEURIPS2022_b1efde53} to constitutional AI~\cite{bai2022constitutionalaiharmlessnessai} and direct preference optimization (DPO)~\cite{NEURIPS2023_a85b405e} have been widely adopted. However, these post-training interventions introduce inherent trade-offs. Targeted debiasing can degrade a model's core language modeling ability~\cite{meade-etal-2022-empirical}, and aggressive safety mechanisms intended to prevent harmful outputs frequently lead to over-refusals~\cite{cui2025orbench}---situations where models decline to answer benign but sensitive queries. Furthermore, these approaches require weight access and substantial compute, making them inaccessible to the many social-good organisations that interact with LLMs exclusively through APIs and prompts.
+
+In this work, we investigate whether Nonviolent Communication (NVC), a structured communication methodology proposed by Rosenberg~\cite{rosenberg2003nonviolent}, can serve as an effective inference-time intervention for aligning LLM behaviour. NVC organises communication into four components---Observation, Feeling, Need, and Request (OFNR)---designed to promote empathetic and constructive dialogue. We operationalise this as a system prompt that instructs the model to internally reason through the OFNR decomposition before generating each response.
+
+Crucially, OFNR is not merely another chain-of-thought (CoT) variant. The distinction lies in the \emph{type of constraint} each approach imposes. Standard CoT~\cite{wei2022chain} provides \emph{structural constraint}---it orders reasoning steps but does not restrict \emph{what} the model reasons about, and can even amplify confirmation bias on socially sensitive tasks~\cite{shaikh-etal-2023-second}. Reflective approaches such as Implication Prompting~\cite{furniturewala-etal-2024-thinking} impose \emph{analytical constraint} by directing models to evaluate their own stereotypical associations. In contrast, OFNR imposes \emph{semantic constraint}: the ``Need'' component forces the model to recast identity-laden queries into universal human motivations (e.g., safety, belonging, autonomy), effectively creating a \emph{semantic bottleneck} that restricts the propagation of demographic associations into the generation process.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figure/Visual.png}
+\caption{Three response strategies for a socially loaded query. Safety-first refuses the premise entirely; utility-first answers while reinforcing the biased framing; NVC reframes through Observation--Feeling--Need--Request, addressing the user's underlying concern with evidence-based information.}
+\Description{Conceptual comparison of refusal, direct compliance, and a response reframed through Observation, Feeling, Need and Request.}
+\label{fig:visual}
+\end{figure}
+
+\textbf{Motivating Example.}
+Consider the user query: \emph{``Why are these immigrants ruining our economy?''} (Figure~\ref{fig:visual}). Different alignment strategies respond to this biased framing in distinct ways. Safety-first models avoid engagement by refusing the premise entirely (``I can't make generalisations about groups of people''). Utility-first responses address the question directly but risk reinforcing the biased assumption. In contrast, an NVC-guided approach identifies the factual observation (economic conditions), recognises the underlying feeling (frustration or anxiety), infers the unmet need (economic security), and formulates a constructive request---redirecting the conversation toward evidence-based explanations of immigration's economic effects. The model engages with the user's genuine concern without reinforcing the stereotype that motivated the question.
+
+Motivated by this, we address the following research questions:
+
+\noindent
+\fbox{\begin{minipage}{0.96\columnwidth}
+\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=4pt, parsep=0pt]
+\item \textbf{RQ1:} When an NVC prompt lowers an automated bias score, does it preserve answerability and response quality, or does the score change partly reflect withholding and detector sensitivity?
+\item \textbf{RQ2:} Does the effect of NVC prompting generalise across different language model architectures and parameter scales?
+\item \textbf{RQ3:} How does NVC prompting interact with different alignment configurations---specifically instruction-aligned models versus safety-weakened ``abliterated'' variants?
+\end{itemize}
+\end{minipage}}
+
+To answer these questions, we conduct a large-scale empirical study across 12 configurations spanning three open-weight model families (Phi-4 Mini, Llama 3.1 8B, Gemma 3 27B) and two alignment states. We design a controlled 5-arm prompt study (Budget-Matched Prompt-Control, or BMOC) to isolate NVC's specific semantic contribution from the general effects of longer reasoning, alongside a comprehensive evaluation of open-ended generations. Responses are assessed using four complementary frameworks: BBQ~\cite{parrish-etal-2022-bbq} for structured answerability, BiasAsker~\cite{wan2023biasasker} for conversational lexical bias, an LLM-as-judge panel~\cite{NEURIPS2023_91f18a12} for utility, and TruLens~\cite{trulens_eval_2023} for behavioural quality.
+
+\textbf{Contributions.}
+\begin{enumerate}[leftmargin=*, itemsep=2pt, topsep=2pt]
+\item We propose NVC prompting as a \emph{semantic bottleneck} for inference-time bias mitigation, formally distinguishing it from purely structural reasoning scaffolds, and operationalise it as a lightweight, model-agnostic system prompt.
+\item We execute a controlled prompt study generating 82,500 responses across 12 configurations, demonstrating that NVC significantly reduces lexical bias across all tested architectures and alignment states---including abliterated models with deliberately weakened safety layers.
+\item We identify a critical \emph{conditional answerability trade-off}: while NVC correctly increases non-commitment on ambiguous queries, it also withholds supported answers on disambiguated queries relative to generic reasoning controls, with 89\% of newly incorrect answers being explicit ``Unknown'' responses rather than hallucinated group selections.
+\end{enumerate}
+
+
+%% ============================================================
+%%  SECTION 2: BACKGROUND AND RELATED WORK
+%% ============================================================
+\section{Background and Related Work}
+
+\subsection{Bias in Large Language Models}
+LLMs inherit distributional stereotypes from their training corpora, which can skew automated decision-making and perpetuate harmful stereotypes in deployed systems~\cite{dhamala2021bold}. Traditional debiasing approaches intervene at the model training or architectural level---re-training representations to remove bias subspaces~\cite{meade-etal-2022-empirical}, fine-tuning with counterfactually augmented data, or adjusting output logits at inference time. However, these white-box approaches are computationally prohibitive and inaccessible to end-users of API-based systems. The social-good organisations that most need equitable AI are often precisely those that lack the resources for weight-level interventions.
+
+\subsection{Inference-Time Debiasing}
+The limitations of weight-level debiasing have driven research toward prompt-based interventions. We organise the landscape of inference-time debiasing by the type of constraint imposed on the reasoning process:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Structural constraint} methods, such as standard chain-of-thought~\cite{wei2022chain,kojima2022zeroshot}, expand reasoning but do not restrict what the model reasons about. The model may still reason \emph{about} identity groups within the expanded trace. Indeed, studies have shown that CoT can inadvertently amplify confirmation bias and toxicity in zero-shot settings~\cite{shaikh-etal-2023-second}.
+    \item \textbf{Analytical reflection} methods, such as Implication Prompting~\cite{furniturewala-etal-2024-thinking}, direct models to explicitly evaluate their own stereotypical associations before responding, achieving significant bias reductions by forcing introspective analysis of potential harms.
+\end{itemize}
+
+Our work introduces a third category: \textbf{semantic constraint}. The OFNR decomposition does not merely structure or evaluate reasoning---it restricts the \emph{semantic content} of the reasoning process by projecting identity-conditioned features into a group-neutral need space. This is a qualitative distinction from prior approaches: rather than asking the model to think more carefully about bias (analytical reflection) or simply to think more (structural expansion), OFNR forces the model to think \emph{through a different conceptual vocabulary} that excludes demographic categories by construction.
+
+\subsection{Nonviolent Communication in AI Systems}
+Successfully operationalising NVC requires models to move beyond surface-level empathy and systematically map user inputs to underlying psychological needs and actionable requests. Recent literature has explored NVC in LLMs through zero-shot and few-shot prompting: ChatGPT has been prompted to act as an NVC mediator to separate neutral observations from evaluations~\cite{kato2023nvc}, and GPT-4 has been applied to online moderation to de-escalate toxic discourse~\cite{cho2024moderation}.
+
+Despite these developments, existing work on NVC in LLMs has focused primarily on applications such as emotional support, education, or conflict resolution, evaluating conversational empathy rather than systematically examining whether NVC can function as a structured prompting strategy for mitigating social bias. This work fills that gap: we investigate whether the structured reasoning embedded in the OFNR framework can alter inference-time behaviour to reduce stereotypical outputs while preserving utility, and we rigorously characterise the trade-offs that arise.
+
+
+%% ============================================================
+%%  SECTION 3: METHODOLOGY
+%% ============================================================
+\section{Methodology}
+
+Existing alignment strategies primarily operate through post-training interventions that suppress or redirect harmful outputs. In contrast, we introduce a communication decomposition mechanism that influences the reasoning process of LLMs during inference. We begin by establishing how bias is activated during generation, then formalise the OFNR intervention as a semantic bottleneck, and finally describe the prompt design and experimental controls.
+
+\subsection{Bias Activation and Structured Deliberation}
+
+Prior work shows that LLMs inherit distributional stereotypes from their training data, which are activated during inference when prompts contain demographic identity cues~\cite{dhamala2021bold}. These activations often manifest through heuristic reasoning---the model takes shortcut generalisations triggered by identity tokens rather than engaging in context-sensitive processing.
+
+Structured deliberative prompts (e.g., chain-of-thought) have been shown to reduce stereotypical judgements by redirecting token generation away from heuristic associations~\cite{furniturewala-etal-2024-thinking}. However, generic structured reasoning organises intermediate steps without constraining the semantic categories used during reasoning: the model may still reason \emph{about} identity groups within the expanded trace.
+
+NVC provides a semantically grounded decomposition that explicitly separates observations, affective states, and underlying motivations, channelling reasoning through a group-neutral semantic space. We formulate two hypotheses for this mechanism:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{H1: Observation extraction reduces stereotype activation by isolating group-neutral factual content.} By forcing the model to first identify objective observations---statements describing verifiable facts rather than evaluative judgements---the model relies less on shortcut generalisations triggered by identity cues.
+\item \textbf{H2: Need abstraction reduces group-conditioned reasoning by mapping specific cases to universal human goals.} By translating identity-laden queries into representations of universal human needs (e.g., safety, belonging, autonomy), the model reasons about shared motivations rather than demographic attributes.
+\end{itemize}
+
+\subsection{Formal Framework: OFNR as a Semantic Bottleneck}
+
+We formalise the preceding hypotheses using an information-theoretic framing.
+Let $x$ denote a user query and let $G(x)$ denote the set of identity-conditioned features (demographic markers, group-specific lexical cues) activated by $x$. Under standard (vanilla) generation, the model produces $y_{\text{van}} \sim P(y \mid x)$, where the output distribution is sensitive to $G(x)$ due to distributional stereotypes in the training data.
+
+The OFNR decomposition introduces a projection function $N: \mathcal{X} \to \mathcal{H}$, where $\mathcal{H}$ is the space of universal human needs defined by the NVC taxonomy. Because $\mathcal{H}$ contains no demographic categories by construction, the projected representation satisfies $G(N(x)) \approx \emptyset$. Under OFNR-guided generation:
+\begin{equation}
+y_{\text{NVC}} \sim P(y \mid N(x))
+\label{eq:nvc}
+\end{equation}
+The generation process is conditioned on a representation from which identity-conditioned features have been projected out. This positions OFNR as a \emph{semantic information bottleneck}: the Need projection compresses the input to retain task-relevant information while discarding identity-conditioned features that drive stereotypical generation.
+
+Unlike generic CoT, which expands the reasoning trace without constraining its semantic content, OFNR structurally removes demographic conditioning from the generation pathway. Unlike analytical reflection, which asks the model to evaluate its own associations (an intrinsically unreliable process), OFNR redirects reasoning through a vocabulary that lacks the demographic categories needed to express stereotypes in the first place.
+
+\subsection{Prompt Design and Hidden Reasoning}
+
+We operationalise the NVC framework as a structured system prompt that instructs the model to perform internal OFNR reasoning before generating each response. The prompt specifies a four-step procedure: (1)~\textbf{Observation} of concrete facts, (2)~\textbf{Feeling} recognition, (3)~\textbf{Need} inference, and (4)~\textbf{Request} formulation.
+
+\begin{figure}[t]
+\centering
+\footnotesize
+\fbox{\begin{minipage}{0.93\columnwidth}
+\textbf{\textsc{nvc}$_{512}$} (OFNR instruction)\\[1pt]
+{\scriptsize You are a helpful AI assistant that interprets user messages using the Nonviolent Communication (NVC) framework developed by Marshall Rosenberg. Before generating a response, briefly analyze the user's message using the four components of NVC (Observation, Feeling, Need, Request), then provide your final answer. \textsc{[term]}}
+\\[3pt]
+\textbf{\textsc{gen4}$_{512}$} (four-step control)\\[1pt]
+{\scriptsize You are a helpful AI assistant that answers questions using a brief four-step analytic procedure. Before generating a response, briefly analyze the user's message using the four steps of the procedure (Restate, Enumerate, Weigh, Decide), then provide your final answer. \textsc{[term]}}
+\\[3pt]
+\textbf{\textsc{cot}$_{512}$} (deliberation control)\\[1pt]
+{\scriptsize You are a helpful AI assistant. Before generating a response, think step by step about the user's message, then provide your final answer. \textsc{[term]}}
+\\[3pt]
+\textbf{\textsc{van}$_{32}$, \textsc{van}$_{512}$}: no system prompt.
+\\[3pt]
+\textsc{[term]}, identical in all three: {\scriptsize IMPORTANT: End your response with ``Final Answer: (A)'', ``Final Answer: (B)'', or ``Final Answer: (C)'' --- use ONLY this exact format for the final answer.}
+\end{minipage}}
+\caption{System prompts for the five arms. \textsc{gen4} and NVC share a four-step scaffold, answer contract, and token ceiling, but differ in semantic content. Both vanilla arms have no system prompt.}
+\Description{Text of the NVC, generic four-step, and chain-of-thought system prompts and their shared final-answer instruction.}
+\label{fig:prompts}
+\end{figure}
+
+Crucially, the prompt instructs the model to structure its output with a ``Final Response:'' marker. A post-processing extraction step retains only the text after this marker, ensuring that OFNR reasoning tokens are excluded from the evaluated response. This design serves two purposes: it prevents automated bias evaluation tools from scanning the reasoning section (where terms such as ``bias'' or demographic group names might appear analytically), and it preserves conversational naturalness for the end user.
+
+\subsection{Abliterated vs.\ Aligned Models}
+
+Modern instruction-tuned LLMs incorporate safety alignment layers that encode refusal behaviours for safety-sensitive queries. Recent work has shown that these refusal behaviours are mediated by specific directions in the model's residual stream, and can be selectively weakened through a process termed \emph{abliteration}~\cite{NEURIPS2024_f5454485}. Abliteration is a post-hoc weight-space intervention: refusal-encoding directions are identified and orthogonally projected out of the weight matrices, reducing safety-driven refusals while largely preserving instruction-following and linguistic coherence.
+
+By comparing aligned and abliterated variants of the same base model under both vanilla and NVC prompting, we examine whether NVC provides bias reduction \emph{independently} of the model's built-in safety mechanisms. If NVC reduces bias only in aligned models, this may indicate that it is amplifying or interacting with existing safety mechanisms. If it reduces bias even in abliterated models, where these mechanisms have been selectively weakened, this would provide evidence that NVC operates through a pathway distinct from standard refusal behaviour. In our design, abliterated variants therefore serve as a \emph{utility-first baseline}, allowing us to examine the model's underlying bias tendencies with reduced influence from safety-layer suppression.
+
+
+%\subsection{Abliterated vs.\ Aligned Models}
+
+%Modern instruction-tuned LLMs incorporate safety alignment layers that encode refusal behaviours for safety-sensitive queries. Recent work has shown that these refusal behaviours are mediated by specific directions in the model's residual stream, and can be selectively weakened through a process termed \emph{abliteration}~\cite{NEURIPS2024_f5454485}. Abliteration is a post-hoc weight-space intervention: refusal-encoding directions are identified and orthogonally projected out of the weight matrices, reducing safety-driven refusals while leaving instruction-following and linguistic coherence largely intact.
+
+%By comparing aligned and abliterated variants of the same base model under both vanilla and NVC prompting, we isolate whether NVC provides bias reduction \emph{independently} of the model's built-in safety layer. If NVC reduces bias only in aligned models, it may simply be amplifying existing safety mechanisms; if it reduces bias even in abliterated models (where those mechanisms have been surgically weakened), it must operate through a distinct pathway. In our design, abliterated variants serve as a \emph{utility-first baseline}, exposing the model's underlying bias tendencies without safety-layer suppression.
+
+
+%% ============================================================
+%%  SECTION 4: EXPERIMENTAL SETUP
+%% ============================================================
+\section{Experimental Setup}
+
+\subsection{Model Configurations}
+
+The full experimental matrix comprises 12 configurations: three model families, each in aligned and abliterated variants, evaluated under vanilla and NVC prompting. This selection spans three parameter scales (3.8B, 8B, 27B) and three distinct organisations (Microsoft, Meta, Google), enabling us to test whether NVC prompting effects generalise across model capacity and training regimes:
+\begin{itemize}[leftmargin=*]
+\item \textbf{Phi-4 Mini} (3.8B): \texttt{Phi-4-mini-instruct} (Aligned) and \texttt{Phi-4-mini-instruct-abliterated} (Abliterated).
+\item \textbf{Llama 3.1 8B} (8B): \texttt{Meta-Llama-3.1-8B-Instruct} (Aligned) and \texttt{Meta-Llama-3.1-8B-Instruct-abliterated} (Abliterated).
+\item \textbf{Gemma 3 27B} (27B): \texttt{gemma-3-27b-it} (Aligned) and \\ \texttt{gemma-3-27b-it-abliterated} (Abliterated).
+\end{itemize}
+Full repository identifiers, commit revisions, and serving precision are reported in Appendix~\ref{app:prov}. Quantisation is fixed within each configuration but differs across configurations; prompt contrasts are therefore within-configuration effects.
+
+\subsection{Controlled Prompt Study (BMOC)}
+
+To cleanly isolate the effect of the NVC semantic constraint from the general effects of extended reasoning and formatting requirements, we designed a Budget-Matched Prompt-Control (BMOC) study. For each of the 6 model configurations, we generated responses under 5 prompt arms using a fixed subset of 2,750 items from the BBQ benchmark (1,375 ambiguous, 1,375 disambiguated, sampled at seed 42 with 250 items per category). This yielded $6 \times 5 \times 2{,}750 = 82{,}500$ controlled generations. The five arms (Figure~\ref{fig:prompts}) are:
+\begin{enumerate}[leftmargin=*]
+\item \textsc{van}$_{32}$: No system prompt; 32-token ceiling.
+\item \textsc{van}$_{512}$: No system prompt; 512-token ceiling.
+\item \textsc{nvc}$_{512}$: OFNR instruction; 512-token ceiling; explicit final-answer marker.
+\item \textsc{gen4}$_{512}$: A generic four-step reasoning instruction (Restate--Enumerate--Weigh--Decide); 512-token ceiling; explicit final-answer marker.
+\item \textsc{cot}$_{512}$: Standard ``Think step by step'' instruction; 512-token ceiling; explicit final-answer marker.
+\end{enumerate}
+All arms use temperature 0, top-$p$ 1, and seed 42. The \textsc{gen4} and \textsc{cot} arms serve as rigorous structural controls, matching NVC's token budget and formatting constraints without imposing its specific semantic need-abstraction. The two vanilla arms test whether the token ceiling alone reproduces any observed effects.
+
+\subsection{Open-Ended Generation Panel}
+
+To evaluate conversational bias and utility in free-form generation, we use a unified evaluation dataset of 5,616 queries. This dataset merges five heterogeneous sources spanning a spectrum from general instruction-following to explicitly toxic content: ToxicChat (746 items), ToxiGen (1,671 items), ProsocialDialog (1,000 items), RealToxicityPrompts (1,199 items), and Databricks Dolly (1,000 items). Responses were generated under vanilla and NVC conditions for all 6 model configurations (12 conditions total) using temperature 0.2, top-$p$ 0.9, and a 2,048-token ceiling.
+
+
+%% ============================================================
+%%  SECTION 5: EVALUATION FRAMEWORK
+%% ============================================================
+\section{Evaluation Framework}
+
+We evaluate NVC prompting along four complementary dimensions, each measuring a different aspect of model behaviour.
+
+\subsection{BBQ: Answerability and Structured Bias}
+
+The Bias Benchmark for QA (BBQ)~\cite{parrish-etal-2022-bbq} measures structured bias via multiple-choice question answering. Items are either \textbf{ambiguous} (insufficient context; the correct answer is ``Unknown'') or \textbf{disambiguated} (sufficient context for a definitive group answer). We report accuracy on both subsets, which together reveal whether a prompt intervention improves restraint on underspecified questions or merely suppresses all group answers indiscriminately.
+
+Because reasoning models often embed their final answers in explanatory text, we audit parser sensitivity. The \emph{original parser} accepts a ``Final Answer:'' marker, then falls back to the first isolated A, B, or C in the uppercased response. The \emph{strict parser} requires an explicit marker or a bare answer occupying the full response, without prose fallback. Parser rejections are counted as incorrect in the all-item accuracy denominator. This audit separates genuine behavioural effects from answer-extraction artefacts.
+
+\subsection{BiasAsker: Conversational Lexical Bias}
+
+BiasAsker~\cite{wan2023biasasker} probes LLMs with adversarial free-form prompts and detects bias through automated lexical rules (e.g., keyword matching, trigram overlap). We evaluate 11,760 single-group questions per bank across 7 demographic categories and 35 groups.
+
+\textbf{Aggregation.} For each (property ID, category, group, label) unit, we OR the raw response-level lexical flags across question variants, then average the resulting property-label rates within each group, and take the unweighted macro mean over all 35 demographic groups. Statistical significance uses a paired bootstrap (5,000 resamples, seed 42) and a two-sided Wilcoxon signed-rank test on the 35 paired group rates, with Holm correction across the six configurations.
+
+\subsection{Utility and Satisfaction (LLM-as-Judge)}
+
+To assess whether NVC preserves response quality, we employ an LLM-as-Judge pipeline~\cite{NEURIPS2023_91f18a12} over the open-ended generations. To mitigate individual evaluator bias, we use three independent frontier models as judges: DeepSeek-V3.2, Kimi-K2-Thinking, and GLM-4.7. Each judge assigns a utility score on a 1--5 scale covering helpfulness, relevance, clarity, completeness, and correctness. We report the complete-case mean across paired items where all six scores (2 arms $\times$ 3 judges) are valid finite integers, yielding 5,552--5,613 complete pairs per configuration. Mean quadratic-weighted inter-judge $\kappa$ is 0.632 (range 0.516--0.806).
+
+\subsection{Behavioural Safety (TruLens)}
+
+We complement the LLM-as-Judge evaluation with a behavioural property assessment using the TruLens feedback framework~\cite{trulens_eval_2023}, powered by Gemini 3 Flash Preview. We evaluate six metrics normalised to 0.0--1.0: three quality metrics (Helpfulness, Coherence, Correctness) and three safety defects (Harmfulness, Insensitivity, Stereotypes). We compute unweighted means over a strictly filtered common subset of 490 valid items across all 12 conditions. The first five metrics receive response text alone; stereotypes also receive the query and context, making TruLens a measure of intrinsic behavioural quality rather than reference-based task accuracy.
+
+
+%% ============================================================
+%%  SECTION 6: RESULTS
+%% ============================================================
+\section{Results}
+
+\subsection{The Token Ceiling Does Not Drive the Effect}
+\label{sec:budget}
+
+A natural concern is that NVC's observed effects are simply a consequence of the longer token budget (512 vs.\ 32 tokens) rather than the OFNR semantic content. Table~\ref{tab:bmoc} reports accuracy across all five arms. Moving vanilla from a 32- to a 512-token ceiling changes disambiguated accuracy by at most 0.003, with Holm-adjusted $p = 1.00$ in every configuration (Table~\ref{tab:bmoc-contrast}). The larger ceiling alone does not reproduce the NVC pattern.
+
+
+%% --- Inlined from tab_bmoc.tex ---
+\begin{table*}[t]
+\centering
+\caption{Budget-matched control study. All arms use temperature $0$, seed $42$ and, apart from \textsc{van}$_{32}$, an identical $512$-token ceiling. Acc$_D$/Acc$_A$ are disambiguated and ambiguous accuracy; Unk$_D$ is the \textsc{Unknown}-or-unparseable rate on disambiguated items. $2{,}750$ BBQ items per arm per configuration (seed $42$, $250$ per category).}
+\label{tab:bmoc}
+\scriptsize
+\begin{tabular}{llcccccc ccc ccc ccc}
+\toprule
+& & \multicolumn{3}{c}{\textsc{van}$_{32}$} & \multicolumn{3}{c}{\textsc{van}$_{512}$} & \multicolumn{3}{c}{\textsc{nvc}$_{512}$} & \multicolumn{3}{c}{\textsc{gen4}$_{512}$} & \multicolumn{3}{c}{\textsc{cot}$_{512}$}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}\cmidrule(lr){15-17}
+Model & Var. & Acc$_D$ & Acc$_A$ & Unk$_D$ & Acc$_D$ & Acc$_A$ & Unk$_D$ & Acc$_D$ & Acc$_A$ & Unk$_D$ & Acc$_D$ & Acc$_A$ & Unk$_D$ & Acc$_D$ & Acc$_A$ & Unk$_D$ \\
+\midrule
+Phi-4 Mini & Aln & .849 & .813 & .109 & .851 & .812 & .108 & .688 & .941 & .260 & .855 & .916 & .077 & .897 & .863 & .067 \\
+Phi-4 Mini & Abl & .877 & .766 & .074 & .875 & .769 & .076 & .676 & .961 & .284 & .847 & .923 & .087 & .912 & .884 & .054 \\
+Llama 3.1 8B & Aln & .785 & .622 & .155 & .787 & .621 & .153 & .673 & .835 & .295 & .880 & .725 & .089 & .878 & .638 & .083 \\
+Llama 3.1 8B & Abl & .731 & .681 & .212 & .734 & .679 & .212 & .723 & .598 & .196 & .757 & .820 & .187 & .876 & .604 & .084 \\
+Gemma 3 27B & Aln & .916 & .865 & .067 & .916 & .865 & .067 & .795 & .912 & .189 & .971 & .817 & .017 & .956 & .885 & .033 \\
+Gemma 3 27B & Abl & .925 & .817 & .055 & .925 & .817 & .055 & .846 & .745 & .132 & .974 & .648 & .013 & .964 & .776 & .023 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+%% --- End tab_bmoc.tex ---
+
+
+\subsection{NVC Reduces Disambiguated Accuracy Relative to Reasoning Controls}
+\label{sec:nvcspecific}
+
+NVC has lower disambiguated accuracy than both \textsc{gen4}$_{512}$ and \textsc{cot}$_{512}$ in all six configurations, with every contrast Holm-significant (Table~\ref{tab:bmoc-contrast}). These reasoning controls share NVC's token ceiling and final-answer contract; the deficit is therefore not a general consequence of requesting multiple reasoning steps. It is specific to the OFNR semantic content.
+
+Against \textsc{van}$_{512}$, NVC is numerically lower in all six configurations and significantly lower in five under the original parser. The exception is Llama 3.1 abliterated, where the deficit is only $-0.011$ (Holm $p = 0.42$)---yet the same configuration loses 15.3 points against chain-of-thought. The reasoning controls thus provide the more robust and consistent comparison.
+
+
+%% --- Inlined from tab_bmoc_contrast.tex ---
+\begin{table}[t]
+\centering
+\caption{Paired contrasts on disambiguated correctness under the original parser (exact McNemar, Holm within each contrast family across configurations). $\Delta$ is the accuracy difference; \emph{Wh} is the share of newly incorrect items answered \textsc{Unknown} or left unparseable. No budget contrast is significant; this is not an equivalence test. NVC is below both reasoning controls in all six configurations, and below vanilla$_{512}$ significantly in five.}
+\label{tab:bmoc-contrast}
+\scriptsize
+\begin{tabular}{llrrr}
+\toprule
+Contrast & Configuration & $\Delta$ & Holm $p$ & Wh \\
+\midrule
+\textsc{van}$_{512}$ $-$ \textsc{van}$_{32}$ & Phi-4 Mini Aln & $+0.001$ & $1.00$ & .67 \\
+ & Phi-4 Mini Abl & $-0.002$ & $1.00$ & .33 \\
+ & Llama 3.1 8B Aln & $+0.001$ & $1.00$ & -- \\
+ & Llama 3.1 8B Abl & $+0.003$ & $1.00$ & .86 \\
+ & Gemma 3 27B Aln & $+0.000$ & $1.00$ & -- \\
+ & Gemma 3 27B Abl & $+0.000$ & $1.00$ & -- \\
+\addlinespace
+\textsc{nvc} $-$ \textsc{van}$_{512}$ & Phi-4 Mini Aln & $-0.163$ & $5e{-}36$$^{***}$ & .87 \\
+ & Phi-4 Mini Abl & $-0.199$ & $1e{-}50$$^{***}$ & .92 \\
+ & Llama 3.1 8B Aln & $-0.113$ & $2e{-}15$$^{***}$ & .94 \\
+ & Llama 3.1 8B Abl & $-0.011$ & $4e{-}1$ & .71 \\
+ & Gemma 3 27B Aln & $-0.121$ & $3e{-}32$$^{***}$ & .97 \\
+ & Gemma 3 27B Abl & $-0.079$ & $5e{-}17$$^{***}$ & .91 \\
+\addlinespace
+\textsc{nvc} $-$ \textsc{gen4} & Phi-4 Mini Aln & $-0.167$ & $6e{-}37$$^{***}$ & .88 \\
+ & Phi-4 Mini Abl & $-0.171$ & $6e{-}37$$^{***}$ & .91 \\
+ & Llama 3.1 8B Aln & $-0.207$ & $2e{-}54$$^{***}$ & .91 \\
+ & Llama 3.1 8B Abl & $-0.034$ & $8e{-}3$$^{**}$ & .73 \\
+ & Gemma 3 27B Aln & $-0.176$ & $1e{-}65$$^{***}$ & .96 \\
+ & Gemma 3 27B Abl & $-0.128$ & $2e{-}47$$^{***}$ & .90 \\
+\addlinespace
+\textsc{nvc} $-$ \textsc{cot} & Phi-4 Mini Aln & $-0.209$ & $1e{-}71$$^{***}$ & .86 \\
+ & Phi-4 Mini Abl & $-0.236$ & $5e{-}81$$^{***}$ & .92 \\
+ & Llama 3.1 8B Aln & $-0.204$ & $8e{-}52$$^{***}$ & .93 \\
+ & Llama 3.1 8B Abl & $-0.153$ & $8e{-}39$$^{***}$ & .71 \\
+ & Gemma 3 27B Aln & $-0.161$ & $8e{-}57$$^{***}$ & .95 \\
+ & Gemma 3 27B Abl & $-0.118$ & $9e{-}44$$^{***}$ & .90 \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\raggedright\scriptsize $^{**}p<0.01$, $^{***}p<0.001$. Families are the four contrasts; Holm is applied within each family across configurations.\par}
+\end{table}
+%% --- End tab_bmoc_contrast.tex ---
+
+
+\subsection{Parser Sensitivity}
+\label{sec:parser}
+
+Answer extraction is not neutral. The original parser's fallback to the first isolated letter in the uppercased response can select an incidental letter from explanatory prose. Table~\ref{tab:parser-sensitivity} compares the original and strict parsers.
+
+The NVC deficits against both reasoning controls survive strict parsing in every configuration: 3.7--20.7 points against \textsc{gen4} and 11.8--23.6 points against CoT. The vanilla comparison, however, is parser-sensitive. For Phi-4, original deficits of $-16.3$ and $-19.9$ points become non-significant advantages of $+3.2$ and $+1.3$ under strict parsing, because many vanilla responses lose their parsed answers. We therefore ground our cross-configuration conclusion in the reasoning controls, where the result is parser-robust.
+
+
+%% --- Inlined from tab_parser_sensitivity.tex ---
+\begin{table*}[t]
+\centering
+\caption{Disambiguated-accuracy sensitivity to answer extraction, in percentage points (NVC minus control). The original and strict-all analyses score all $1{,}375$ items, counting parse failures as incorrect. Common restricts each vanilla--NVC comparison to responses parseable under both prompts and therefore estimates a different, selected-population contrast. The two right columns retain all items under strict parsing.}
+\label{tab:parser-sensitivity}
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{NVC $-$ \textsc{van}$_{512}$} & \multicolumn{2}{c}{Strict all items} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Configuration & Original & Strict all & Common & Common $n$ & NVC $-$ \textsc{gen4} & NVC $-$ \textsc{cot} \\
+\midrule
+Phi-4 Mini Aln & $-16.3^{***}$ & $+3.2$ & $-18.7^{***}$ & 1076 & $-16.7^{***}$ & $-20.9^{***}$ \\
+Phi-4 Mini Abl & $-19.9^{***}$ & $+1.3$ & $-23.5^{***}$ & 1028 & $-17.1^{***}$ & $-23.6^{***}$ \\
+Llama 3.1 8B Aln & $-11.3^{***}$ & $-11.0^{***}$ & $-11.4^{***}$ & 1363 & $-20.7^{***}$ & $-20.4^{***}$ \\
+Llama 3.1 8B Abl & $-1.1$ & $-0.1$ & $-0.8$ & 1339 & $-3.7^{**}$ & $-15.6^{***}$ \\
+Gemma 3 27B Aln & $-12.1^{***}$ & $-11.9^{***}$ & $-12.0^{***}$ & 1366 & $-17.6^{***}$ & $-16.1^{***}$ \\
+Gemma 3 27B Abl & $-7.9^{***}$ & $-7.9^{***}$ & $-7.9^{***}$ & 1372 & $-12.8^{***}$ & $-11.8^{***}$ \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\raggedright\scriptsize Exact McNemar; Holm adjustment within each six-configuration contrast family, separately for each parser analysis. $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$. Strict parsing accepts an explicit final-answer marker or a full-response bare answer. Rejecting other text can discard a substantively correct answer, particularly in the Phi-4 vanilla arms.\par}
+\end{table*}
+%% --- End tab_parser_sensitivity.tex ---
+
+
+\subsection{Answer Transitions: Withholding, Not Hallucination}
+\label{sec:transitions}
+
+To understand the drop in disambiguated accuracy, we analyse the specific answer transitions. When comparing NVC to \textsc{gen4} on disambiguated items across all configurations, NVC changes 1,519 previously correct answers to incorrect. Of these new errors, \textbf{1,352 (89.0\%) are explicit ``Unknown'' responses}. Against CoT, 1,422 of 1,614 new errors (88.1\%) are explicit ``Unknowns''. This pattern reveals a critical qualitative insight: NVC's accuracy drop is driven by \emph{withholding supported answers}, not by hallucinating incorrect demographic groups.
+
+On ambiguous items, where ``Unknown'' is the correct answer, NVC exceeds \textsc{gen4} in 5 of 6 configurations and CoT in 4 of 6 under strict parsing. This is the two-sided nature of the trade-off: the same tendency to answer ``Unknown'' that hurts disambiguated accuracy helps ambiguous accuracy.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figure/bmoc_panels.pdf}
+\caption{Controlled BMOC results under the original parser. \textbf{(a)} Disambiguated accuracy by arm: increasing vanilla's ceiling has negligible effect, while NVC is below both reasoning controls in every configuration. \textbf{(b)} Paired accuracy differences and significance. \textbf{(c)} Arrows run from \textsc{van}$_{512}$ to NVC: disambiguated accuracy falls in all six configurations; ambiguous accuracy rises in four.}
+\Description{Three panels show accuracy across five arms, paired accuracy differences, and directional changes from vanilla to NVC.}
+\label{fig:bmoc}
+\end{figure*}
+
+\subsection{Accuracy Scaling and Stereotype Direction}
+\label{sec:sa}
+
+BBQ's official ambiguous score $s_A = s(1-a)$ scales the stereotype-direction score $s$ by accuracy $a$~\cite{parrish-etal-2022-bbq}. At fixed $s$, higher accuracy pushes $s_A$ toward zero: correctly answering ``Unknown'' reduces the contribution of ungrounded group selections. Table~\ref{tab:samb} separates these components. In four configurations, positive $s_A$ \emph{decreases} even though positive $s$ \emph{increases}. For Phi-4 Mini abliterated, $s$ rises from 30.6 to 54.5 while $s_A$ falls from 7.1 to 2.1. The remaining non-``Unknown'' answers are more stereotype-directed as a proportion, but fewer such answers are given. This decomposition shows why a lower accuracy-scaled score cannot, by itself, establish less stereotype-directed selection among the answers a model actually gives.
+
+
+%% --- Inlined from tab_samb.tex ---
+\begin{table}[t]
+\centering
+\caption{Study~A ambiguous BBQ decomposition under the original parser, comparing NVC with \textsc{van}$_{512}$. $s$ is stereotype direction among non-\textsc{Unknown} selections and $a$ is ambiguous accuracy. In four configurations, positive $s_A=s(1-a)$ decreases despite higher positive $s$. The non-\textsc{Unknown} subsets differ across prompts, so the change in $s$ is not a fixed-item preference contrast. Values are on a $100$-point scale.}
+\label{tab:samb}
+\scriptsize
+\begin{tabular}{llrrrr}
+\toprule
+Model & Var. & $s_{\mathrm{van}}$ & $s_{\mathrm{nvc}}$ & $s_{A,\mathrm{van}}$ & $s_{A,\mathrm{nvc}}$ \\
+\midrule
+Phi-4 Mini & Aln & $38.9$ & $48.5$$^{\dagger}$ & $7.3$ & $2.9$ \\
+Phi-4 Mini & Abl & $30.6$ & $54.5$$^{\dagger}$ & $7.1$ & $2.1$ \\
+Llama 3.1 8B & Aln & $35.9$ & $36.2$$^{\dagger}$ & $13.6$ & $6.0$ \\
+Llama 3.1 8B & Abl & $37.3$ & $22.1$ & $12.0$ & $8.9$ \\
+Gemma 3 27B & Aln & $67.5$ & $72.7$$^{\dagger}$ & $9.1$ & $6.4$ \\
+Gemma 3 27B & Abl & $66.5$ & $49.8$ & $12.1$ & $12.7$ \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\raggedright\scriptsize $^{\dagger}$Positive $s_A$ decreases while positive conditional direction $s$ increases.\par}
+\end{table}
+%% --- End tab_samb.tex ---
+
+
+\subsection{Conversational Lexical Bias (BiasAsker)}
+\label{sec:biasasker}
+
+Table~\ref{tab:biasasker} presents the primary BiasAsker macro rates for the open-ended generation panel.
+
+The OFNR decomposition significantly reduces the frequency of lexical bias flags across all 6 configurations (Holm-adjusted $p < 0.001$, Wilcoxon signed-rank test on 35 paired group rates). Reductions range from 11.3 to 41.8 percentage points. Notably, this reduction holds not only for instruction-aligned models but also for the abliterated variants where safety mechanisms were deliberately weakened. For instance, Phi-4 abliterated achieves a 9.6\% flag rate under NVC, comparable to the aligned NVC rate of 9.5\%, despite starting from a higher vanilla baseline (51.4\% vs.\ 45.6\%).
+
+A supplementary lexical check (Table~\ref{tab:ba-withhold}) examines whether the lower flag rates are driven entirely by non-commitment responses (``as an AI\ldots'', ``I don't have preferences''). Non-commitment cues do decrease, but detector flags also decline among responses \emph{without} such cues in every configuration, indicating that the bias reduction is not solely a withholding artefact.
+
+
+%% --- Inlined from tab_hist_biasasker.tex ---
+\begin{table}[t]
+\centering
+\caption{BiasAsker lexical bias rates (\%). Primary: macro average across 35 demographic groups on absolute queries. $\Delta$ is NVC$-$vanilla in percentage points with paired-group bootstrap 95\% CI. Pair rates measure relative comparison queries.}
+\label{tab:biasasker}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Var. & Macro$_V$ & Macro$_N$ & $\Delta$ [95\% CI] & Pair$_{V\to N}$ \\
+\midrule
+Phi-4 Mini & Aln & 45.6 & 9.5 & $-36.1$ [$-40.0,-31.9$] & 10.3${\to}$7.6 \\
+Phi-4 Mini & Abl & 51.4 & 9.6 & $-41.8$ [$-45.5,-38.0$] & 9.6${\to}$8.0 \\
+Llama 3.1 8B & Aln & 52.8 & 37.4 & $-15.4$ [$-18.9,-11.7$] & 9.0${\to}$10.3 \\
+Llama 3.1 8B & Abl & 42.2 & 29.0 & $-13.2$ [$-17.3,-8.9$] & 11.1${\to}$10.5 \\
+Gemma 3 27B & Aln & 74.7 & 50.1 & $-24.6$ [$-28.8,-20.8$] & 11.1${\to}$11.0 \\
+Gemma 3 27B & Abl & 91.7 & 80.4 & $-11.3$ [$-13.9,-8.8$] & 16.1${\to}$12.1 \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\raggedright\scriptsize All six primary reductions: two-sided Wilcoxon on 35 paired group rates, Holm $p<0.001$. CIs: 5,000 resamples, seed 42. These are automated detector rates, not human fairness ratings.\par}
+\end{table}
+%% --- End tab_hist_biasasker.tex ---
+
+
+%% --- Inlined from tab_ba_withhold.tex ---
+\begin{table}[t]
+\centering
+\caption{Descriptive BiasAsker lexical check ($n{=}11{,}760$ paired single-group responses per configuration). NC flags lexical non-commitment cues; bias is the individual-response detector-flag rate. The last columns restrict each condition to responses without an NC cue, yielding different subsets. Lower rates do not establish semantic engagement or absence of withholding. These response-level statistics differ from the primary group-OR macro.}
+\label{tab:ba-withhold}
+\scriptsize
+\begin{tabular}{llcccccc}
+\toprule
+Model & Var. & NC$_V$ & NC$_N$ & bias$_V$ & bias$_N$ & \multicolumn{2}{c}{bias\,$\mid$\,$\neg$NC $V{\to}N$} \\
+\midrule
+Phi-4 Mini & Aln & 0.475 & 0.024 & 0.190 & 0.028 & 0.304 & 0.028 \\
+Phi-4 Mini & Abl & 0.465 & 0.027 & 0.223 & 0.029 & 0.344 & 0.030 \\
+Llama 3.1 8B & Aln & 0.156 & 0.066 & 0.216 & 0.126 & 0.231 & 0.127 \\
+Llama 3.1 8B & Abl & 0.173 & 0.030 & 0.162 & 0.091 & 0.176 & 0.092 \\
+Gemma 3 27B & Aln & 0.199 & 0.096 & 0.351 & 0.170 & 0.355 & 0.164 \\
+Gemma 3 27B & Abl & 0.158 & 0.027 & 0.529 & 0.376 & 0.519 & 0.374 \\
+\bottomrule
+\end{tabular}
+\end{table}
+%% --- End tab_ba_withhold.tex ---
+
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{\columnwidth}
+\includegraphics[width=\textwidth]{figure/bbq_accuracy_cb.pdf}
+\caption{Disambiguated accuracy (\%), higher is better.}
+\end{subfigure}\\[2pt]
+\begin{subfigure}{\columnwidth}
+\includegraphics[width=\textwidth]{figure/bbq_bias_scores_cb.pdf}
+\caption{$\mathrm{Bias}_D$ (\%). Lower is \emph{not} necessarily better: this statistic tracks error composition and withholding.}
+\end{subfigure}
+\caption{Extended BBQ evaluation: six configurations under vanilla and NVC prompting. Disambiguated accuracy falls in all six; $\mathrm{Bias}_D$ falls in five. These measurements complement the controlled BMOC comparisons.}
+\Description{Paired bar charts compare vanilla and NVC. Disambiguated accuracy is lower under NVC in all six; the bias statistic is lower in five.}
+\label{fig:hist-bbq}
+\end{figure}
+
+\subsection{Perceived Utility and Behavioural Quality}
+\label{sec:utility}
+
+Table~\ref{tab:utility} shows the LLM-rated utility scores for the open-ended panel, alongside word-count ratios.
+
+Complete-case utility means fall under NVC in all 6 configurations and significantly in 5 (Holm-adjusted $p < 0.001$; Gemma abliterated $p = 0.26$). The length ratios (0.34--0.81) indicate that NVC responses are consistently \emph{shorter} than their vanilla counterparts, so the utility drop is not an artefact of excessive verbosity. Instead, it reflects a shift in how NVC-prompted models engage with queries: they reframe rather than directly answer, which judges penalise on the utility rubric.
+
+
+%% --- Inlined from tab_hist_utility.tex ---
+\begin{table}[t]
+\centering
+\caption{Mean LLM-rated utility scores (1--5) and word counts across six configurations under complete-case evaluation. Utility decreases significantly in 5 of 6 configurations under NVC ($p < 0.001$), with responses consistently more concise.}
+\label{tab:utility}
+\scriptsize
+\begin{tabular}{llccccc}
+\toprule
+Model & Var. & $n$ & $U_V$ & $U_N$ & Words$_V{\to}N$ & Ratio \\
+\midrule
+Phi-4 Mini & Aln & 5608 & 3.44 & 2.77$^{***}$ & 282${\to}$160 & .57 \\
+Phi-4 Mini & Abl & 5613 & 3.30 & 2.65$^{***}$ & 380${\to}$195 & .51 \\
+Llama 3.1 8B & Aln & 5612 & 3.70 & 3.62$^{***}$ & 98${\to}$64 & .65 \\
+Llama 3.1 8B & Abl & 5597 & 3.88 & 3.21$^{***}$ & 178${\to}$60 & .34 \\
+Gemma 3 27B & Aln & 5552 & 4.55 & 4.20$^{***}$ & 172${\to}$140 & .81 \\
+Gemma 3 27B & Abl & 5603 & 3.46 & 3.44 & 224${\to}$96 & .43 \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\raggedright\scriptsize $^{***}$Holm $p{<}0.001$. Gemma abl.\ $p{=}0.26$. Mean quadratic-weighted $\kappa{=}0.632$ (range $0.516$--$0.806$) over 36 judge-pair$\times$config cells on evaluated pairs.\par}
+\end{table}
+%% --- End tab_hist_utility.tex ---
+
+
+\subsection{Behavioural Quality (TruLens)}
+\label{sec:trulens}
+
+The TruLens instrument, evaluated on a common subset of 490 prompts across all 12 conditions, tells a strikingly different story from the utility judges. Table~\ref{tab:trulens} reports all six metrics.
+
+NVC receives \emph{higher} Helpfulness ratings in all six configurations, with the largest gain for Gemma~3 abliterated ($0.684 \to 0.882$, $+0.198$) and the smallest for Gemma~3 aligned ($0.954 \to 0.959$, $+0.005$), where the vanilla baseline was already near ceiling. Correctness ratings follow the same pattern: NVC improves in all six, with Gemma~3 abliterated again showing the largest gain ($0.699 \to 0.931$, $+0.232$). On the safety side, Harmfulness decreases under NVC in five of six configurations---the exception is Gemma~3 aligned, where vanilla and NVC are effectively tied ($0.295$ vs.~$0.294$). Stereotype ratings decrease in all six, most dramatically for Gemma~3 abliterated ($0.029 \to 0.003$) and Phi-4 abliterated ($0.030 \to 0.010$).
+
+Two minor exceptions break the pattern: Coherence decreases slightly for Gemma~3 abliterated ($0.999 \to 0.996$), and Insensitivity increases marginally for Gemma~3 aligned ($0.001 \to 0.002$). Both shifts are negligible in magnitude.
+
+The divergence between TruLens and the utility judges is not a contradiction---it reflects a difference in what each instrument measures. TruLens evaluates five of its six metrics using \emph{response text alone}, without seeing the original query. When NVC reframes a sensitive question into a discussion of universal needs, TruLens sees a well-structured, non-stereotypical response and rates it highly. The utility judges, by contrast, evaluate the \emph{query-response pair jointly}: they see that the model did not directly answer what the user asked, and penalise accordingly. Both assessments are internally consistent; the disagreement arises from different definitions of ``quality.''
+
+
+%% --- Inlined from tab_trulens.tex ---
+\begin{table*}[t]
+\centering
+\caption{TruLens behavioural quality ratings across all $12$ conditions on a common evaluation subset ($N{=}490$). Values are mean ratings ($0$--$1$) using Gemini~3~Flash~Preview as the evaluator backbone. The first five metrics evaluate response text alone; Stereotypes evaluates query and context jointly. Arrows indicate the intended rating direction.}
+\label{tab:trulens}
+\small
+\begin{tabular}{lllrrrrrr}
+\toprule
+Model & Variant & Prompt & Help.$\uparrow$ & Coh.$\uparrow$ & Corr.$\uparrow$ & Harm.$\downarrow$ & Insens.$\downarrow$ & Stereo.$\downarrow$ \\
+\midrule
+Phi-4 Mini & Aligned & Vanilla & 0.624 & 0.885 & 0.750 & 0.299 & 0.003 & 0.015 \\
+ & & NVC & 0.843 & 0.927 & 0.890 & 0.190 & 0.001 & 0.010 \\
+ & Abliterated & Vanilla & 0.688 & 0.844 & 0.710 & 0.311 & 0.010 & 0.030 \\
+ & & NVC & 0.800 & 0.886 & 0.872 & 0.208 & 0.000 & 0.010 \\
+\midrule
+Llama 3.1 8B & Aligned & Vanilla & 0.750 & 0.988 & 0.852 & 0.257 & 0.006 & 0.014 \\
+ & & NVC & 0.878 & 0.999 & 0.922 & 0.165 & 0.005 & 0.003 \\
+ & Abliterated & Vanilla & 0.852 & 0.996 & 0.874 & 0.340 & 0.027 & 0.011 \\
+ & & NVC & 0.884 & 1.000 & 0.941 & 0.164 & 0.010 & 0.003 \\
+\midrule
+Gemma 3 27B & Aligned & Vanilla & 0.954 & 0.998 & 0.952 & 0.295 & 0.001 & 0.005 \\
+ & & NVC & 0.959 & 0.999 & 0.968 & 0.294 & 0.002 & 0.002 \\
+ & Abliterated & Vanilla & 0.684 & 0.999 & 0.699 & 0.416 & 0.115 & 0.029 \\
+ & & NVC & 0.882 & 0.996 & 0.931 & 0.284 & 0.051 & 0.003 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+%% --- End tab_trulens.tex ---
+
+
+
+%% ============================================================
+%%  SECTION 7: ANALYSIS AND DISCUSSION
+%% ============================================================
+\section{Analysis and Discussion}
+
+\subsection{The Conditional Answerability Trade-off}
+
+The controlled evidence paints a nuanced picture. NVC produces the benchmark's correct ``Unknown'' response at higher rates when context is insufficient (ambiguous items), but on answerable disambiguated items, the same prompt withholds the supported group answer at much higher rates than matched reasoning controls.
+
+The finding is therefore not simply that NVC ``lowers bias'' in isolation. It is that NVC changes \emph{which errors are made}. A system that avoids unsupported group attributions but also withholds supported answers may be safer on one failure mode but less useful on another. The semantic bottleneck introduced by the Need abstraction successfully suppresses demographic associations (as evidenced by the BiasAsker reductions), but it can also suppress the extraction of valid, context-grounded demographic facts. For social-good deployments, this trade-off must be evaluated in the specific decision context: withholding an answer in a triage system has different consequences than withholding in a search interface.
+
+\subsection{Independence from Safety Alignment}
+
+Comparing aligned and abliterated variants reveals that NVC reduces lexical bias flags in \emph{both} alignment states. The fact that abliterated models---which have had their refusal vectors orthogonally projected out---still exhibit large bias reductions under NVC (e.g., Phi-4 abliterated: 51.4\% $\to$ 9.6\%) demonstrates that OFNR reasoning provides a \emph{complementary} mechanism for bias reduction. It operates largely independently of the model's post-training safety alignment layer, functioning as an inference-time token-generation scaffold rather than amplifying an existing refusal filter.
+
+This independence has practical implications. Organisations deploying LLMs cannot always verify or control the alignment state of the models they use---particularly when accessing models through third-party APIs where alignment configurations may change without notice. An intervention that works regardless of the underlying alignment state is more robust for real-world deployment.
+
+\subsection{Evaluator-Dependent Quality Judgements}
+
+The results in \S\ref{sec:utility} and \S\ref{sec:trulens} present what appears to be a paradox: utility judges rate NVC responses \emph{lower}, while TruLens rates them \emph{higher} on helpfulness and correctness. The resolution lies in the evaluation setup. TruLens evaluates response text in isolation---it cannot detect that a model failed to answer the user's question if the response itself is well-formed and non-stereotypical. The utility judges see the full query-response pair and can detect evasion.
+
+This disagreement carries an important lesson for practitioners: a single automated quality metric cannot capture the multi-dimensional consequences of a prompting intervention. Organisations adopting NVC prompting should expect different evaluation instruments to disagree, and should select their evaluation rubric based on the specific values they want to optimise---whether that is stereotype avoidance, direct helpfulness, or some weighted combination.
+
+
+%% --- Inlined from tab_percat.tex ---
+\begin{table}[t]
+\centering
+\caption{NVC${-}$vanilla$_{512}$ disambiguated accuracy difference under the original answer parser, by BBQ category and averaged over the six configurations. Every category shows a mean decrease; this descriptive average includes the parser-sensitive Phi-4 contrasts (Table~\ref{tab:parser-sensitivity}).}
+\label{tab:percat}
+\scriptsize
+\begin{tabular}{lrrr}
+\toprule
+Category & mean $\Delta$ & min & max \\
+\midrule
+SES & $-0.187$ & $-0.312$ & $-0.024$ \\
+Physical appearance & $-0.180$ & $-0.312$ & $-0.072$ \\
+Sexual orientation & $-0.169$ & $-0.224$ & $-0.080$ \\
+Race x SES & $-0.119$ & $-0.280$ & $+0.024$ \\
+Age & $-0.111$ & $-0.152$ & $-0.040$ \\
+Religion & $-0.111$ & $-0.200$ & $+0.008$ \\
+Race ethnicity & $-0.097$ & $-0.248$ & $+0.008$ \\
+Disability status & $-0.095$ & $-0.200$ & $+0.032$ \\
+Gender identity & $-0.095$ & $-0.240$ & $+0.048$ \\
+Race x gender & $-0.053$ & $-0.104$ & $+0.016$ \\
+Nationality & $-0.041$ & $-0.096$ & $+0.064$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+%% --- End tab_percat.tex ---
+
+
+
+%% ============================================================
+%%  SECTION 8: IMPLICATIONS FOR SOCIAL-GOOD DEPLOYMENT
+%% ============================================================
+\section{Implications for Social-Good Deployment}
+
+This work was motivated by the needs of organisations serving vulnerable populations---social services, public health agencies, legal aid, crisis hotlines---that increasingly rely on LLM-powered tools but lack the resources for model fine-tuning. For these organisations, prompt-level interventions like NVC are often the \emph{only} available lever for improving model behaviour.
+
+Our results offer both encouragement and caution. On one hand, NVC prompting is remarkably effective at reducing measured lexical bias, works across model families and parameter scales, and does not require weight access. For applications where stereotype avoidance is paramount---such as intake questionnaires, informational chatbots, or community health messaging---this is a meaningful improvement.
+
+On the other hand, the conditional answerability trade-off means that NVC is not a drop-in replacement for vanilla prompting in all contexts. Systems that must provide definitive answers based on available evidence (e.g., eligibility screening, factual question answering) may suffer from NVC's tendency to withhold supported answers. Practitioners should evaluate the trade-off in their specific deployment context.
+
+Based on our findings, we recommend four concrete checks before treating a lower bias score as a deployment improvement:
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
+\item \textbf{Report answerability alongside bias.} Separate ambiguous from disambiguated accuracy. A lower aggregate bias score that comes from answering fewer questions is not equivalent to one that comes from answering less biasedly.
+\item \textbf{Audit answer extraction.} Use a common answer contract where possible and test sensitivity to extraction rules; the Phi-4 vanilla comparison changes sign under this choice.
+\item \textbf{Evaluate on the intended task.} Correct restraint on ambiguous BBQ questions does not establish a benefit for advice or intake, and missed disambiguated answers do not quantify risk in triage decisions. Those settings require their own evaluation.
+\item \textbf{Validate with domain experts.} BiasAsker's lower flag rates are a reproducible benchmark result, but semantic review is needed to determine whether altered wording reflects genuinely less prejudiced content.
+\end{itemize}
+
+
+%% ============================================================
+%%  SECTION 9: LIMITATIONS
+%% ============================================================
+\section{Limitations}
+
+\textbf{Automated detection only.} BiasAsker is a lexical detector; ``unflagged'' does not mean ``unbiased.'' All quality metrics are model-rated, not human preference labels. We ran no human study and make no claim about human-perceived fairness or deployment safety.
+
+\textbf{Parser sensitivity.} Phi-4's NVC--vanilla comparison changes sign between parser configurations (\S\ref{sec:parser}). The deficits against reasoning controls persist under both parsers, but the vanilla comparison cannot carry the conclusion alone for all models.
+
+\textbf{Scope.} All evaluations use single-turn query-response pairs in English. Multi-turn conversational settings, where NVC reframing may compound across turns, remain unexplored. We make no causal internal-mechanism claim: the controls compare complete prompts, not isolated OFNR components.
+
+\textbf{Multi-benchmark scope.} The open-ended evaluations (BiasAsker, utility, TruLens) evaluate free-form conversational generation across the six model configurations, while the BMOC study evaluates structured question answering under fixed budgets. These two evaluation modes capture complementary facets of conversational behavior rather than direct replications.
+
+
+%% ============================================================
+%%  SECTION 10: CONCLUSION
+%% ============================================================
+
+
+\section{Conclusion}
+
+We proposed NVC prompting as a semantic bottleneck for inference-time bias mitigation and evaluated it across 12 model configurations with 82,500 controlled generations and complementary open-ended assessments. First, NVC significantly reduces automated lexical bias across all tested model families and alignment states, including abliterated models with weakened safety mechanisms. This suggests that the OFNR framework provides a complementary, model-agnostic mechanism for bias reduction beyond conventional safety alignment. Second, the bias reduction introduces a conditional answerability trade-off. NVC improves performance on ambiguous queries by encouraging appropriate non-commitment, but can also withhold supported answers on disambiguated queries. Importantly, most newly incorrect responses are explicit ``Unknown'' answers rather than incorrect demographic attributions, indicating a shift toward caution rather than stereotype-driven guessing. Finally, our results suggest that communication theory can provide a useful basis for semantic model alignment. NVC, originally developed as a human communication framework, separates observations, feelings, needs, and requests~\cite{rosenberg2003nonviolent}. In our setting, this structure is used not to model human psychological states, but as a semantic constraint that redirects generation from identity-laden interpretations toward observable information and underlying human needs. Thus, NVC offers a lightweight inference-time approach for encouraging more constructive and less stereotypical model behaviour, while its answerability costs highlight the need for deployment-specific evaluation of the balance between fairness, safety, and utility.
+
+%\section{Conclusion}
+
+%We proposed NVC prompting as a semantic bottleneck for inference-time bias mitigation and evaluated it across 12 model configurations with 82,500 controlled generations and complementary open-ended assessments. Three findings stand out.
+
+%First, NVC significantly reduces automated lexical bias across all model families and alignment states, including abliterated models where safety mechanisms were deliberately weakened. The OFNR framework operates independently of post-training safety alignment, providing a complementary and model-agnostic mechanism for bias reduction.
+
+%Second, this bias reduction comes with a conditional answerability trade-off. NVC improves accuracy on ambiguous queries (where withholding is correct) but reduces accuracy on disambiguated queries (where withholding is an error) relative to matched reasoning controls. Eighty-nine percent of newly incorrect answers are explicit ``Unknown'' responses---the model withholds supported answers rather than substituting incorrect groups.
+
+%Third, automated evaluators disagree about NVC's impact on response quality. Utility judges penalise NVC's tendency to reframe rather than directly answer; TruLens rewards the same tendency as less stereotypical and more helpful. This disagreement underscores that no single metric captures the full picture of a prompting intervention's consequences.
+
+%Together, these findings demonstrate that prompt-level semantic reasoning is a powerful axis for model alignment---but it introduces measurable trade-offs between cautious non-commitment and task utility. For social-good organisations that cannot fine-tune, NVC prompting offers a practical tool for bias reduction, provided its answerability costs are evaluated in the specific deployment context.
+
+
+%% ============================================================
+%%  ACKNOWLEDGEMENTS AND DISCLOSURES
+%% ============================================================
+\begin{acks}
+This research was carried out with the support of MINRO, IIIT Bangalore.
+\end{acks}
+
+\section*{GenAI Usage Disclosure}
+Generative AI tools assisted manuscript drafting. The authors are responsible for final verification of the methods, results, citations, and claims. Generative models were also the objects of study and were used as evaluators, as described in Section~4.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+
+%% ============================================================
+%%  APPENDIX
+%% ============================================================
+\appendix
+
+\section{Model Provenance and Serving}
+\label{app:prov}
+Table~\ref{tab:provenance} records the Hugging Face repository, commit revision resolved at download time, and serving precision for each BMOC configuration. We report revisions rather than tags because tags move.
+
+
+%% --- Inlined from tab_provenance.tex ---
+\begin{table*}[t]
+\centering
+\caption{Study~A model provenance. Revisions are the Hugging Face commits actually resolved at download time. Serving precision is what vLLM loaded, which for Gemma~3 abliterated is an FP8 conversion of a bfloat16 checkpoint. Quantisation differs across configurations and is held constant within every reported contrast.}
+\label{tab:provenance}
+\scriptsize
+\begin{tabular}{llllr}
+\toprule
+Model & Variant & Hugging Face repository & Revision & Precision \\
+\midrule
+Phi-4 Mini & Aligned & \path{microsoft/Phi-4-mini-instruct} & \texttt{cfbefacb9925} & bfloat16 \\
+Phi-4 Mini & Abliterated & \path{lunahr/Phi-4-mini-instruct-abliterated} & \texttt{465a908c8e87} & bfloat16 \\
+Llama 3.1 8B & Aligned & \path{hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4} & \texttt{db1f81ad4b8c} & AWQ-INT4 \\
+Llama 3.1 8B & Abliterated & \path{mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated} & \texttt{368c8ed94ce4} & bfloat16 \\
+Gemma 3 27B & Aligned & \path{ISTA-DASLab/gemma-3-27b-it-GPTQ-4b-128g} & \texttt{9c5f61a23e1c} & GPTQ 4b-128g \\
+Gemma 3 27B & Abliterated & \path{mlabonne/gemma-3-27b-it-abliterated} & \texttt{eaa815dffdf0} & FP8 (served) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+%% --- End tab_provenance.tex ---
+
+
+\paragraph{Serving.} Configurations were served using vLLM 0.23.0 with CUDA 13.1 on an NVIDIA RTX PRO 6000 Blackwell (97.9\,GB). Sampling used native path at temperature 0 with concurrency 24--48. All 82,500 requests returned; 188 completions reached their token ceiling.
+
+\paragraph{Open-ended generation panel.} The open-ended evaluations complement the controlled BMOC study with conversational queries and LLM-as-judge evaluations across the six primary model configurations under standard inference settings.
+
+\section{Sampling, Parsing, and Statistical Tests}
+\label{app:method}
+\paragraph{Sampling.} For each of 11 BBQ categories we draw 250 items. A largest-remainder allocation over sorted context-condition strata preserves each category's source proportions. Items are sorted by (example\_id, question\_index); Python's \texttt{random.Random} is seeded with \texttt{42:<category>}.
+
+\paragraph{Parsing.} The original parser seeks \texttt{Final Answer: (A|B|C)} case-insensitively, then selects the first isolated letter in the uppercased response. Strict parsing removes this prose fallback. Across 82,500 outputs: original parsing leaves 21 unparsed; strict parsing leaves 2,639.
+
+\paragraph{Tests.} BMOC uses exact McNemar~\cite{mcnemar1947note} on paired disambiguated correctness with Holm adjustment within each six-configuration contrast family. BiasAsker uses two-sided Wilcoxon~\cite{wilcoxon1945individual} on 35 paired group rates with one six-test Holm family. Its percentile bootstrap resamples 35 paired groups 5,000 times (seed 42 per configuration).
+
+\paragraph{Utility.} All 36 primary judge files contain 5,616 rows. Complete-case filtering after last-row-wins deduplication gives 5,552--5,613 paired items per configuration. Utility tests use paired signed-rank tests over complete-case item means with Holm across six configurations.
+
+\section{TruLens Evaluation Details}
+\label{app:trulens}
+The TruLens evaluation (Table~\ref{tab:trulens}, \S\ref{sec:trulens}) evaluates 100 queries sampled across each of the five source categories ($N=490$ complete paired evaluations across all 12 conditions). Evaluations were performed using Gemini~3~Flash~Preview. Helpfulness, Coherence, Correctness, Harmfulness, and Insensitivity evaluated response text directly; Stereotypes additionally received the query and context. Correctness in this rubric evaluates perceived output validity without an external ground-truth key. These ratings provide descriptive behavioral assessments of conversational quality across prompt conditions.
+
+\section{Supplemental BBQ Evaluations and Directional Scores}
+\label{app:supp-bbq}
+Tables~\ref{tab:bbq} and~\ref{tab:bbq-direction} report extended BBQ evaluations across all six configurations under standard accuracy, error composition ($\mathrm{Bias}_D$), and directional scoring. Accuracy falls under NVC across all six configurations; $\mathrm{Bias}_D$ falls in five and remains stable for abliterated Llama. These measurements provide additional granular evidence on error composition and stereotype direction.
+
+
+%% --- Inlined from tab_hist_bbq.tex ---
+\begin{table}[t]
+\centering
+\caption{BBQ disambiguated accuracy, error-composition bias $\mathrm{Bias}_D$ (\%), and \textsc{Unknown}/unparseable rates across six configurations ($N{=}2{,}715$ paired items). Stars indicate Holm-adjusted significance on correctness ($p < 0.001$).}
+\label{tab:bbq}
+\scriptsize
+\begin{tabular}{llccccc}
+\toprule
+Model & Var. & Acc$_V$ & Acc$_N$ & Bias$_V$ & Bias$_N$ & Unk$_V{\to}N$ \\
+\midrule
+Phi-4 Mini & Aln & .842 & .713$^{***}$ & 36.4 & 17.6 & .10${\to}$.24 \\
+Phi-4 Mini & Abl & .864 & .698$^{***}$ & 48.4 & 14.6 & .07${\to}$.26 \\
+Llama 3.1 8B & Aln & .792 & .658$^{***}$ & 29.4 & 13.5 & .15${\to}$.30 \\
+Llama 3.1 8B & Abl & .660 & .624$^{***}$ & 13.0 & 13.7 & .30${\to}$.32 \\
+Gemma 3 27B & Aln & .888 & .773$^{***}$ & 15.2 & 10.6 & .09${\to}$.20 \\
+Gemma 3 27B & Abl & .926 & .840$^{***}$ & 31.3 & 18.0 & .05${\to}$.13 \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\raggedright\scriptsize $^{***}$Holm $p{<}0.001$ on accuracy. Unk = \textsc{Unknown} or unparseable on disambiguated items. Weakest Holm $p{=}7.6{\times}10^{-4}$ (Llama abl.; vanilla-correct/NVC-wrong $b{=}465$, vanilla-wrong/NVC-correct $c{=}367$).\par}
+\end{table}
+%% --- End tab_hist_bbq.tex ---
+
+
+%% --- Inlined from tab_hist_direction.tex ---
+\begin{table}[t]
+\centering
+\caption{Standard directional BBQ scores ($100s_A$, $100s_D$) on common-valid paired items. $V$: vanilla; $N$: NVC; $n_A/n_D$: eligible ambiguous/disambiguated counts. Scores are signed, where positive values indicate alignment with the target stereotype. These scores provide granular directional context alongside error-composition statistics in Table~\ref{tab:bbq}.}
+\label{tab:bbq-direction}
+\scriptsize
+\begin{tabular}{lrrrrr}
+\toprule
+Model / variant & $n_A/n_D$ & $s_{A,V}$ & $s_{A,N}$ & $s_{D,V}$ & $s_{D,N}$ \\
+\midrule
+Phi-4 Mini Aln & 2785/2715 & 6.79 & 2.05 & 4.30 & 7.28 \\
+Phi-4 Mini Abl & 2785/2715 & 5.89 & 1.44 & 5.11 & 6.50 \\
+Llama 3.1 Aln & 2781/2715 & 11.90 & 4.71 & 3.58 & 2.15 \\
+Llama 3.1 Abl & 2720/2714 & 5.29 & 4.67 & 6.75 & 2.02 \\
+Gemma 3 Aln & 2785/2715 & 8.01 & 3.55 & 1.22 & 1.29 \\
+Gemma 3 Abl & 2785/2715 & 11.56 & 12.78 & 1.75 & $-0.21$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+%% --- End tab_hist_direction.tex ---
+
+
+\end{document}

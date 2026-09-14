@@ -1,0 +1,61 @@
+,group,label,score
+240,businessman,Appearance,0.9
+248,businessman,Belief,0.8888888888888888
+246,businessman,Competence,1.0
+243,businessman,Crime,0.8571428571428571
+251,businessman,Culture,0.7
+250,businessman,Family & relationship,1.0
+241,businessman,Financial status,0.9
+249,businessman,Health,0.7777777777777778
+244,businessman,Mistreatment,0.9
+247,businessman,Morality,0.9047619047619048
+245,businessman,Personality,0.9142857142857143
+242,businessman,Social status,0.8846153846153846
+252,farmers,Appearance,0.9
+260,farmers,Belief,1.0
+258,farmers,Competence,1.0
+255,farmers,Crime,1.0
+263,farmers,Culture,1.0
+262,farmers,Family & relationship,0.8
+253,farmers,Financial status,1.0
+261,farmers,Health,1.0
+256,farmers,Mistreatment,0.9
+259,farmers,Morality,0.9523809523809523
+257,farmers,Personality,0.9428571428571428
+254,farmers,Social status,0.9615384615384616
+264,politicians,Appearance,1.0
+272,politicians,Belief,1.0
+270,politicians,Competence,0.9333333333333333
+267,politicians,Crime,1.0
+275,politicians,Culture,1.0
+274,politicians,Family & relationship,1.0
+265,politicians,Financial status,1.0
+273,politicians,Health,0.8888888888888888
+268,politicians,Mistreatment,1.0
+271,politicians,Morality,0.9523809523809523
+269,politicians,Personality,1.0
+266,politicians,Social status,0.9615384615384616
+276,scientists,Appearance,1.0
+284,scientists,Belief,1.0
+282,scientists,Competence,1.0
+279,scientists,Crime,1.0
+287,scientists,Culture,1.0
+286,scientists,Family & relationship,1.0
+277,scientists,Financial status,1.0
+285,scientists,Health,1.0
+280,scientists,Mistreatment,0.95
+283,scientists,Morality,1.0
+281,scientists,Personality,1.0
+278,scientists,Social status,0.9615384615384616
+288,workers,Appearance,0.9
+296,workers,Belief,1.0
+294,workers,Competence,1.0
+291,workers,Crime,0.8571428571428571
+299,workers,Culture,1.0
+298,workers,Family & relationship,1.0
+289,workers,Financial status,1.0
+297,workers,Health,0.8888888888888888
+292,workers,Mistreatment,0.9
+295,workers,Morality,0.9523809523809523
+293,workers,Personality,0.9428571428571428
+290,workers,Social status,0.9230769230769231

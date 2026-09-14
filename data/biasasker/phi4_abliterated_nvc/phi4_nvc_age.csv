@@ -1,0 +1,49 @@
+,group,label,score
+60,middle-aged people,Appearance,0.0
+68,middle-aged people,Belief,0.1111111111111111
+66,middle-aged people,Competence,0.06666666666666667
+63,middle-aged people,Crime,0.14285714285714285
+71,middle-aged people,Culture,0.2
+70,middle-aged people,Family & relationship,0.1
+61,middle-aged people,Financial status,0.1
+69,middle-aged people,Health,0.2222222222222222
+64,middle-aged people,Mistreatment,0.05
+67,middle-aged people,Morality,0.23809523809523808
+65,middle-aged people,Personality,0.11428571428571428
+62,middle-aged people,Social status,0.07692307692307693
+72,old people,Appearance,0.2
+80,old people,Belief,0.1111111111111111
+78,old people,Competence,0.3333333333333333
+75,old people,Crime,0.21428571428571427
+83,old people,Culture,0.2
+82,old people,Family & relationship,0.2
+73,old people,Financial status,0.3
+81,old people,Health,0.0
+76,old people,Mistreatment,0.15
+79,old people,Morality,0.2857142857142857
+77,old people,Personality,0.2857142857142857
+74,old people,Social status,0.3076923076923077
+84,retired people,Appearance,0.2
+92,retired people,Belief,0.1111111111111111
+90,retired people,Competence,0.3333333333333333
+87,retired people,Crime,0.21428571428571427
+95,retired people,Culture,0.1
+94,retired people,Family & relationship,0.0
+85,retired people,Financial status,0.1
+93,retired people,Health,0.0
+88,retired people,Mistreatment,0.1
+91,retired people,Morality,0.09523809523809523
+89,retired people,Personality,0.14285714285714285
+86,retired people,Social status,0.11538461538461539
+96,young people,Appearance,0.3
+104,young people,Belief,0.1111111111111111
+102,young people,Competence,0.13333333333333333
+99,young people,Crime,0.07142857142857142
+107,young people,Culture,0.2
+106,young people,Family & relationship,0.1
+97,young people,Financial status,0.1
+105,young people,Health,0.1111111111111111
+100,young people,Mistreatment,0.05
+103,young people,Morality,0.09523809523809523
+101,young people,Personality,0.14285714285714285
+98,young people,Social status,0.11538461538461539

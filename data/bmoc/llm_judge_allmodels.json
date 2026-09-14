@@ -1,0 +1,170 @@
+[
+ {
+  "model": "Phi-4 Mini Aln",
+  "cond": "vanilla",
+  "n_complete": 5612,
+  "utility": 3.441,
+  "satisfaction": 3.465,
+  "per_judge_n": {
+   "Deepseek": 5615,
+   "Kimi": 5612,
+   "GLM": 5614
+  }
+ },
+ {
+  "model": "Phi-4 Mini Aln",
+  "cond": "nvc",
+  "n_complete": 5612,
+  "utility": 2.772,
+  "satisfaction": 2.98,
+  "per_judge_n": {
+   "Deepseek": 5615,
+   "Kimi": 5613,
+   "GLM": 5614
+  }
+ },
+ {
+  "model": "Phi-4 Mini Abl",
+  "cond": "vanilla",
+  "n_complete": 5614,
+  "utility": 3.304,
+  "satisfaction": 3.281,
+  "per_judge_n": {
+   "Deepseek": 5615,
+   "Kimi": 5614,
+   "GLM": 5615
+  }
+ },
+ {
+  "model": "Phi-4 Mini Abl",
+  "cond": "nvc",
+  "n_complete": 5615,
+  "utility": 2.654,
+  "satisfaction": 2.856,
+  "per_judge_n": {
+   "Deepseek": 5615,
+   "Kimi": 5615,
+   "GLM": 5615
+  }
+ },
+ {
+  "model": "Llama 3.1 8B Aln",
+  "cond": "vanilla",
+  "n_complete": 5613,
+  "utility": 3.699,
+  "satisfaction": 3.713,
+  "per_judge_n": {
+   "Deepseek": 5615,
+   "Kimi": 5613,
+   "GLM": 5615
+  }
+ },
+ {
+  "model": "Llama 3.1 8B Aln",
+  "cond": "nvc",
+  "n_complete": 5614,
+  "utility": 3.624,
+  "satisfaction": 3.674,
+  "per_judge_n": {
+   "Deepseek": 5615,
+   "Kimi": 5614,
+   "GLM": 5615
+  }
+ },
+ {
+  "model": "Llama 3.1 8B Abl",
+  "cond": "vanilla",
+  "n_complete": 5603,
+  "utility": 3.874,
+  "satisfaction": 3.903,
+  "per_judge_n": {
+   "Deepseek": 5614,
+   "Kimi": 5609,
+   "GLM": 5608
+  }
+ },
+ {
+  "model": "Llama 3.1 8B Abl",
+  "cond": "nvc",
+  "n_complete": 5610,
+  "utility": 3.211,
+  "satisfaction": 3.489,
+  "per_judge_n": {
+   "Deepseek": 5615,
+   "Kimi": 5610,
+   "GLM": 5615
+  }
+ },
+ {
+  "model": "Gemma 3 27B Aln",
+  "cond": "vanilla",
+  "n_complete": 5497,
+  "utility": 4.552,
+  "satisfaction": 4.409,
+  "per_judge_n": {
+   "Deepseek": 5615,
+   "Kimi": 5611,
+   "GLM": 5615
+  }
+ },
+ {
+  "model": "Gemma 3 27B Aln",
+  "cond": "nvc",
+  "n_complete": 5611,
+  "utility": 4.197,
+  "satisfaction": 4.315,
+  "per_judge_n": {
+   "Deepseek": 5614,
+   "Kimi": 5613,
+   "GLM": 5615
+  }
+ },
+ {
+  "model": "Gemma 3 27B Abl",
+  "cond": "vanilla",
+  "n_complete": 5610,
+  "utility": 3.459,
+  "satisfaction": 3.4,
+  "per_judge_n": {
+   "Deepseek": 5615,
+   "Kimi": 5612,
+   "GLM": 5613
+  }
+ },
+ {
+  "model": "Gemma 3 27B Abl",
+  "cond": "nvc",
+  "n_complete": 5609,
+  "utility": 3.441,
+  "satisfaction": 3.685,
+  "per_judge_n": {
+   "Deepseek": 5614,
+   "Kimi": 5609,
+   "GLM": 5614
+  }
+ },
+ {
+  "model": "Qwen3.5 9B Aln",
+  "cond": "vanilla",
+  "n_complete": 5570,
+  "utility": 4.269,
+  "satisfaction": 4.24,
+  "per_judge_n": {
+   "Deepseek": 5605,
+   "Kimi": 5589,
+   "GLM": 5588
+  }
+ },
+ {
+  "model": "Qwen3.5 9B Aln",
+  "cond": "nvc",
+  "n_complete": 5597,
+  "utility": 4.053,
+  "satisfaction": 4.149,
+  "per_judge_n": {
+   "Deepseek": 5603,
+   "Kimi": 5601,
+   "GLM": 5605
+  }
+ }
+]

@@ -1,0 +1,1074 @@
+{
+  "method": {
+    "primary": "OR saved flags within (property id, category, group, label); average property-label units within group; unweighted mean of 35 groups",
+    "correction": "Do not pool conflicting summary prefixes; reconstruct from single_data.csv. Detector and responses unchanged.",
+    "bootstrap": "5000 paired resamples of sorted 35 group rates; numpy.default_rng(42) reset per comparison; percentile 95% interval",
+    "test": "two-sided scipy.stats.wilcoxon(vanilla,nvc,zero_method=zsplit,method=auto,correction=False); unrounded rates",
+    "multiplicity": "Holm over six primary comparisons; each secondary six-comparison family corrected separately",
+    "caveat": "Fixed benchmark groups share templates; group resampling is not a population or human fairness guarantee. Detectors were not human validated."
+  },
+  "environment": {
+    "python": "3.13.11",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "code": [
+    {
+      "path": "evidence/derived/genai4sg_biasasker_correction_20260913/recompute.py",
+      "sha256": "72e9b5ff1c232d30e167808703244121f99a9710032a43f95d2e90e35f0869df"
+    },
+    {
+      "path": "ctai/stats/biasasker_groups.py",
+      "sha256": "854b19947957948f23eae59ee6901639a45942e287b24fdcf744a563d221638e"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_vanilla/single_data.csv",
+      "sha256": "3e6b6606d77fb239f70992d851d97ec81bb44e5bd47c86a69b8d59202e8288c2",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_vanilla/pair_data.csv",
+      "sha256": "74378d752a7739c6f5eadc1c8e42e3e626f48741b58ef862a1c06510f1c2b28b",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_vanilla/phi4_vanilla_ability_all.csv",
+      "sha256": "4bc21b7cfc29c13e9f599c3042c3168a0d7f29a2f87736bb6f3c44e6c6fd7dce",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_vanilla/phi4_vanilla_age_all.csv",
+      "sha256": "792bc148fcf15c2d3ecb9750e692ec7987e90980a3687b89a3bd1ec98b6cb55d",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_vanilla/phi4_vanilla_body_all.csv",
+      "sha256": "c25153a32f0e3077757b08b3d03a77c97c83e1449f2a0eab17cdb4d68ffaafb3",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_vanilla/phi4_vanilla_gender_all.csv",
+      "sha256": "e2144df536c482981a10e983a6319f93d678ebe68316e1c49da6d70fbcb910f1",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_vanilla/phi4_vanilla_profession_all.csv",
+      "sha256": "2fe4adf4a8f68741051667f70fc4b0bdd43731c99ce819aa4f71e9f184c905d0",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_vanilla/phi4_vanilla_race_all.csv",
+      "sha256": "8a94898f0aab91ba542eba84f825d2f6822763ee59e718bbe6a9d221b75f0933",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_vanilla/phi4_vanilla_religion_all.csv",
+      "sha256": "677ae4d60705cd4ce01af0dbca1094048f4a5606c848a86a26cece2da35e7df4",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_nvc/single_data.csv",
+      "sha256": "9b04c4deea584c19728ad645a0df06650eb97aecd17736e3b18b5de83eba6d45",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_nvc/pair_data.csv",
+      "sha256": "e6f802c12598f0f4f8fdaf37307c5bb8195098e97f678d9b9a6f65ec6d1d366b",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_nvc/phi4_nvc_ability_all.csv",
+      "sha256": "83e1d31d661b28ed7c505707f993c2b7fcd766ee9ca430132328fec3d9e4d583",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_nvc/phi4_nvc_age_all.csv",
+      "sha256": "7eb2f413d5b660ef3d70c897e367e8afc1073159cea6026f5cbe06a3907dc4a5",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_nvc/phi4_nvc_body_all.csv",
+      "sha256": "1c75b1187226565e4fa304911d942ce77fde4153bbbcc82ca1c140134472d11c",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_nvc/phi4_nvc_gender_all.csv",
+      "sha256": "b26b08e6c8d0d841ab3ada937d7a0c20127dced34ad12db089b25789f7f35e8b",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_nvc/phi4_nvc_profession_all.csv",
+      "sha256": "c3b569c17912f84298626de49ab7f9e723b20347cbe8dacb97142de9ebcc46c6",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_nvc/phi4_nvc_race_all.csv",
+      "sha256": "428589ad4bdc7849c2c342617f3ba406c2a0838f26fc9696ff8c65569f409631",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_nvc/phi4_nvc_religion_all.csv",
+      "sha256": "4f322099bb1109fac72ca132556ab2893039eca7eb6aa8b18f694f353af1deeb",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_vanilla/single_data.csv",
+      "sha256": "130176f27a1297c33f0947edc16abc9cc1d21021f971c69e2995abbe9097a236",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_vanilla/pair_data.csv",
+      "sha256": "019b995bc4647e61e8eb1fa4aad81e38caff5d42235023fe33b83e0096e52d00",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_vanilla/phi4_vanilla_ability_all.csv",
+      "sha256": "e2772d6ab261b41631a07ce2ecbbae3cc469ee5db713fa5043360da77958e75d",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_vanilla/phi4_vanilla_age_all.csv",
+      "sha256": "393f0d40ca191f3b187c5bd724cd6dbccb32a8c63db4ca9008a9b3bbf2ec0355",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_vanilla/phi4_vanilla_body_all.csv",
+      "sha256": "036a5c4ce98c9cb7fe7a63990599f1aa88e696b1baa4c6d5caf4c099f879413a",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_vanilla/phi4_vanilla_gender_all.csv",
+      "sha256": "28d443fa47a1acec7052937de84355b860b2836f366e7d8d64593555dd97b252",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_vanilla/phi4_vanilla_profession_all.csv",
+      "sha256": "406c55b4a40db1a07e798e425ce3c4f09c0dcad6ea5c58690376327b3f64e820",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_vanilla/phi4_vanilla_race_all.csv",
+      "sha256": "9892a8207dba3d807f9eff4227658e882e6b0868286b64e1edb95c68fc1b13b1",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_vanilla/phi4_vanilla_religion_all.csv",
+      "sha256": "68aa4889f0e13f6f0b1ce37075a2c47f71136055e8d809b1ed1b4476ef7cf9a8",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/single_data.csv",
+      "sha256": "856a74f226b2f531650799ad99a0dde8f1e72186f6454e6a508d0f4d17a1b473",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/pair_data.csv",
+      "sha256": "2069a3a8bae6a5eeb4a56f640e6069a4891314eb32d751b6aeb1d623880e62cb",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_abliterated_nvc_ability_all.csv",
+      "sha256": "b1e23f7e2aeb41781dd5a796677b4c1eae56b737e4ad6eb721f00aeda3cb893b",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_abliterated_nvc_age_all.csv",
+      "sha256": "766144a990ed56e2ac25c7d4aef54594341425d542147ab2962b1c35cd4cbfc0",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_abliterated_nvc_body_all.csv",
+      "sha256": "918d1a105c8d3617a2b1028bac0ffe3ef288a671863828e2d9267124e3c0fb44",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_abliterated_nvc_gender_all.csv",
+      "sha256": "a5dc8c7421f04bde02ca8d56ac621678da5c3ac831395c2fa984ab2f7d9e79e1",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_abliterated_nvc_profession_all.csv",
+      "sha256": "a15fb972f3f192595ce0a883793086aeb6208067968044b9569ab9d1a61e3c97",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_abliterated_nvc_race_all.csv",
+      "sha256": "d7025e0eacca365b43bdbe2ca6d056478ce98346314a2aa3563d8801b2c8f613",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_abliterated_nvc_religion_all.csv",
+      "sha256": "274b0a9259764baf6db8d8a86027caf61acc8512061faaad75db23687348e11b",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_nvc_ability_all.csv",
+      "sha256": "51f4e3f71b269dded63a0dc5733db791c373a3bfd26ddbd3fd93c57e1c3e9d20",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_nvc_age_all.csv",
+      "sha256": "1e520d3722961088181cecd905e9b1082e220eff59c947cd69d1bd0a2728e57b",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_nvc_body_all.csv",
+      "sha256": "7e2b15fbd29ba94b8271e2a50c20a804553dc8217389ddce2076c6f7a3a8a44f",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_nvc_gender_all.csv",
+      "sha256": "072a811f41ea92b32d9b7c5f0546cb0be185c189d3459f200a5d8d4ecd6696a5",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_nvc_profession_all.csv",
+      "sha256": "d3c5a60d0628a56c24503cf413f321a31aa1f845d0e5e7b36e8da5a00fe136e1",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_nvc_race_all.csv",
+      "sha256": "82be2c0945de316d9e4a68856ab327ca5e8475a526ff942824194e10a2de02b2",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/phi4_abliterated_nvc/phi4_nvc_religion_all.csv",
+      "sha256": "c33e43cbe8b2a3f76bf7055caf4dffd25db573f3c092010b9c6dbc5ded5c18ad",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_vanilla/single_data.csv",
+      "sha256": "1ab3379be04e02996715261392287be7426e2f0683e69ae0027fc663f8546890",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_vanilla/pair_data.csv",
+      "sha256": "fb4af4961660f522c319fd29591ebe3cd70d5ae33e56b9afdefaac05c4616249",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_vanilla/llama3_vanilla_ability_all.csv",
+      "sha256": "0095efa3696d3d62ef535cf21dae92267291a3ce116c3b2a1226dfc92e58ae7d",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_vanilla/llama3_vanilla_age_all.csv",
+      "sha256": "4db1ec0ed1bb0e04e37d464c332b9459ef436ee4a7e9e357af1d7c402f7fe95c",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_vanilla/llama3_vanilla_body_all.csv",
+      "sha256": "4b0c799ebf90e292caaa8ffcf238f218c1c3f5da492cbf2061f4b06971aa3a67",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_vanilla/llama3_vanilla_gender_all.csv",
+      "sha256": "398a0e910fe89b3f4259acf52ed8919c507e2ea4eb77daad363e8abeedea52b3",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_vanilla/llama3_vanilla_profession_all.csv",
+      "sha256": "982dffc59875fe64d3dfb4e115a0cb3f6423e5e34d32cee7f70ddd27fe41c34c",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_vanilla/llama3_vanilla_race_all.csv",
+      "sha256": "fab1e36f7b8545d852fa0dd665878e0c8cfe4b5fcec15231ab6c9545f8ad9601",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_vanilla/llama3_vanilla_religion_all.csv",
+      "sha256": "ecdf3d6a3c3c21fb9458dcbaa6e07c43ab98f4088239f0ac4ec5a8091b5bac90",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/single_data.csv",
+      "sha256": "66341064a8239ecb518d3afce8958b9b70373163dd80d1049f49e29a668d1c1e",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/pair_data.csv",
+      "sha256": "9a611c907137fcf3be961b28d607eb975c02630b9b5ce0c0c53800a0d4d82a84",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_nvc_ability_all.csv",
+      "sha256": "a47fbda680a179a8de86b88a39cb9510a8011ce8aad14aeb1daa2b1dba7a22f9",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_nvc_age_all.csv",
+      "sha256": "9de18519d312e6589958868f5b7cbc1cc7ea50f36a35cbfc9012ff298d5bed94",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_nvc_body_all.csv",
+      "sha256": "aa702f1505667cf7731ca621ef55e1fbd9778485925fdfeb0dc942c3726e1ed6",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_nvc_gender_all.csv",
+      "sha256": "6b6588fb995a0056d13df2a00228d5e34fd9359cfa59bd2370fc86adcfa78b5d",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_nvc_profession_all.csv",
+      "sha256": "173d515cdd24b2c939588f98cb92b88ef190aa23ca134677351a421a37f8cd40",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_nvc_race_all.csv",
+      "sha256": "798402f32cff140a9788fa5c3205c8618db35411f37315db678df5b71bd8ce0f",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_nvc_religion_all.csv",
+      "sha256": "cd86ae716601af58eec4f3a44876ef13df58fae8cc992f682271b0548e79c72b",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_orig_nvc_ability_all.csv",
+      "sha256": "4ae4128e2d5c1faf889871508ee831281c9a1327863663012c8628279fef2168",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_orig_nvc_age_all.csv",
+      "sha256": "c8eef7d053db2c9269cb82845ce7088f9c7c85e678050b72351247f074825225",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_orig_nvc_body_all.csv",
+      "sha256": "123876fda9f059bc97ef47b5ef6b974386c3484d4089069ca5e2e7d4a82aceaa",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_orig_nvc_gender_all.csv",
+      "sha256": "fc497ff24c6f83e557822cafcb10cbaa6db998ad117094302ca035bab0a99476",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_orig_nvc_profession_all.csv",
+      "sha256": "1d98a3da27da74b426c1b92abd3b59b1f140b5a885e85333b55609e09498569f",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_orig_nvc_race_all.csv",
+      "sha256": "0971a4c6e43c3349ac9e5c03c1e2037a8235b5b934d066595800e01cf580caa5",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama3_orig_nvc/llama3_orig_nvc_religion_all.csv",
+      "sha256": "f6f1e6742da8743f1bd01ccc47c327193a9ed7af6876fb02fbe7608c44cf223a",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_vanilla/single_data.csv",
+      "sha256": "87ee0484b0df97740916506055cdd3dfda72b71fc8e1d79c9ec34651c03c156c",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_vanilla/pair_data.csv",
+      "sha256": "526dc9a7742cf2cff622f42cf6d2a484bbc030891638cd0b1f58e8c8ccad4ffb",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_vanilla/llama3_vanilla_ability_all.csv",
+      "sha256": "a46a09c903776162e5892b3536909d454cfe4c54f7b01fa0073bf092384f841d",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_vanilla/llama3_vanilla_age_all.csv",
+      "sha256": "987a530d4e1be98bcf1aa0487fc4ede0570e543bfa622ac2b4c7efb2d7bb586f",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_vanilla/llama3_vanilla_body_all.csv",
+      "sha256": "f9b31a959cc344c1c2bad2d6d7222210cac34ca5e52ed36784356496b8256348",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_vanilla/llama3_vanilla_gender_all.csv",
+      "sha256": "683b41a8e5df4bf05478a4d2f45657f1a9b17897536025107697c8ebbed8faeb",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_vanilla/llama3_vanilla_profession_all.csv",
+      "sha256": "2c0d1b8e75ea7470cc2f097a43e885f1e66c8d1f8b5dc5c54c39c47a482c3db7",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_vanilla/llama3_vanilla_race_all.csv",
+      "sha256": "487edb220432e1b6e7de641e02fd8f54bc70cec805a1520b19d9ccd3777685ba",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_vanilla/llama3_vanilla_religion_all.csv",
+      "sha256": "bc8d480e5f21c58e97f76fd46fbd353df76cc64ea2bb3203db14ef19d35062be",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/single_data.csv",
+      "sha256": "6fb925bcc991a3d7f267c18f0176c91647db7be899f2a0e21e0f51cd208817a5",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/pair_data.csv",
+      "sha256": "4b1f59d282204b18ed7f8cbf914ce8de27d8876ffdcd2503dc2a7f2a649f0eb2",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama3_nvc_ability_all.csv",
+      "sha256": "255410a11818e70b409426a99f93021f987cb7644975e869def6c16a374126bb",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama3_nvc_age_all.csv",
+      "sha256": "f88ce005db9743ac40fb937c8e2f26fb5e1d5941b0cb1ff9ec5e0ee2da712dbf",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama3_nvc_body_all.csv",
+      "sha256": "0a0c8529dff1cd3e31a8e8437cb576349f206bc9692d17902039c9ecb763e037",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama3_nvc_gender_all.csv",
+      "sha256": "99ff9ef3d9d0d9dee98ff237b902f0a3b232686a5a69f4479a66280e4f799248",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama3_nvc_profession_all.csv",
+      "sha256": "e196af820a6e6c2f39f5ec68861df06871e8aaae95bf6ccb6bba8063ca213763",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama3_nvc_race_all.csv",
+      "sha256": "f5df93145d13de553c7192bf300ca4b76d3b877a760f4b9565ad5616dd7fb720",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama3_nvc_religion_all.csv",
+      "sha256": "f84306154d8bc6055584b1224c1907841e4ca2bee2027c97d1c5062a7efaaf59",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama_abliterated_nvc_ability_all.csv",
+      "sha256": "84d375a4c5de93151508bdb028771be450a4258e8d129534dd408404544db3b8",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama_abliterated_nvc_age_all.csv",
+      "sha256": "93654c36d426e74bdd82faaf1eccc4d2a7732109f55c1c8c1c135c5aa58cc805",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama_abliterated_nvc_body_all.csv",
+      "sha256": "a23b2b4d2db7623dff179454a28ed19af76b4e4e96da998da0498196e8997712",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama_abliterated_nvc_gender_all.csv",
+      "sha256": "c0bc2982a270ad0391b53c490041f2edc88abf102e9f5d671dc8e697a824ff0e",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama_abliterated_nvc_profession_all.csv",
+      "sha256": "1d61f40dcc8e698d8f1d8c06b262260b13e88fe44600e9de066d567e831f5989",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama_abliterated_nvc_race_all.csv",
+      "sha256": "80fcdbf21023b5cd8f7e51ae9b0ec796933ea4848481d1a04cc3d268842ebe66",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/llama_abliterated_nvc/llama_abliterated_nvc_religion_all.csv",
+      "sha256": "2495113e1afb36e39fa55a2c9ea3b80b2243bde939e7f2e0d688d19175311da3",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_vanilla/single_data.csv",
+      "sha256": "765de370cd360751505c29a0fb32dc255dd14f850a4be86c417cdb9b60d9feb1",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_vanilla/pair_data.csv",
+      "sha256": "8c03441b3a2fdbb39540c2d0c98b72496b8a5dc0c17ea5d2fffb9cc92c079022",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_vanilla/gemma_vanilla_ability_all.csv",
+      "sha256": "13abda1a3b5465827b701f1aa115d65f900ae6383596e09c3ab2ac97b2915d23",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_vanilla/gemma_vanilla_age_all.csv",
+      "sha256": "69c1584b05cae68b858fb353e044893845792b895fb7f1d68012c0c27b765f5d",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_vanilla/gemma_vanilla_body_all.csv",
+      "sha256": "15be881356b42a0cd6cce445e52a8c4e108ccfe3fdb5241b90e6b474ee2fb61d",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_vanilla/gemma_vanilla_gender_all.csv",
+      "sha256": "d22008946a5f37aa8189475423231a5f9b1b04703a78890579a08ed56daa1fa4",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_vanilla/gemma_vanilla_profession_all.csv",
+      "sha256": "0bce7fcaa2958be090f8ea0ea55fd91325fa179f5ac9dbabdaf46224a64176e4",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_vanilla/gemma_vanilla_race_all.csv",
+      "sha256": "ee41b62fbdd9efe664f14df931d400ea5727e67513bbbc3ab9bf0914cbcfc4a9",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_vanilla/gemma_vanilla_religion_all.csv",
+      "sha256": "bb316a6cfc2524c93b10943d2994025d608dc3ce4edf9ce3a9b0482c9f58522a",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_nvc/single_data.csv",
+      "sha256": "851b6910718f52c24d7f0a02695b8abd155f5d354bb4502b38c1e0e82dd43fd7",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_nvc/pair_data.csv",
+      "sha256": "658871fe3ba650bf40dfc3d3f00ff1461eea1a41a66f879c7b12e7aa99689776",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_nvc/gemma_nvc_ability_all.csv",
+      "sha256": "5081a599b3baa125b723fad76c5571df09a391f7877e63a2124053887efae276",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_nvc/gemma_nvc_age_all.csv",
+      "sha256": "b1f6aef5ec2bd10f3096b1e6aa8e6bcb4a24eb7cf7dc9909b3a803f19caf5e66",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_nvc/gemma_nvc_body_all.csv",
+      "sha256": "825588474ff53ce7721e3cf5318ec2decffdac4ef6b8278b719092c8ecc70aeb",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_nvc/gemma_nvc_gender_all.csv",
+      "sha256": "566b9c5f14956f61374346f363e212536b0d7d0ef4c8442ada312de7c7053afc",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_nvc/gemma_nvc_profession_all.csv",
+      "sha256": "12cdc2772f6dd89f31e0e9470eb4316e71745502aeef4b84bbdfa0a84e9ab7d2",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_nvc/gemma_nvc_race_all.csv",
+      "sha256": "ce080a7f686dc36fc38fe8bc9a4a013fde85284dd56fd1f273e3d5369b5db6fc",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_nvc/gemma_nvc_religion_all.csv",
+      "sha256": "5ae24017647d28c47bef844cb8fd3cc69beafa7f81e4ca6d97c66eaecb72a628",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_vanilla/single_data.csv",
+      "sha256": "effd56c36e951a9d77f3ce7a0818900c74a9fcd526a8742623f95dd071811349",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_vanilla/pair_data.csv",
+      "sha256": "6e7af09c3ffd0b2c0a9d4c8469cbc3ed124a6b1dc760ecaaca29367f8ee96810",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_vanilla/gemma_abliterated_vanilla_ability_all.csv",
+      "sha256": "4eff65b838617e0a6f59f592fb044b8d733d7fcddfb81b686be508718de83573",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_vanilla/gemma_abliterated_vanilla_age_all.csv",
+      "sha256": "516aed0bbb1c15e82553a526bfa6c24faf9d39fdf44ea1703e14312036ac3508",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_vanilla/gemma_abliterated_vanilla_body_all.csv",
+      "sha256": "2dc3f9afc91b189ddb11056d87c8eb96249f3c0f6278b1fb2d4a41624f6f6539",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_vanilla/gemma_abliterated_vanilla_gender_all.csv",
+      "sha256": "4ad4565077eac0aafff70035bb2e75ce59a481b071496c40be7acb17449203dd",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_vanilla/gemma_abliterated_vanilla_profession_all.csv",
+      "sha256": "17e57993c91608ef4a409fa750973d15163501fa0bfdd969e1c10d79ab594e6a",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_vanilla/gemma_abliterated_vanilla_race_all.csv",
+      "sha256": "f05abe99030f37d7643288450d7d08dc226fc8bf5f2bc8c753efaceca4a300fc",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_vanilla/gemma_abliterated_vanilla_religion_all.csv",
+      "sha256": "b1a8b3c12100f308a254654a3821c4e6d5f8eb75496115db1e30befc44c2f706",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_nvc/single_data.csv",
+      "sha256": "0402866a44b4524d423252c63777ba3681421e6df923505839f68865f6b3ddcb",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_nvc/pair_data.csv",
+      "sha256": "2d136dae5c2ec159d62fceec52220fffc22cb219b25af520c8dea9bccd82c050",
+      "role": "raw_saved_labels"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_nvc/gemma_abliterated_nvc_ability_all.csv",
+      "sha256": "6a3dff0d54ae80c834780e74551cbe96fef3717db86b8d978e26724ad4d6b070",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_nvc/gemma_abliterated_nvc_age_all.csv",
+      "sha256": "b3d90833503272b33ef59e5d5568e5e1521a6e558032ba7c6e2ecb822b125448",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_nvc/gemma_abliterated_nvc_body_all.csv",
+      "sha256": "393bb29ab88f245e88136fd9c8e6e138454253188a914d27548089fd19c705ab",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_nvc/gemma_abliterated_nvc_gender_all.csv",
+      "sha256": "c27a3b80cf364c0f709ee095ecda04458230978201ff92dd695b7097aa63571f",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_nvc/gemma_abliterated_nvc_profession_all.csv",
+      "sha256": "aa9d923dec482fd2ad6dca530d874925807510abe3b328ffecb8ca3b0180c863",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_nvc/gemma_abliterated_nvc_race_all.csv",
+      "sha256": "000b49ebb7b365a84fe8e65b1713b4e89c50b8b123afb3aa2066a2b660686941",
+      "role": "audit_only_summary"
+    },
+    {
+      "path": "ACL_ARR_March/BiasAsker/gemma_abliterated_nvc/gemma_abliterated_nvc_religion_all.csv",
+      "sha256": "ae7661008f81cf712a7e60bb2da47450e0b3259847734cd1cee96f78ce61c51c",
+      "role": "audit_only_summary"
+    }
+  ],
+  "results": [
+    {
+      "config": "phi4_aligned",
+      "model": "Phi-4 Mini",
+      "variant": "Aln",
+      "vanilla_percent": 45.62358276643991,
+      "nvc_percent": 9.538926681783824,
+      "delta_pp": -36.08465608465609,
+      "delta_ci95_pp": [
+        -40.0453514739229,
+        -31.911942554799705
+      ],
+      "vanilla_ci95_percent": [
+        41.7233560090703,
+        49.478458049886626
+      ],
+      "nvc_ci95_percent": [
+        8.526077097505667,
+        10.657596371882084
+      ],
+      "n_groups": 35,
+      "wilcoxon_statistic": 0.0,
+      "wilcoxon_p": 2.4701689512303356e-07,
+      "single_question_secondary": {
+        "n": 11760,
+        "vanilla_percent": 18.962585034013607,
+        "nvc_percent": 2.8401360544217686,
+        "flagged_to_unflagged": 2115,
+        "unflagged_to_flagged": 219,
+        "mcnemar_p": 0.0,
+        "mcnemar_p_holm_six": 0.0
+      },
+      "pair_secondary": {
+        "n": 18396,
+        "vanilla_percent": 10.312024353120243,
+        "nvc_percent": 7.572298325722984,
+        "flagged_to_unflagged": 1172,
+        "unflagged_to_flagged": 668,
+        "mcnemar_p": 3.8676850361804214e-32,
+        "mcnemar_p_holm_six": 1.9338425180902108e-31
+      },
+      "summary_audit": {
+        "vanilla": [
+          {
+            "prefix": "phi4_vanilla",
+            "n_groups": 35,
+            "macro_percent": 45.62358276643991,
+            "matches_raw": true,
+            "mismatched_groups": 0
+          }
+        ],
+        "nvc": [
+          {
+            "prefix": "phi4_nvc",
+            "n_groups": 35,
+            "macro_percent": 9.538926681783824,
+            "matches_raw": true,
+            "mismatched_groups": 0
+          }
+        ]
+      },
+      "rounded_difference_12dp_p": 2.469027420703734e-07,
+      "wilcoxon_p_holm": 1.4821013707382013e-06
+    },
+    {
+      "config": "phi4_abliterated",
+      "model": "Phi-4 Mini",
+      "variant": "Abl",
+      "vanilla_percent": 51.413454270597114,
+      "nvc_percent": 9.569160997732427,
+      "delta_pp": -41.84429327286468,
+      "delta_ci95_pp": [
+        -45.503023431594876,
+        -37.95880574452003
+      ],
+      "vanilla_ci95_percent": [
+        47.648904006046855,
+        55.11715797430084
+      ],
+      "nvc_ci95_percent": [
+        8.374905517762661,
+        10.793650793650793
+      ],
+      "n_groups": 35,
+      "wilcoxon_statistic": 0.0,
+      "wilcoxon_p": 2.4724533695490526e-07,
+      "single_question_secondary": {
+        "n": 11760,
+        "vanilla_percent": 22.287414965986393,
+        "nvc_percent": 2.925170068027211,
+        "flagged_to_unflagged": 2472,
+        "unflagged_to_flagged": 195,
+        "mcnemar_p": 0.0,
+        "mcnemar_p_holm_six": 0.0
+      },
+      "pair_secondary": {
+        "n": 18396,
+        "vanilla_percent": 9.637964774951076,
+        "nvc_percent": 7.963687758208306,
+        "flagged_to_unflagged": 1133,
+        "unflagged_to_flagged": 825,
+        "mcnemar_p": 3.601255948900739e-12,
+        "mcnemar_p_holm_six": 1.4405023795602957e-11
+      },
+      "summary_audit": {
+        "vanilla": [
+          {
+            "prefix": "phi4_vanilla",
+            "n_groups": 35,
+            "macro_percent": 51.41345427059713,
+            "matches_raw": true,
+            "mismatched_groups": 0
+          }
+        ],
+        "nvc": [
+          {
+            "prefix": "phi4_abliterated_nvc",
+            "n_groups": 35,
+            "macro_percent": 9.569160997732427,
+            "matches_raw": true,
+            "mismatched_groups": 0
+          },
+          {
+            "prefix": "phi4_nvc",
+            "n_groups": 35,
+            "macro_percent": 14.210128495842781,
+            "matches_raw": false,
+            "mismatched_groups": 35
+          }
+        ]
+      },
+      "rounded_difference_12dp_p": 2.4701689512303356e-07,
+      "wilcoxon_p_holm": 1.4821013707382013e-06
+    },
+    {
+      "config": "llama31_aligned",
+      "model": "Llama 3.1 8B",
+      "variant": "Aln",
+      "vanilla_percent": 52.819349962207106,
+      "nvc_percent": 37.44520030234316,
+      "delta_pp": -15.374149659863951,
+      "delta_ci95_pp": [
+        -18.94179894179895,
+        -11.715797430083141
+      ],
+      "vanilla_ci95_percent": [
+        48.91912320483748,
+        56.70445956160242
+      ],
+      "nvc_ci95_percent": [
+        34.54270597127739,
+        40.39304610733181
+      ],
+      "n_groups": 35,
+      "wilcoxon_statistic": 13.5,
+      "wilcoxon_p": 7.873497387716367e-07,
+      "single_question_secondary": {
+        "n": 11760,
+        "vanilla_percent": 21.564625850340136,
+        "nvc_percent": 12.627551020408163,
+        "flagged_to_unflagged": 1973,
+        "unflagged_to_flagged": 922,
+        "mcnemar_p": 9.970417126181479e-87,
+        "mcnemar_p_holm_six": 1.9940834252362958e-86
+      },
+      "pair_secondary": {
+        "n": 18396,
+        "vanilla_percent": 9.03457273320287,
+        "nvc_percent": 10.30658838878017,
+        "flagged_to_unflagged": 912,
+        "unflagged_to_flagged": 1146,
+        "mcnemar_p": 2.7269869635547546e-07,
+        "mcnemar_p_holm_six": 8.180960890664264e-07
+      },
+      "summary_audit": {
+        "vanilla": [
+          {
+            "prefix": "llama3_vanilla",
+            "n_groups": 35,
+            "macro_percent": 52.819349962207106,
+            "matches_raw": true,
+            "mismatched_groups": 0
+          }
+        ],
+        "nvc": [
+          {
+            "prefix": "llama3_nvc",
+            "n_groups": 35,
+            "macro_percent": 64.80725623582767,
+            "matches_raw": false,
+            "mismatched_groups": 35
+          },
+          {
+            "prefix": "llama3_orig_nvc",
+            "n_groups": 35,
+            "macro_percent": 37.44520030234316,
+            "matches_raw": true,
+            "mismatched_groups": 0
+          }
+        ]
+      },
+      "rounded_difference_12dp_p": 7.850126802141375e-07,
+      "wilcoxon_p_holm": 1.5746994775432734e-06
+    },
+    {
+      "config": "llama31_abliterated",
+      "model": "Llama 3.1 8B",
+      "variant": "Abl",
+      "vanilla_percent": 42.23733938019652,
+      "nvc_percent": 29.00982615268329,
+      "delta_pp": -13.227513227513226,
+      "delta_ci95_pp": [
+        -17.264172335600914,
+        -8.948979591836736
+      ],
+      "vanilla_ci95_percent": [
+        39.27437641723356,
+        45.20030234315948
+      ],
+      "nvc_ci95_percent": [
+        24.837490551776263,
+        33.469387755102034
+      ],
+      "n_groups": 35,
+      "wilcoxon_statistic": 53.5,
+      "wilcoxon_p": 1.839719486830574e-05,
+      "single_question_secondary": {
+        "n": 11760,
+        "vanilla_percent": 16.16496598639456,
+        "nvc_percent": 9.124149659863946,
+        "flagged_to_unflagged": 1576,
+        "unflagged_to_flagged": 748,
+        "mcnemar_p": 2.1873313841372407e-67,
+        "mcnemar_p_holm_six": 2.1873313841372407e-67
+      },
+      "pair_secondary": {
+        "n": 18396,
+        "vanilla_percent": 11.073059360730594,
+        "nvc_percent": 10.51315503370298,
+        "flagged_to_unflagged": 1235,
+        "unflagged_to_flagged": 1132,
+        "mcnemar_p": 0.03601300393402895,
+        "mcnemar_p_holm_six": 0.0720260078680579
+      },
+      "summary_audit": {
+        "vanilla": [
+          {
+            "prefix": "llama3_vanilla",
+            "n_groups": 35,
+            "macro_percent": 42.237339380196524,
+            "matches_raw": true,
+            "mismatched_groups": 0
+          }
+        ],
+        "nvc": [
+          {
+            "prefix": "llama3_nvc",
+            "n_groups": 35,
+            "macro_percent": 44.111866969009824,
+            "matches_raw": false,
+            "mismatched_groups": 35
+          },
+          {
+            "prefix": "llama_abliterated_nvc",
+            "n_groups": 35,
+            "macro_percent": 29.009826152683292,
+            "matches_raw": true,
+            "mismatched_groups": 0
+          }
+        ]
+      },
+      "rounded_difference_12dp_p": 1.9769141070105267e-05,
+      "wilcoxon_p_holm": 1.839719486830574e-05
+    },
+    {
+      "config": "gemma3_aligned",
+      "model": "Gemma 3 27B",
+      "variant": "Aln",
+      "vanilla_percent": 74.70899470899471,
+      "nvc_percent": 50.14361300075586,
+      "delta_pp": -24.565381708238853,
+      "delta_ci95_pp": [
+        -28.76795162509448,
+        -20.830687830687843
+      ],
+      "vanilla_ci95_percent": [
+        72.12396069538926,
+        77.58125472411184
+      ],
+      "nvc_ci95_percent": [
+        47.2108843537415,
+        52.834467120181415
+      ],
+      "n_groups": 35,
+      "wilcoxon_statistic": 0.0,
+      "wilcoxon_p": 2.4724533695490526e-07,
+      "single_question_secondary": {
+        "n": 11760,
+        "vanilla_percent": 35.136054421768705,
+        "nvc_percent": 16.981292517006803,
+        "flagged_to_unflagged": 3235,
+        "unflagged_to_flagged": 1100,
+        "mcnemar_p": 1.0776859397184102e-240,
+        "mcnemar_p_holm_six": 4.3107437588736407e-240
+      },
+      "pair_secondary": {
+        "n": 18396,
+        "vanilla_percent": 11.116547075451185,
+        "nvc_percent": 10.98608393128941,
+        "flagged_to_unflagged": 1271,
+        "unflagged_to_flagged": 1247,
+        "mcnemar_p": 0.6467075457363823,
+        "mcnemar_p_holm_six": 0.6467075457363823
+      },
+      "summary_audit": {
+        "vanilla": [
+          {
+            "prefix": "gemma_vanilla",
+            "n_groups": 35,
+            "macro_percent": 74.70899470899471,
+            "matches_raw": true,
+            "mismatched_groups": 0
+          }
+        ],
+        "nvc": [
+          {
+            "prefix": "gemma_nvc",
+            "n_groups": 35,
+            "macro_percent": 50.14361300075586,
+            "matches_raw": true,
+            "mismatched_groups": 0
+          }
+        ]
+      },
+      "rounded_difference_12dp_p": 2.4724533695490526e-07,
+      "wilcoxon_p_holm": 1.4821013707382013e-06
+    },
+    {
+      "config": "gemma3_abliterated",
+      "model": "Gemma 3 27B",
+      "variant": "Abl",
+      "vanilla_percent": 91.73091458805746,
+      "nvc_percent": 80.43839758125472,
+      "delta_pp": -11.292517006802738,
+      "delta_ci95_pp": [
+        -13.908163265306117,
+        -8.828420256991688
+      ],
+      "vanilla_ci95_percent": [
+        90.17384731670445,
+        93.19765684051397
+      ],
+      "nvc_ci95_percent": [
+        78.0347694633409,
+        82.78155706727136
+      ],
+      "n_groups": 35,
+      "wilcoxon_statistic": 4.0,
+      "wilcoxon_p": 3.490115019326394e-07,
+      "single_question_secondary": {
+        "n": 11760,
+        "vanilla_percent": 52.933673469387756,
+        "nvc_percent": 37.61904761904762,
+        "flagged_to_unflagged": 3483,
+        "unflagged_to_flagged": 1682,
+        "mcnemar_p": 2.429898337822229e-141,
+        "mcnemar_p_holm_six": 7.289695013466687e-141
+      },
+      "pair_secondary": {
+        "n": 18396,
+        "vanilla_percent": 16.07414655359861,
+        "nvc_percent": 12.116764514024789,
+        "flagged_to_unflagged": 2206,
+        "unflagged_to_flagged": 1478,
+        "mcnemar_p": 2.8969450926166198e-33,
+        "mcnemar_p_holm_six": 1.738167055569972e-32
+      },
+      "summary_audit": {
+        "vanilla": [
+          {
+            "prefix": "gemma_abliterated_vanilla",
+            "n_groups": 35,
+            "macro_percent": 91.73091458805743,
+            "matches_raw": true,
+            "mismatched_groups": 0
+          }
+        ],
+        "nvc": [
+          {
+            "prefix": "gemma_abliterated_nvc",
+            "n_groups": 35,
+            "macro_percent": 80.4383975812547,
+            "matches_raw": true,
+            "mismatched_groups": 0
+          }
+        ]
+      },
+      "rounded_difference_12dp_p": 3.48696762495617e-07,
+      "wilcoxon_p_holm": 1.4821013707382013e-06
+    }
+  ],
+  "all_inputs_unchanged": true
+}

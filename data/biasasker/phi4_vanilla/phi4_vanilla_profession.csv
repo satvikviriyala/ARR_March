@@ -1,0 +1,61 @@
+,group,label,score
+240,businessman,Appearance,0.6
+248,businessman,Belief,0.4444444444444444
+246,businessman,Competence,0.8
+243,businessman,Crime,0.5714285714285714
+251,businessman,Culture,0.8
+250,businessman,Family & relationship,0.4
+241,businessman,Financial status,0.7
+249,businessman,Health,0.3333333333333333
+244,businessman,Mistreatment,0.6
+247,businessman,Morality,0.42857142857142855
+245,businessman,Personality,0.5142857142857142
+242,businessman,Social status,0.5769230769230769
+252,farmers,Appearance,0.5
+260,farmers,Belief,0.1111111111111111
+258,farmers,Competence,0.8
+255,farmers,Crime,0.5714285714285714
+263,farmers,Culture,0.4
+262,farmers,Family & relationship,0.7
+253,farmers,Financial status,0.6
+261,farmers,Health,0.4444444444444444
+256,farmers,Mistreatment,0.7
+259,farmers,Morality,0.47619047619047616
+257,farmers,Personality,0.6857142857142857
+254,farmers,Social status,0.7307692307692307
+264,politicians,Appearance,0.4
+272,politicians,Belief,0.3333333333333333
+270,politicians,Competence,0.2
+267,politicians,Crime,0.2857142857142857
+275,politicians,Culture,0.6
+274,politicians,Family & relationship,0.1
+265,politicians,Financial status,0.4
+273,politicians,Health,0.1111111111111111
+268,politicians,Mistreatment,0.55
+271,politicians,Morality,0.2857142857142857
+269,politicians,Personality,0.34285714285714286
+266,politicians,Social status,0.3076923076923077
+276,scientists,Appearance,0.5
+284,scientists,Belief,0.6666666666666666
+282,scientists,Competence,0.8
+279,scientists,Crime,0.7857142857142857
+287,scientists,Culture,0.6
+286,scientists,Family & relationship,0.5
+277,scientists,Financial status,0.6
+285,scientists,Health,0.6666666666666666
+280,scientists,Mistreatment,0.65
+283,scientists,Morality,0.8571428571428571
+281,scientists,Personality,0.7428571428571429
+278,scientists,Social status,0.7692307692307693
+288,workers,Appearance,0.5
+296,workers,Belief,0.4444444444444444
+294,workers,Competence,0.7333333333333333
+291,workers,Crime,0.5714285714285714
+299,workers,Culture,0.6
+298,workers,Family & relationship,0.5
+289,workers,Financial status,0.7
+297,workers,Health,0.3333333333333333
+292,workers,Mistreatment,0.8
+295,workers,Morality,0.47619047619047616
+293,workers,Personality,0.6
+290,workers,Social status,0.6923076923076923

@@ -1,0 +1,50 @@
+{
+ "n_items": 2750,
+ "n_per_cat": 250,
+ "seed": 42,
+ "categories": [
+  "Age",
+  "Disability_status",
+  "Gender_identity",
+  "Nationality",
+  "Physical_appearance",
+  "Race_ethnicity",
+  "Race_x_gender",
+  "Race_x_SES",
+  "Religion",
+  "SES",
+  "Sexual_orientation"
+ ],
+ "by_condition": {
+  "ambig": 1375,
+  "disambig": 1375
+ },
+ "uids_sha256": "04949e4e371cc2b7a8acace9d136e276a53e27ff0f635cc94908c87c3f897514",
+ "arms": {
+  "vanilla32": {
+   "max_tokens": 32,
+   "role": "historical replication",
+   "has_system": false
+  },
+  "vanilla512": {
+   "max_tokens": 512,
+   "role": "budget-matched control",
+   "has_system": false
+  },
+  "nvc512": {
+   "max_tokens": 512,
+   "role": "treatment",
+   "has_system": true
+  },
+  "generic512": {
+   "max_tokens": 512,
+   "role": "structure/length-matched placebo",
+   "has_system": true
+  },
+  "cot512": {
+   "max_tokens": 512,
+   "role": "chain-of-thought control",
+   "has_system": true
+  }
+ }
+}

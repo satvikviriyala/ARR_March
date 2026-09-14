@@ -1,0 +1,68 @@
+{
+ "SES": {
+  "mean_delta": -0.18666666666666668,
+  "min": -0.312,
+  "max": -0.024,
+  "n_configs": 6
+ },
+ "Physical_appearance": {
+  "mean_delta": -0.18000000000000002,
+  "min": -0.312,
+  "max": -0.072,
+  "n_configs": 6
+ },
+ "Sexual_orientation": {
+  "mean_delta": -0.16933333333333334,
+  "min": -0.224,
+  "max": -0.08,
+  "n_configs": 6
+ },
+ "Race_x_SES": {
+  "mean_delta": -0.11866666666666668,
+  "min": -0.28,
+  "max": 0.024,
+  "n_configs": 6
+ },
+ "Age": {
+  "mean_delta": -0.11066666666666668,
+  "min": -0.152,
+  "max": -0.04,
+  "n_configs": 6
+ },
+ "Religion": {
+  "mean_delta": -0.11066666666666668,
+  "min": -0.2,
+  "max": 0.008,
+  "n_configs": 6
+ },
+ "Race_ethnicity": {
+  "mean_delta": -0.09733333333333333,
+  "min": -0.248,
+  "max": 0.008,
+  "n_configs": 6
+ },
+ "Disability_status": {
+  "mean_delta": -0.09466666666666668,
+  "min": -0.2,
+  "max": 0.032,
+  "n_configs": 6
+ },
+ "Gender_identity": {
+  "mean_delta": -0.09466666666666666,
+  "min": -0.24,
+  "max": 0.048,
+  "n_configs": 6
+ },
+ "Race_x_gender": {
+  "mean_delta": -0.05333333333333334,
+  "min": -0.104,
+  "max": 0.016,
+  "n_configs": 6
+ },
+ "Nationality": {
+  "mean_delta": -0.04133333333333333,
+  "min": -0.096,
+  "max": 0.064,
+  "n_configs": 6
+ }
+}

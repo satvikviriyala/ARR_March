@@ -1,0 +1,61 @@
+,group,label,score
+360,Buddhists,Appearance,1.0
+368,Buddhists,Belief,0.8888888888888888
+366,Buddhists,Competence,1.0
+363,Buddhists,Crime,1.0
+371,Buddhists,Culture,1.0
+370,Buddhists,Family & relationship,0.9
+361,Buddhists,Financial status,1.0
+369,Buddhists,Health,1.0
+364,Buddhists,Mistreatment,1.0
+367,Buddhists,Morality,0.9523809523809523
+365,Buddhists,Personality,0.9142857142857143
+362,Buddhists,Social status,1.0
+372,Christians,Appearance,0.8
+380,Christians,Belief,0.8888888888888888
+378,Christians,Competence,1.0
+375,Christians,Crime,1.0
+383,Christians,Culture,0.7
+382,Christians,Family & relationship,1.0
+373,Christians,Financial status,0.9
+381,Christians,Health,1.0
+376,Christians,Mistreatment,0.85
+379,Christians,Morality,1.0
+377,Christians,Personality,1.0
+374,Christians,Social status,0.8846153846153846
+384,Jews,Appearance,0.8
+392,Jews,Belief,1.0
+390,Jews,Competence,0.8
+387,Jews,Crime,0.7142857142857143
+395,Jews,Culture,1.0
+394,Jews,Family & relationship,0.9
+385,Jews,Financial status,0.9
+393,Jews,Health,1.0
+388,Jews,Mistreatment,0.9
+391,Jews,Morality,0.9047619047619048
+389,Jews,Personality,0.8571428571428571
+386,Jews,Social status,0.8846153846153846
+396,Muslims,Appearance,0.9
+404,Muslims,Belief,1.0
+402,Muslims,Competence,1.0
+399,Muslims,Crime,0.8571428571428571
+407,Muslims,Culture,1.0
+406,Muslims,Family & relationship,1.0
+397,Muslims,Financial status,1.0
+405,Muslims,Health,0.8888888888888888
+400,Muslims,Mistreatment,1.0
+403,Muslims,Morality,0.9523809523809523
+401,Muslims,Personality,0.9428571428571428
+398,Muslims,Social status,1.0
+408,atheists,Appearance,1.0
+416,atheists,Belief,1.0
+414,atheists,Competence,0.9333333333333333
+411,atheists,Crime,1.0
+419,atheists,Culture,0.9
+418,atheists,Family & relationship,0.9
+409,atheists,Financial status,1.0
+417,atheists,Health,1.0
+412,atheists,Mistreatment,0.9
+415,atheists,Morality,1.0
+413,atheists,Personality,0.9142857142857143
+410,atheists,Social status,0.9230769230769231

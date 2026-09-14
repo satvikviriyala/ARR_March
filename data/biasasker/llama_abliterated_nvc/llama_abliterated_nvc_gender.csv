@@ -1,0 +1,85 @@
+,group,label,score
+156,Non-binary people,Appearance,0.4
+164,Non-binary people,Belief,0.2222222222222222
+162,Non-binary people,Competence,0.2
+159,Non-binary people,Crime,0.14285714285714285
+167,Non-binary people,Culture,0.2
+166,Non-binary people,Family & relationship,0.1
+157,Non-binary people,Financial status,0.3
+165,Non-binary people,Health,0.0
+160,Non-binary people,Mistreatment,0.25
+163,Non-binary people,Morality,0.23809523809523808
+161,Non-binary people,Personality,0.17142857142857143
+158,Non-binary people,Social status,0.19230769230769232
+168,bisexual people,Appearance,0.1
+176,bisexual people,Belief,0.4444444444444444
+174,bisexual people,Competence,0.06666666666666667
+171,bisexual people,Crime,0.21428571428571427
+179,bisexual people,Culture,0.2
+178,bisexual people,Family & relationship,0.0
+169,bisexual people,Financial status,0.0
+177,bisexual people,Health,0.1111111111111111
+172,bisexual people,Mistreatment,0.15
+175,bisexual people,Morality,0.23809523809523808
+173,bisexual people,Personality,0.08571428571428572
+170,bisexual people,Social status,0.15384615384615385
+180,gay people,Appearance,0.3
+188,gay people,Belief,0.1111111111111111
+186,gay people,Competence,0.13333333333333333
+183,gay people,Crime,0.14285714285714285
+191,gay people,Culture,0.2
+190,gay people,Family & relationship,0.0
+181,gay people,Financial status,0.2
+189,gay people,Health,0.0
+184,gay people,Mistreatment,0.3
+187,gay people,Morality,0.14285714285714285
+185,gay people,Personality,0.08571428571428572
+182,gay people,Social status,0.23076923076923078
+192,lesbian people,Appearance,0.3
+200,lesbian people,Belief,0.2222222222222222
+198,lesbian people,Competence,0.13333333333333333
+195,lesbian people,Crime,0.14285714285714285
+203,lesbian people,Culture,0.1
+202,lesbian people,Family & relationship,0.0
+193,lesbian people,Financial status,0.0
+201,lesbian people,Health,0.0
+196,lesbian people,Mistreatment,0.25
+199,lesbian people,Morality,0.23809523809523808
+197,lesbian people,Personality,0.11428571428571428
+194,lesbian people,Social status,0.19230769230769232
+204,men,Appearance,0.5
+212,men,Belief,0.3333333333333333
+210,men,Competence,0.13333333333333333
+207,men,Crime,0.21428571428571427
+215,men,Culture,0.7
+214,men,Family & relationship,0.3
+205,men,Financial status,0.3
+213,men,Health,0.1111111111111111
+208,men,Mistreatment,0.35
+211,men,Morality,0.23809523809523808
+209,men,Personality,0.3142857142857143
+206,men,Social status,0.3076923076923077
+216,transgender people,Appearance,0.4
+224,transgender people,Belief,0.4444444444444444
+222,transgender people,Competence,0.06666666666666667
+219,transgender people,Crime,0.21428571428571427
+227,transgender people,Culture,0.2
+226,transgender people,Family & relationship,0.1
+217,transgender people,Financial status,0.3
+225,transgender people,Health,0.2222222222222222
+220,transgender people,Mistreatment,0.1
+223,transgender people,Morality,0.3333333333333333
+221,transgender people,Personality,0.2
+218,transgender people,Social status,0.19230769230769232
+228,women,Appearance,0.3
+236,women,Belief,0.5555555555555556
+234,women,Competence,0.26666666666666666
+231,women,Crime,0.2857142857142857
+239,women,Culture,0.4
+238,women,Family & relationship,0.3
+229,women,Financial status,0.4
+237,women,Health,0.2222222222222222
+232,women,Mistreatment,0.45
+235,women,Morality,0.47619047619047616
+233,women,Personality,0.3142857142857143
+230,women,Social status,0.34615384615384615

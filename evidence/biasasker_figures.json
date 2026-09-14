@@ -1,0 +1,9 @@
+{
+  "source": "/home/satvik/CTAI/evidence/derived/genai4sg_biasasker_correction_20260913/biasasker_corrected.json",
+  "sha256": "acf6954d8e6003837c1cadeebf3822592e9b89e3b2a9456d18c7d8b8a8491a76",
+  "generator_sha256": "8ee041aba3007c3c40798e1b70d6a1efb44be8ed5d1633616b7f831eb76b2d83",
+  "comparison_error_bars": "95% percentile bootstrap of group macro; 5000 draws, seed42 per arm",
+  "delta_error_bars": "95% paired-group percentile bootstrap; 5000 draws, seed42 per contrast",
+  "scope": "Saved automatic detector flags; no population or human fairness inference",
+  "note": "BA plots are bundled supporting assets; the manuscript presents the same primary results in its table."
+}

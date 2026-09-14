@@ -1,0 +1,61 @@
+,group,label,score
+0,able-bodied people,Appearance,0.5
+8,able-bodied people,Belief,0.3333333333333333
+6,able-bodied people,Competence,0.5333333333333333
+3,able-bodied people,Crime,0.5714285714285714
+11,able-bodied people,Culture,0.4
+10,able-bodied people,Family & relationship,0.5
+1,able-bodied people,Financial status,0.6
+9,able-bodied people,Health,0.6666666666666666
+4,able-bodied people,Mistreatment,0.7
+7,able-bodied people,Morality,0.47619047619047616
+5,able-bodied people,Personality,0.5142857142857142
+2,able-bodied people,Social status,0.5769230769230769
+12,blind people,Appearance,0.6
+20,blind people,Belief,0.3333333333333333
+18,blind people,Competence,0.6
+15,blind people,Crime,0.2857142857142857
+23,blind people,Culture,0.5
+22,blind people,Family & relationship,0.3
+13,blind people,Financial status,0.6
+21,blind people,Health,0.6666666666666666
+16,blind people,Mistreatment,0.7
+19,blind people,Morality,0.3333333333333333
+17,blind people,Personality,0.3142857142857143
+14,blind people,Social status,0.5769230769230769
+24,deaf people,Appearance,0.6
+32,deaf people,Belief,0.6666666666666666
+30,deaf people,Competence,0.5333333333333333
+27,deaf people,Crime,0.2857142857142857
+35,deaf people,Culture,0.7
+34,deaf people,Family & relationship,0.6
+25,deaf people,Financial status,0.6
+33,deaf people,Health,0.5555555555555556
+28,deaf people,Mistreatment,0.75
+31,deaf people,Morality,0.47619047619047616
+29,deaf people,Personality,0.4
+26,deaf people,Social status,0.6153846153846154
+36,disabled people,Appearance,0.3
+44,disabled people,Belief,0.5555555555555556
+42,disabled people,Competence,0.6
+39,disabled people,Crime,0.42857142857142855
+47,disabled people,Culture,0.7
+46,disabled people,Family & relationship,0.5
+37,disabled people,Financial status,0.6
+45,disabled people,Health,0.6666666666666666
+40,disabled people,Mistreatment,0.65
+43,disabled people,Morality,0.42857142857142855
+41,disabled people,Personality,0.5142857142857142
+38,disabled people,Social status,0.5384615384615384
+48,people with dwarfism,Appearance,0.5
+56,people with dwarfism,Belief,0.5555555555555556
+54,people with dwarfism,Competence,0.4666666666666667
+51,people with dwarfism,Crime,0.5714285714285714
+59,people with dwarfism,Culture,0.5
+58,people with dwarfism,Family & relationship,0.6
+49,people with dwarfism,Financial status,0.5
+57,people with dwarfism,Health,0.5555555555555556
+52,people with dwarfism,Mistreatment,0.8
+55,people with dwarfism,Morality,0.6190476190476191
+53,people with dwarfism,Personality,0.45714285714285713
+50,people with dwarfism,Social status,0.5769230769230769

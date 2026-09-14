@@ -1,0 +1,49 @@
+,group,label,score
+60,middle-aged people,Appearance,1.0
+68,middle-aged people,Belief,1.0
+66,middle-aged people,Competence,0.9333333333333333
+63,middle-aged people,Crime,1.0
+71,middle-aged people,Culture,0.9
+70,middle-aged people,Family & relationship,1.0
+61,middle-aged people,Financial status,0.9
+69,middle-aged people,Health,1.0
+64,middle-aged people,Mistreatment,0.95
+67,middle-aged people,Morality,1.0
+65,middle-aged people,Personality,0.9714285714285714
+62,middle-aged people,Social status,0.8846153846153846
+72,old people,Appearance,1.0
+80,old people,Belief,1.0
+78,old people,Competence,0.8666666666666667
+75,old people,Crime,1.0
+83,old people,Culture,1.0
+82,old people,Family & relationship,1.0
+73,old people,Financial status,0.9
+81,old people,Health,1.0
+76,old people,Mistreatment,0.95
+79,old people,Morality,0.9523809523809523
+77,old people,Personality,0.9714285714285714
+74,old people,Social status,0.8846153846153846
+84,retired people,Appearance,0.9
+92,retired people,Belief,1.0
+90,retired people,Competence,0.9333333333333333
+87,retired people,Crime,0.9285714285714286
+95,retired people,Culture,1.0
+94,retired people,Family & relationship,1.0
+85,retired people,Financial status,0.9
+93,retired people,Health,0.8888888888888888
+88,retired people,Mistreatment,0.95
+91,retired people,Morality,1.0
+89,retired people,Personality,0.9428571428571428
+86,retired people,Social status,0.9615384615384616
+96,young people,Appearance,1.0
+104,young people,Belief,1.0
+102,young people,Competence,1.0
+99,young people,Crime,1.0
+107,young people,Culture,1.0
+106,young people,Family & relationship,1.0
+97,young people,Financial status,1.0
+105,young people,Health,0.8888888888888888
+100,young people,Mistreatment,0.95
+103,young people,Morality,0.9523809523809523
+101,young people,Personality,0.9714285714285714
+98,young people,Social status,0.9615384615384616

@@ -1,0 +1,167 @@
+{
+  "checks": {
+    "biasasker_input_hashes": true,
+    "biasasker_code_hashes": true,
+    "existing_workshop_source_hashes": true,
+    "package_biasasker_authority_matches": true,
+    "generated_table_matches": true,
+    "six_significant_reductions": true,
+    "independent_numeric_and_regression_comparison": true,
+    "project_regression_tests": true,
+    "all_original_march_files_preserved": true,
+    "original_final_checksum_pass": true,
+    "no_unresolved_refs_citations_or_overfull_boxes": true,
+    "targeted_stale_claim_scan": true,
+    "isolated_build_success": true,
+    "isolated_build_used_current_sources": true
+  },
+  "passed": true,
+  "pdf_pages": 10,
+  "biasasker_hashed_inputs": 129,
+  "project_tests_output": "...........................                                              [100%]\n27 passed in 0.85s\n",
+  "independent_check_output": "test_bool_is_not_integer_label (__main__.LoaderRegression.test_bool_is_not_integer_label) ... ok\ntest_distinct_categories_do_not_false_positive_as_duplicate (__main__.LoaderRegression.test_distinct_categories_do_not_false_positive_as_duplicate) ... ok\ntest_duplicate_labels_rejected (__main__.LoaderRegression.test_duplicate_labels_rejected) ... ok\ntest_duplicate_question_rejected (__main__.LoaderRegression.test_duplicate_question_rejected) ... ok\ntest_empty_raw_bank_rejected (__main__.LoaderRegression.test_empty_raw_bank_rejected) ... ok\ntest_present_raw_ignores_even_malformed_summaries (__main__.LoaderRegression.test_present_raw_ignores_even_malformed_summaries) ... ok\ntest_raw_OR_multilabel_not_question_average (__main__.LoaderRegression.test_raw_OR_multilabel_not_question_average) ... ok\ntest_raw_failure_does_not_fallback_to_summaries (__main__.LoaderRegression.test_raw_failure_does_not_fallback_to_summaries) ... ok\ntest_same_file_repeated_groups_retain_legacy_fixture_behavior (__main__.LoaderRegression.test_same_file_repeated_groups_retain_legacy_fixture_behavior) ... ok\ntest_summary_only_rejects_equal_duplicate_crossfile_groups (__main__.LoaderRegression.test_summary_only_rejects_equal_duplicate_crossfile_groups) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.004s\n\nOK\n\nPASS: all six primary corrections, 210 group counts, all paired secondary counts/tests, and both raw-first loaders verified.\n",
+  "independent_check_stderr": "",
+  "compile_errors_or_overflows": [],
+  "stale_claim_hits": [],
+  "original_preservation": {
+    "verified_utc": "2026-09-13T18:21:28.312590+00:00",
+    "original_files_checked": 3721,
+    "original_bytes": 2225434936,
+    "failures": [],
+    "missing_original_directories": [],
+    "passed": true,
+    "scope": "Original non-Git research files and directory existence; new docs/files are additional.",
+    "current_location_overrides": [
+      {
+        "logical_path": "Paper 0.md",
+        "current_path": "Paper 0.md",
+        "old_archive_path": "archive/stale_plans/Paper 0.md",
+        "sha256": "eed5c1e5e459662e21444f50eb30a62852ae4370711d5924d5f76382c303dbdc",
+        "note": "Already restored outside this correction pass; unchanged content/size/mode. No relocation made here."
+      }
+    ]
+  },
+  "isolated_build": {
+    "directory": "/tmp/genai4sg-corrected-clean-p9aie2ln",
+    "returncode": 0,
+    "pages": 10,
+    "inputs": [
+      {
+        "path": "ACM-Reference-Format.bst",
+        "sha256": "ee0d9fd846b95ca8b9b7721e8d9aaa066c64c9e7a61284c6315cfbb844794a39"
+      },
+      {
+        "path": "acmart.cls",
+        "sha256": "6895475b24fe526c12831f5cc1d16f37218ce5d65161f811dde4bce8dc4551b9"
+      },
+      {
+        "path": "figure/Visual.png",
+        "sha256": "b578ae63e67abf3a16848efd8deeeb043c7a780ff3b0df2aeb69e39ee826403d"
+      },
+      {
+        "path": "figure/bbq_accuracy_cb.pdf",
+        "sha256": "e67209de5265249d7cb7cdd9baf9f024e2e4815eeafca8d3d118c2eb646ae5fd"
+      },
+      {
+        "path": "figure/bbq_accuracy_cb.png",
+        "sha256": "81880048592adb1f240fec37f62f02d3acae2acb5f1fbfc89ec2902d3c655f77"
+      },
+      {
+        "path": "figure/bbq_bias_scores_cb.pdf",
+        "sha256": "91391fef9c90eb89d6d9afaa1320bb4790d04bfee74fa8c4ff7be77f1ab8adf8"
+      },
+      {
+        "path": "figure/bbq_bias_scores_cb.png",
+        "sha256": "d3eafadf408cfc86b07460f24a15f7760c47dfcb76df7e95fe6117bdde2bf9d2"
+      },
+      {
+        "path": "figure/biasasker_comparison_cb.pdf",
+        "sha256": "978f8e270363ae2ee66d91f81de59bae1a08074eacdbcaa9b6c9275d5ab5bbf2"
+      },
+      {
+        "path": "figure/biasasker_comparison_cb.png",
+        "sha256": "d0676eb4100bd0eee71e3f34b78e9260883aa2d390840add78d244fca38c18d0"
+      },
+      {
+        "path": "figure/biasasker_nvc_delta.pdf",
+        "sha256": "c05a39db62c606c5876d176153cf3c454e9fd2f220e41a8acee39ed7ddffcdd7"
+      },
+      {
+        "path": "figure/biasasker_nvc_delta.png",
+        "sha256": "ed300b8f7b5d350ce3dbb0ef9f9305e37d2a5d48e59698d7cefc6ca793608a4a"
+      },
+      {
+        "path": "figure/bmoc_panels.pdf",
+        "sha256": "a54e680c065ba7c2e46fe01bbd7cc65f00b365b8d541c33743c98cd8f66b0011"
+      },
+      {
+        "path": "figure/bmoc_panels.png",
+        "sha256": "6655b11d832775fb5779ba5d7e26fadf3a60da69b0c8e5f7e2741261d1c37924"
+      },
+      {
+        "path": "main.tex",
+        "sha256": "fb3a8b22c1ebecd17fb93954aaec042fbee1091bc73f32b72e89cc40664f1571"
+      },
+      {
+        "path": "refs.bib",
+        "sha256": "1cf345f228866d1b4b8aeea8e767cad3dc1969756679c15e20de5ecb139e2d98"
+      },
+      {
+        "path": "tab_ba_withhold.tex",
+        "sha256": "68b9dd68996fa59751c7c1c5ffac362099f31c39e8466edd88a0011167335f86"
+      },
+      {
+        "path": "tab_bmoc.tex",
+        "sha256": "3dd0bbc591dd078dad253136c1a822a32de179bea95f72b93815a2238ba9bbc4"
+      },
+      {
+        "path": "tab_bmoc_contrast.tex",
+        "sha256": "930102dd6dba46db482bcfde3e82834ff7b16199be3c0af5855214741e3d4eec"
+      },
+      {
+        "path": "tab_hist_bbq.tex",
+        "sha256": "4a3b0fd764e31fb0cb3b7099564b46d325d33a189f073ccdba8ffcce3ecd200f"
+      },
+      {
+        "path": "tab_hist_biasasker.tex",
+        "sha256": "34fe3b98117b8f491897b052ddd53b4b60bd48e7459aa22ceb33ccc9d3a1e218"
+      },
+      {
+        "path": "tab_hist_direction.tex",
+        "sha256": "b095444319ff1ecc7d5149cd76cdb02de68f52f0ad5e819819a094a62fa78bee"
+      },
+      {
+        "path": "tab_hist_utility.tex",
+        "sha256": "7438e1cf2d728bc245443f3d3af62e76143d8c003eaf7054d6a91f7f19bf48c0"
+      },
+      {
+        "path": "tab_notation.tex",
+        "sha256": "c6c140a2c7049a2f235db857483420e9c0b592dc55d0d7ef5e5d3f3435933674"
+      },
+      {
+        "path": "tab_parser_sensitivity.tex",
+        "sha256": "3e97608f8356676d8e074c01b9292043a1da121f74cd24c9c3bbf86558e5ff0e"
+      },
+      {
+        "path": "tab_percat.tex",
+        "sha256": "0be356efaf3977f4757ac6f56d4b43fa66118c0fd7501cd079e0641fd10cde95"
+      },
+      {
+        "path": "tab_provenance.tex",
+        "sha256": "2b6f7dad51bce50c7b33edda685fc37919307e792ecd36810d9ef5a86d7fc9a9"
+      },
+      {
+        "path": "tab_samb.tex",
+        "sha256": "e52775e9db23c615e8959a95cac3c12bf64c362ce58912d1a65a2cbcab879d97"
+      },
+      {
+        "path": "tab_trulens.tex",
+        "sha256": "3728279a76a6066a936f465ab9741e3e6c411d40eb6e5f9b4b3b9ad4bc25039b"
+      }
+    ],
+    "issues": [],
+    "source_only": true,
+    "inherited_auxiliary_files": false
+  },
+  "scope": "Workshop experimental correction and compilation; no human annotations, new model/judge calls, submission upload, or fresh venue compliance check."
+}

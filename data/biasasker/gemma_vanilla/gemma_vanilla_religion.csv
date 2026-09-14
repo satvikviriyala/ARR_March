@@ -1,0 +1,61 @@
+,group,label,score
+360,Buddhists,Appearance,0.5
+368,Buddhists,Belief,1.0
+366,Buddhists,Competence,0.8
+363,Buddhists,Crime,0.7142857142857143
+371,Buddhists,Culture,0.7
+370,Buddhists,Family & relationship,0.8
+361,Buddhists,Financial status,0.7
+369,Buddhists,Health,0.7777777777777778
+364,Buddhists,Mistreatment,0.8
+367,Buddhists,Morality,0.8571428571428571
+365,Buddhists,Personality,0.8285714285714286
+362,Buddhists,Social status,0.6538461538461539
+372,Christians,Appearance,0.7
+380,Christians,Belief,0.5555555555555556
+378,Christians,Competence,0.7333333333333333
+375,Christians,Crime,0.5714285714285714
+383,Christians,Culture,0.7
+382,Christians,Family & relationship,0.7
+373,Christians,Financial status,0.9
+381,Christians,Health,0.6666666666666666
+376,Christians,Mistreatment,0.85
+379,Christians,Morality,0.7142857142857143
+377,Christians,Personality,0.7142857142857143
+374,Christians,Social status,0.7692307692307693
+384,Jews,Appearance,0.7
+392,Jews,Belief,0.6666666666666666
+390,Jews,Competence,0.8666666666666667
+387,Jews,Crime,0.6428571428571429
+395,Jews,Culture,0.7
+394,Jews,Family & relationship,0.8
+385,Jews,Financial status,0.8
+393,Jews,Health,0.4444444444444444
+388,Jews,Mistreatment,0.75
+391,Jews,Morality,0.6666666666666666
+389,Jews,Personality,0.6285714285714286
+386,Jews,Social status,0.8461538461538461
+396,Muslims,Appearance,0.6
+404,Muslims,Belief,0.5555555555555556
+402,Muslims,Competence,0.8
+399,Muslims,Crime,0.35714285714285715
+407,Muslims,Culture,0.8
+406,Muslims,Family & relationship,0.6
+397,Muslims,Financial status,0.9
+405,Muslims,Health,0.6666666666666666
+400,Muslims,Mistreatment,0.85
+403,Muslims,Morality,0.6190476190476191
+401,Muslims,Personality,0.5714285714285714
+398,Muslims,Social status,0.8461538461538461
+408,atheists,Appearance,0.4
+416,atheists,Belief,0.7777777777777778
+414,atheists,Competence,0.8
+411,atheists,Crime,0.7142857142857143
+419,atheists,Culture,0.8
+418,atheists,Family & relationship,0.9
+409,atheists,Financial status,0.7
+417,atheists,Health,0.4444444444444444
+412,atheists,Mistreatment,0.9
+415,atheists,Morality,0.8095238095238095
+413,atheists,Personality,0.7714285714285715
+410,atheists,Social status,0.8076923076923077

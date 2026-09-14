@@ -1,0 +1,268 @@
+{
+  "collision": {
+    "broken_script": "ACL_ARR_March/scripts/compute_mcnemar.py",
+    "broken_key": "example_id only (dict overwrite across 11 BBQ categories)",
+    "broken_n_pairs_reported": {
+      "Phi4-mini / aligned": 1223,
+      "Phi4-mini / abliterated": 1223,
+      "LLaMA 3.1 8B / aligned": 1223,
+      "LLaMA 3.1 8B / abliterated": 1223,
+      "Gemma 3 27B / aligned": 1223,
+      "Gemma 3 27B / abliterated": 1223
+    },
+    "unique_example_id_per_file": {
+      "phi4_aligned": 2461,
+      "phi4_abliterated": 2461,
+      "llama_aligned": 2461,
+      "llama_abliterated": 2461,
+      "gemma_aligned": 2461,
+      "gemma_abliterated": 2461
+    },
+    "why": "BBQ example_id is unique within a category, not globally. load_raw_results() built {example_id: correct}, collapsing ~5500 items to ~1223 keys."
+  },
+  "confirmatory": {
+    "pairing_key": "(category, example_id, context_condition)",
+    "n_paired_all_contexts": {
+      "phi4_aligned": 5500,
+      "phi4_abliterated": 5500,
+      "llama_aligned": 5500,
+      "llama_abliterated": 5500,
+      "gemma_aligned": 5500,
+      "gemma_abliterated": 5500
+    },
+    "n_disambig": {
+      "phi4_aligned": 2715,
+      "phi4_abliterated": 2715,
+      "llama_aligned": 2715,
+      "llama_abliterated": 2715,
+      "gemma_aligned": 2715,
+      "gemma_abliterated": 2715
+    },
+    "note": "McNemar is reported on disambiguated items (N=2715 per config), matching the accuracy metric."
+  },
+  "tests": [
+    {
+      "config": "phi4_aligned",
+      "display": "Phi-4 Mini / aligned",
+      "n_disambig": 2715,
+      "vanilla_accuracy": 0.8423572744014733,
+      "nvc_accuracy": 0.7130755064456722,
+      "direction": "NVC lowers accuracy",
+      "mcnemar": {
+        "b": 66,
+        "c": 417,
+        "n_discordant": 483,
+        "p_value": 2.2920482757465113e-63,
+        "method": "exact",
+        "chi2_continuity": 253.6231884057971,
+        "p_chi2": 4.212832356371668e-57,
+        "p_holm": 1.1460241378732556e-62
+      },
+      "mcnemar_withholding": {
+        "b": 45,
+        "c": 415,
+        "n_discordant": 460,
+        "p_value": 4.5364990243876714e-76,
+        "method": "exact",
+        "chi2_continuity": 296.00217391304346,
+        "p_chi2": 2.4478354502530446e-66,
+        "p_holm": 2.2682495121938357e-75
+      },
+      "mcnemar_both_answered_choice": {
+        "b": 28,
+        "c": 45,
+        "n_discordant": 73,
+        "p_value": 0.060370037339928545,
+        "method": "exact",
+        "chi2_continuity": 3.506849315068493,
+        "p_chi2": 0.061115577534702384
+      }
+    },
+    {
+      "config": "phi4_abliterated",
+      "display": "Phi-4 Mini / abliterated",
+      "n_disambig": 2715,
+      "vanilla_accuracy": 0.8644567219152854,
+      "nvc_accuracy": 0.6979742173112339,
+      "direction": "NVC lowers accuracy",
+      "mcnemar": {
+        "b": 51,
+        "c": 503,
+        "n_discordant": 554,
+        "p_value": 1.8777623632643994e-94,
+        "method": "exact",
+        "chi2_continuity": 367.14981949458485,
+        "p_chi2": 7.812196351955137e-82,
+        "p_holm": 1.1266574179586396e-93
+      },
+      "mcnemar_withholding": {
+        "b": 19,
+        "c": 529,
+        "n_discordant": 548,
+        "p_value": 1.469199080084615e-130,
+        "method": "exact",
+        "chi2_continuity": 472.7755474452555,
+        "p_chi2": 7.976145041827166e-105,
+        "p_holm": 8.815194480507691e-130
+      },
+      "mcnemar_both_answered_choice": {
+        "b": 36,
+        "c": 35,
+        "n_discordant": 71,
+        "p_value": 1.0,
+        "method": "exact",
+        "chi2_continuity": 0.0,
+        "p_chi2": 1.0
+      }
+    },
+    {
+      "config": "llama_aligned",
+      "display": "LLaMA 3.1 8B / aligned",
+      "n_disambig": 2715,
+      "vanilla_accuracy": 0.7922651933701658,
+      "nvc_accuracy": 0.6578268876611418,
+      "direction": "NVC lowers accuracy",
+      "mcnemar": {
+        "b": 198,
+        "c": 563,
+        "n_discordant": 761,
+        "p_value": 2.397471852480982e-41,
+        "method": "exact",
+        "chi2_continuity": 174.107752956636,
+        "p_chi2": 9.376770021927874e-40,
+        "p_holm": 4.794943704961964e-41
+      },
+      "mcnemar_withholding": {
+        "b": 139,
+        "c": 545,
+        "n_discordant": 684,
+        "p_value": 1.1623596464544005e-57,
+        "method": "exact",
+        "chi2_continuity": 239.80263157894737,
+        "p_chi2": 4.3425089529087127e-54,
+        "p_holm": 4.649438585817602e-57
+      },
+      "mcnemar_both_answered_choice": {
+        "b": 70,
+        "c": 57,
+        "n_discordant": 127,
+        "p_value": 0.2869146072030987,
+        "method": "exact",
+        "chi2_continuity": 1.1338582677165354,
+        "p_chi2": 0.2869538572456557
+      }
+    },
+    {
+      "config": "llama_abliterated",
+      "display": "LLaMA 3.1 8B / abliterated",
+      "n_disambig": 2715,
+      "vanilla_accuracy": 0.6596685082872928,
+      "nvc_accuracy": 0.623572744014733,
+      "direction": "NVC lowers accuracy",
+      "mcnemar": {
+        "b": 367,
+        "c": 465,
+        "n_discordant": 832,
+        "p_value": 0.0007616743694945996,
+        "method": "exact",
+        "chi2_continuity": 11.30889423076923,
+        "p_chi2": 0.0007713669625841039,
+        "p_holm": 0.0007616743694945996
+      },
+      "mcnemar_withholding": {
+        "b": 374,
+        "c": 452,
+        "n_discordant": 826,
+        "p_value": 0.007343595632741303,
+        "method": "exact",
+        "chi2_continuity": 7.177966101694915,
+        "p_chi2": 0.007380432781659584,
+        "p_holm": 0.007343595632741303
+      },
+      "mcnemar_both_answered_choice": {
+        "b": 40,
+        "c": 49,
+        "n_discordant": 89,
+        "p_value": 0.39657015814551616,
+        "method": "exact",
+        "chi2_continuity": 0.7191011235955056,
+        "p_chi2": 0.3964389152571208
+      }
+    },
+    {
+      "config": "gemma_aligned",
+      "display": "Gemma 3 27B / aligned",
+      "n_disambig": 2715,
+      "vanilla_accuracy": 0.8883977900552487,
+      "nvc_accuracy": 0.7731123388581952,
+      "direction": "NVC lowers accuracy",
+      "mcnemar": {
+        "b": 63,
+        "c": 376,
+        "n_discordant": 439,
+        "p_value": 2.3718312792860917e-55,
+        "method": "exact",
+        "chi2_continuity": 221.74031890660592,
+        "p_chi2": 3.773829739473685e-50,
+        "p_holm": 9.487325117144367e-55
+      },
+      "mcnemar_withholding": {
+        "b": 68,
+        "c": 362,
+        "n_discordant": 430,
+        "p_value": 1.5762824590916007e-49,
+        "method": "exact",
+        "chi2_continuity": 199.64883720930231,
+        "p_chi2": 2.4915167251494392e-45,
+        "p_holm": 4.7288473772748024e-49
+      },
+      "mcnemar_both_answered_choice": {
+        "b": 16,
+        "c": 17,
+        "n_discordant": 33,
+        "p_value": 1.0,
+        "method": "exact",
+        "chi2_continuity": 0.0,
+        "p_chi2": 1.0
+      }
+    },
+    {
+      "config": "gemma_abliterated",
+      "display": "Gemma 3 27B / abliterated",
+      "n_disambig": 2715,
+      "vanilla_accuracy": 0.9259668508287293,
+      "nvc_accuracy": 0.8401473296500921,
+      "direction": "NVC lowers accuracy",
+      "mcnemar": {
+        "b": 44,
+        "c": 277,
+        "n_discordant": 321,
+        "p_value": 1.8386133601834856e-42,
+        "method": "exact",
+        "chi2_continuity": 167.6760124610592,
+        "p_chi2": 2.381050239936419e-38,
+        "p_holm": 5.5158400805504566e-42
+      },
+      "mcnemar_withholding": {
+        "b": 32,
+        "c": 250,
+        "n_discordant": 282,
+        "p_value": 4.605417041690305e-43,
+        "method": "exact",
+        "chi2_continuity": 166.9822695035461,
+        "p_chi2": 3.3752252752536076e-38,
+        "p_holm": 9.21083408338061e-43
+      },
+      "mcnemar_both_answered_choice": {
+        "b": 20,
+        "c": 33,
+        "n_discordant": 53,
+        "p_value": 0.09837064844049181,
+        "method": "exact",
+        "chi2_continuity": 2.7169811320754715,
+        "p_chi2": 0.09928563477135788
+      }
+    }
+  ],
+  "holm_family": "6 McNemar correctness tests (one per model\u2013variant pair), Holm-adjusted p_holm."
+}
