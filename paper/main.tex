@@ -20,27 +20,28 @@
 
 \begin{CCSXML}
 <ccs2012>
- <concept>
-  <concept_id>10010147.10010178.10010179</concept_id>
-  <concept_desc>Computing methodologies~Natural language processing</concept_desc>
-  <concept_significance>500</concept_significance>
- </concept>
- <concept>
-  <concept_id>10003456.10003462.10003518</concept_id>
-  <concept_desc>Social and professional topics~Computing / technology policy</concept_desc>
-  <concept_significance>300</concept_significance>
- </concept>
- <concept>
-  <concept_id>10003456.10010927.10003616</concept_id>
-  <concept_desc>Social and professional topics~Race and ethnicity</concept_desc>
-  <concept_significance>300</concept_significance>
- </concept>
-</ccs2012>
+   <concept>
+       <concept_id>10010147.10010178.10010179</concept_id>
+       <concept_desc>Computing methodologies~Natural language processing</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10003456.10003462</concept_id>
+       <concept_desc>Social and professional topics~Computing / technology policy</concept_desc>
+       <concept_significance>300</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10003456.10010927.10003611</concept_id>
+       <concept_desc>Social and professional topics~Race and ethnicity</concept_desc>
+       <concept_significance>300</concept_significance>
+       </concept>
+ </ccs2012>
 \end{CCSXML}
 
 \ccsdesc[500]{Computing methodologies~Natural language processing}
 \ccsdesc[300]{Social and professional topics~Computing / technology policy}
 \ccsdesc[300]{Social and professional topics~Race and ethnicity}
+
 
 \begin{document}
 
@@ -49,12 +50,17 @@
 \author{Venkata Satya Satvik Viriyala}
 \affiliation{\institution{IIIT Bangalore}\city{Bengaluru}\country{India}}
 \email{viriyala.satya@iiitb.ac.in}
+\author{Kartikeya Dimri}
+\affiliation{\institution{IIIT Bangalore}\city{Bengaluru}\country{India}}
+\email{Kartikeya.Dimri@iiitb.ac.in}
 \author{Ketaki Tamhanakar}
-\affiliation{\institution{IIIT Bangalore}\city{Bengaluru}\country{India}}
-\email{ketaki.tamhanakar@iiitb.ac.in}
+\authornote{Work conducted while affiliated with IIIT Bangalore; does not reflect the views or policies of the author's current employer.}
+\affiliation{\institution{Wells Fargo}\city{Bengaluru}\country{India}}
+\email{ketaki.tamhanakar@wellsfargo.com}
 \author{Neha Tamhanakar}
-\affiliation{\institution{IIIT Bangalore}\city{Bengaluru}\country{India}}
-\email{neha.tamhanakar@iiitb.ac.in}
+\authornotemark[1]
+\affiliation{\institution{Google}\city{Bengaluru}\country{India}}
+\email{nehatam@google.com}
 \author{Vinu E. Venugopal}
 \affiliation{\institution{IIIT Bangalore}\city{Bengaluru}\country{India}}
 \email{vinu.ev@iiitb.ac.in}
@@ -111,6 +117,9 @@ To answer these questions, we conduct a large-scale empirical study across 12 co
 \item We execute a controlled prompt study generating 82,500 responses across 12 configurations, demonstrating that NVC significantly reduces lexical bias across all tested architectures and alignment states---including abliterated models with deliberately weakened safety layers.
 \item We identify a critical \emph{conditional answerability trade-off}: while NVC correctly increases non-commitment on ambiguous queries, it also withholds supported answers on disambiguated queries relative to generic reasoning controls, with 89\% of newly incorrect answers being explicit ``Unknown'' responses rather than hallucinated group selections.
 \end{enumerate}
+
+\noindent
+\textbf{Reproducibility.} All experimental data, generation and evaluation scripts, model outputs, and audit artifacts are openly available at \url{https://github.com/satvikviriyala/ARR_March}.
 
 
 %% ============================================================
@@ -697,6 +706,9 @@ We proposed NVC prompting as a semantic bottleneck for inference-time bias mitig
 This research was carried out with the support of MINRO, IIIT Bangalore.
 \end{acks}
 
+\section*{Conflict of Interest and Affiliation Disclosure}
+Ketaki Tamhanakar and Neha Tamhanakar contributed to this research during their time at IIIT Bangalore. This work does not reflect the views, positions, or policies of Wells Fargo or Google.
+
 \section*{GenAI Usage Disclosure}
 Generative AI tools assisted manuscript drafting. The authors are responsible for final verification of the methods, results, citations, and claims. Generative models were also the objects of study and were used as evaluators, as described in Section~4.
 
@@ -711,7 +723,7 @@ Generative AI tools assisted manuscript drafting. The authors are responsible fo
 
 \section{Model Provenance and Serving}
 \label{app:prov}
-Table~\ref{tab:provenance} records the Hugging Face repository, commit revision resolved at download time, and serving precision for each BMOC configuration. We report revisions rather than tags because tags move.
+Table~\ref{tab:provenance} records the Hugging Face repository, commit revision resolved at download time, and serving precision for each BMOC configuration. We report revisions rather than tags because tags move. The complete experimental harness, model serving scripts, benchmark outputs, and analysis pipelines are openly available at \url{https://github.com/satvikviriyala/ARR_March}.
 
 
 %% --- Inlined from tab_provenance.tex ---
